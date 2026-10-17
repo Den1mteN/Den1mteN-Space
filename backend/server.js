@@ -6,6 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const multer = require("multer");
 const pool = require("./db/postgres");
+const { awardPoints } = require("./lib/points");
 const app = express();
 
 const postsUploadDir = "/var/www/myproject/assets/images/posts";
@@ -2953,6 +2954,7 @@ app.post("/api/posts/:id/comments", authMiddleware, async (req, res) => {
 
         );
 
+        if (content.trim().length >= 10) { await awardPoints(req.user.id, "comment", "blog-" + result.rows[0].id); }
         res.status(201).json({
 
             success: true,
@@ -3207,7 +3209,6 @@ async function testDatabase() {
 
 console.log("DB_HOST:", process.env.DB_HOST);
 console.log("DB_USER:", process.env.DB_USER);
-console.log("DB_PASSWORD:", process.env.DB_PASSWORD);
 console.log("DB_NAME:", process.env.DB_NAME);
 
 testDatabase();
@@ -3917,6 +3918,7 @@ app.post("/api/efootball/posts", authMiddleware, async (req, res) => {
             [req.user.id, title.trim(), content.trim()]
         );
 
+        if (content.trim().length >= 20) { await awardPoints(req.user.id, "forum_topic", "topic-" + result.rows[0].id); }
         res.status(201).json({
             success: true,
             message: "Topic created",
@@ -4065,6 +4067,7 @@ app.post("/api/efootball/posts/:id/comments", authMiddleware, async (req, res) =
             [postId, req.user.id, content.trim()]
         );
 
+        if (content.trim().length >= 10) { await awardPoints(req.user.id, "comment", "forum-" + result.rows[0].id); }
         res.status(201).json({
             success: true,
             message: "Comment created",
@@ -7840,6 +7843,19 @@ app.get("/api/my-badges", authMiddleware, async (req, res) => {
     }
 });
 // ===== END MY BADGES =====
+
+// ===== GIFTS =====
+app.use("/api", require("./routes/gifts"));
+// ===== END GIFTS =====
+// ===== POINTS =====
+app.use("/api", require("./routes/points"));
+// ===== END POINTS =====
+// ===== MEMBERS =====
+app.use("/api", require("./routes/members"));
+// ===== END MEMBERS =====
+// ===== MARKET =====
+app.use("/api", require("./routes/market"));
+// ===== END MARKET =====
 
 app.listen(3000, "0.0.0.0", () => {
   console.log("Server running on port 3000");
