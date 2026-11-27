@@ -15,7 +15,7 @@
 
     <link rel="stylesheet" href="/css/launch-week.css?v=2">
     <link rel="stylesheet" href="/css/stickers.css?v=6">
-    <link rel="stylesheet" href="/css/cosmic-splats.css?v=20">
+    <link rel="stylesheet" href="/css/cosmic-splats.css?v=34">
 </head>
 
 
@@ -312,6 +312,71 @@
     });
 })();
 </script>
+
+<script>
+(function () {
+    if (window.__splatMobileModalInit) return;
+    window.__splatMobileModalInit = true;
+
+    var backdrop = document.createElement("div");
+    backdrop.className = "splat-mobile-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-hidden", "true");
+    backdrop.innerHTML =
+        "<div class=\"splat-mobile-dialog\">" +
+            "<button type=\"button\" class=\"splat-mobile-close\" aria-label=\"Закрити\">×</button>" +
+            "<div class=\"splat-mobile-badge\" id=\"splatMobileBadge\"></div>" +
+            "<div class=\"splat-mobile-text\" id=\"splatMobileText\"></div>" +
+        "</div>";
+    document.body.appendChild(backdrop);
+
+    var badgeEl = document.getElementById("splatMobileBadge");
+    var textEl = document.getElementById("splatMobileText");
+    var closeBtn = backdrop.querySelector(".splat-mobile-close");
+
+    function closeModal() {
+        backdrop.classList.remove("is-open");
+        backdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function getSplatNumber(splat) {
+        var m = splat.className.match(/tab-splat--(\d+)/);
+        return m ? "Клякса К" + m[1] : "Клякса";
+    }
+
+    function getSplatText(splat) {
+        var span = splat.querySelector("span");
+        var raw = (span ? span.textContent : splat.textContent) || "";
+        raw = raw.trim();
+        return raw || splat.getAttribute("data-splat-text") || splat.getAttribute("aria-label") || "";
+    }
+
+    var prevHandler = window.onTabSplatClick;
+    window.onTabSplatClick = function (splat) {
+        if (typeof prevHandler === "function") {
+            prevHandler(splat);
+        }
+        if (window.innerWidth <= 980) {
+            badgeEl.textContent = getSplatNumber(splat);
+            textEl.textContent = getSplatText(splat);
+            backdrop.setAttribute("aria-hidden", "false");
+            backdrop.classList.add("is-open");
+        }
+    };
+
+    closeBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && backdrop.classList.contains("is-open")) {
+            closeModal();
+        }
+    });
+})();
+</script>
+
 </body>
 
 </html>
