@@ -5,7 +5,7 @@
 <title>Den1mteN Space</title>
 
 <link rel="stylesheet" href="/css/main.css">
-<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/layout.css?v=8">
 <link rel="stylesheet" href="/css/menu.css?v=1">
 <link rel="stylesheet" href="/css/cards.css">
 <link rel="stylesheet" href="/css/auth.css">
@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="/css/settings.css">
 
     <link rel="stylesheet" href="/css/launch-week.css?v=2">
+    <link rel="stylesheet" href="/css/stickers.css?v=6">
+    <link rel="stylesheet" href="/css/cosmic-splats.css?v=20">
 </head>
 
 
@@ -53,12 +55,40 @@
 
 <div id="userPanel"></div>
 
-<!-- 🔥 FEATURED POST -->
-<div class="featured-post" id="featured-post">
-
-    Loading...
-
+<!-- FUTURE TAB PLACEHOLDERS (DESKTOP) -->
+<div class="tab-splat-placeholders" aria-label="Майбутні вкладки">
+    <div class="tab-splat tab-splat--1"><span>тут може бути ваша вкладка</span></div>
+    <div class="tab-splat tab-splat--2"><span>тут може бути ваша вкладка</span></div>
+    <div class="tab-splat tab-splat--3"><span>тут може бути ваша вкладка</span></div>
+    <div class="tab-splat tab-splat--4"><span>тут може бути ваша вкладка</span></div>
+    <div class="tab-splat tab-splat--5"><span>тут може бути ваша вкладка</span></div>
+    <div class="tab-splat tab-splat--6"><span>тут може бути ваша вкладка</span></div>
+    <div class="tab-splat tab-splat--7"><span>тут може бути ваша вкладка</span></div>
 </div>
+
+<!-- TOP CARDS -->
+<div class="top-cards">
+
+    <!-- GIFTS & AWARDS -->
+
+<section class="top-card gifts-card" id="giftsCard">
+    <span class=\"splat-label\">Gifts</span>
+</section>
+
+    <!-- 🔥 FEATURED POST -->
+    <section class="top-card featured-card">
+        <div class="featured-post" id="featured-post">
+
+            Loading...
+
+        </div>
+    </section>
+
+    <!-- COMMUNITY MARKET -->
+    <section class="top-card market-card" id="marketCard">
+    <span class=\"splat-label\">Market</span>
+</section>
+
 </div>
 
 <div class="photos">
@@ -90,6 +120,10 @@
 
     </section>
 
+    <section id="animeHomeSection" class="anime-home-card" onclick="location.href='/anime.html'" style="cursor:pointer;" title="Відкрити базу аніме">
+    <span class=\"splat-label\">Anime</span>
+</section>
+
     <section id="popularForumSection" style="cursor:pointer;" title="Перейти до теми">
 
         <h2>⚽ Найпопулярніша тема eFootball</h2>
@@ -101,9 +135,6 @@
         </div>
 
     </section>
-
-</div>
-
 
 </div>
 
@@ -262,6 +293,26 @@
 <script src="/js/settings.js"></script>
 
     <script src="/js/launch-week.js?v=3"></script>
+    <script src="/js/stickers.js?v=6" defer></script>
+    <script src="/js/home-gifts.js?v=2"></script>
+    <script src="/js/home-market.js?v=2"></script>
+<script src="/js/member-link.js?v=2"></script>
+<script>
+(function () {
+    if (window.__tabSplatsClickBound) return;
+    window.__tabSplatsClickBound = true;
+    document.addEventListener("click", function (e) {
+        var splat = e.target.closest && e.target.closest(".tab-splat");
+        if (!splat) return;
+        splat.classList.add("is-clicked");
+        setTimeout(function () { splat.classList.remove("is-clicked"); }, 220);
+        if (typeof window.onTabSplatClick === "function") {
+            window.onTabSplatClick(splat);
+        }
+    });
+})();
+</script>
 </body>
 
 </html>
+
