@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учасник • Den1mteN Space</title>
+
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/menu.css?v=1">
+<link rel="stylesheet" href="/css/gifts.css?v=2">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22">
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="bg-overlay"></div>
+<div class="glow"></div>
+
+<div class="brand">
+    <h1>Den1mteN</h1>
+    <p>space • music • thoughts • notes • eFootball</p>
+</div>
+
+<div class="menu">
+    <a href="/">Home</a>
+    <a href="/music.html">Music</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/healthy.html">Healthy</a>
+    <a href="/efootball.html">eFootball</a>
+    <a href="/notes.html">Notes</a>
+    <a href="/market.html">Market</a>
+</div>
+
+<main class="gifts-page">
+
+    <form id="memberSearchForm" style="display:flex;gap:8px;max-width:420px;margin:0 auto 18px;">
+        <input id="memberSearchInput" type="text" placeholder="Знайти учасника за нікнеймом..." style="flex:1;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#fff;font-size:14px;">
+        <button type="submit" style="padding:10px 16px;border-radius:12px;border:1px solid rgba(34,229,255,0.4);background:rgba(34,229,255,0.16);color:#22e5ff;font-weight:700;cursor:pointer;">Пошук</button>
+    </form>
+
+    <div class="gifts-notice" id="memberNotice" hidden></div>
+
+    <header class="member-head" id="memberHead" hidden>
+        <img class="member-avatar" id="memberAvatar" alt="" hidden>
+        <div id="avatarLikeWrap" style="display:none;justify-content:center;margin:8px 0 4px;"><button type="button" id="avatarLikeBtn" style="padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.07);color:#e2e8f0;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">🤍 0</button></div>
+        <h2 class="gifts-title" id="memberName"></h2>
+        <p class="gifts-sub" id="memberSince"></p>
+        <a class="give-link" id="giveLink" href="#" hidden>🎁 Подарувати</a>
+    </header>
+
+    <section class="gifts-section" id="memberBadgesSection" hidden>
+        <h3>Відзнаки</h3>
+        <div class="badge-grid" id="memberBadges"></div>
+    </section>
+
+    <section class="gifts-section" id="memberGiftsSection" hidden>
+        <h3 id="memberGiftsTitle">Подарунки</h3>
+        <div class="received-list" id="memberGifts"></div>
+    </section>
+
+</main>
+
+<script src="/js/badges.js?v=1"></script>
+<script src="/js/member.js?v=2"></script>
+<script src="/js/member-link.js?v=2"></script>
+</body>
+</html>

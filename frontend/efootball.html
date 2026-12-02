@@ -268,16 +268,12 @@ body{
 /* 🏆 TOURNAMENTS */
 
 .tournaments-grid {
-
     display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
-
     margin-top: 20px;
+    align-items: start;
 }
-
 .tournament-card {
 
     background: rgba(255,255,255,0.04);
@@ -711,11 +707,148 @@ body{
     line-height:2;
 }
 
+/* === COMPACT POLL TILES & FULL-SIZE LIGHTBOX === */
+.voting-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+    align-items: stretch;
+}
+@media (max-width: 768px) {
+    .voting-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.voting-type-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+    padding: 16px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.voting-type-card .polls-list {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+.poll-opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+}
+.poll-opt {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: inherit;
+    cursor: pointer;
+}
+.poll-opt img,
+.poll-opt .poll-opt-noimg {
+    display: block;
+    width: 100%;
+    height: 76px;
+    flex: 0 0 76px;
+    object-fit: cover;
+    cursor: zoom-in;
+}
+.poll-opt-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 8px;
+    min-width: 0;
+}
+.poll-opt-label {
+    font-size: 12px;
+    line-height: 1.25;
+    font-weight: 600;
+    word-break: break-word;
+}
+.poll-bar {
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+.poll-bar > span {
+    display: block;
+    height: 100%;
+    background: #ff5e1a;
+}
+.poll-opt-pct {
+    font-size: 11px;
+    line-height: 1.2;
+    opacity: 0.9;
+}
+.poll-media {
+    display: block;
+    max-width: 100%;
+    max-height: 110px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 8px 0;
+    cursor: zoom-in;
+}
+.poll-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(5, 8, 16, 0.88);
+    backdrop-filter: blur(4px);
+}
+.poll-lightbox.is-open {
+    display: flex;
+}
+.poll-lightbox img {
+    max-width: min(92vw, 1100px);
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+}
+.poll-lightbox-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(20, 24, 38, 0.85);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
 </style>
 <script src="/js/session.js?v=2"></script>
 <script src="/js/reminder-watcher.js?v=1"></script>
-    <link rel="stylesheet" href="/css/achievements.css?v=7">
+    <link rel="stylesheet" href="/css/achievements.css?v=15">
+    <link rel="stylesheet" href="/css/launch-week.css?v=2">
+    <link rel="stylesheet" href="/css/efootball-showcase-admin.css?v=2">
+<script src="/js/member-link.js?v=4"></script>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22">
 </head>
+
 
 <body>
 
@@ -780,7 +913,7 @@ body{
 
                 Тут ти знайдеш
                 корисні поради
-                щодо гри eFootball, а наше товариство "" підкаже що і як.
+                щодо гри eFootball, а наше товариство "Strangers" підкаже що і як.
 
                 <br><br>
 
@@ -809,7 +942,7 @@ body{
 
         <div class="achievements-grid">
 
-            <div class="achievement-card">
+            <div class="achievement-card" id="winnerCard">
                 <h3 class="achv-title">🥇 Переможець турніру</h3>
                 <div class="achievement-content">
                     <img class="achievement-avatar" src="/assets/images/player.jpg">
@@ -826,15 +959,15 @@ body{
                 </div>
 
                 <div class="achv-panel active achievement-content" data-panel="best-squad">
-                    <p>Дані з'являться незабаром.</p>
+                    <img src="/images/склак_Fedir_Riabov.png" alt="Найсильніший склад" style="display:block;width:100%;height:auto;object-fit:contain;border-radius:12px;">
                 </div>
 
                 <div class="achv-panel achievement-content" data-panel="best-division">
-                    <p>Дані з'являться незабаром.</p>
+                    <img src="/images/місце.png" alt="Позиція в дивізіоні" style="display:block;width:100%;height:auto;object-fit:contain;border-radius:12px;">
                 </div>
             </div>
 
-            <div class="achievement-card">
+            <div class="achievement-card" id="archiveCard">
                 <h3 class="achv-title">🏛️ Архів турнірів</h3>
                 <div class="achievement-content">
                     <p>Дані з'являться незабаром.</p>
@@ -857,7 +990,17 @@ body{
 
             <div class="tournament-card achv">
 
-                <h3 class="achv-title">🏅 Турнір СПІВТОВАРИСТВА №1</h3>
+                <h3 class="achv-title" id="tmTitle">🏅 Турнір СПІВТОВАРИСТВА №1</h3>
+
+                <div class="tm-waiting" id="tmWaiting" style="display:none;">
+                    <div class="tm-waiting-text">⏳ В очікуванні нового турніру</div>
+                    <div class="tm-form" id="tmNewForm" style="display:none;">
+                        <div class="tm-form-title">🆕 Створити новий турнір</div>
+                        <input type="text" id="tmNewTitle" maxlength="100" placeholder="Назва турніру">
+                        <button id="tmNewBtn" type="button">Створити турнір</button>
+                        <p id="tmNewStatus" class="tm-status"></p>
+                    </div>
+                </div>
 
                 <div class="achv-buttons">
                     <button class="achv-button active" data-tab="t1-table">Турнірна таблиця</button>
@@ -884,10 +1027,34 @@ body{
                             <button class="achv-add-btn">➕ Додати</button>
                         </div>
                     </div>
+                
+                    <div class="tm-block" id="tmBlock">
+
+                        <div class="tm-finished" id="tmFinishedNote" style="display:none;"></div>
+
+                        <div class="tm-form" id="tmForm" style="display:none;">
+                            <div class="tm-form-title">⚽ Додати матч</div>
+                            <div class="tm-form-row">
+                                <select id="tmPlayer1"></select>
+                                <input type="number" id="tmScore1" min="0" value="0">
+                                <span class="tm-colon">:</span>
+                                <input type="number" id="tmScore2" min="0" value="0">
+                                <select id="tmPlayer2"></select>
+                            </div>
+                            <button id="tmSaveBtn" type="button">💾 Зберегти матч</button>
+                            <p id="tmStatus" class="tm-status"></p>
+                        </div>
+
+                        <div class="tm-list-title">📜 Матчі</div>
+                        <div class="tm-list" id="tmList">Завантаження...</div>
+
+                        <button id="tmFinishBtn" class="tm-finish-btn" type="button" style="display:none;">🏁 Завершити турнір і перенести в рейтинг</button>
+
+                    </div>
                 </div>
 
                 <div class="achv-panel" data-panel="t1-scorers">
-                    <div class="achv-table-block" data-api="/api/tournament1_scorers" data-fields="games,goals">
+                    <div class="achv-table-block" data-api="/api/tournament1_scorers" data-fields="games,goals" data-readonly="true">
                         <div class="achv-table-wrap">
                             <table class="achv-table">
                                 <thead>
@@ -908,12 +1075,12 @@ body{
                 </div>
 
                 <div class="achv-panel" data-panel="t1-defense">
-                    <div class="achv-table-block" data-api="/api/tournament1_defense" data-fields="games,clean_sheets">
+                    <div class="achv-table-block" data-api="/api/tournament1_defense" data-fields="games,goals_conceded" data-readonly="true">
                         <div class="achv-table-wrap">
                             <table class="achv-table">
                                 <thead>
                                     <tr>
-                                        <th>#</th><th>Нік</th><th>Матчі</th><th>Сухі ворота</th><th></th>
+<th>#</th><th>Нік</th><th>Матчі</th><th>Пропущені голи</th><th></th>
                                     </tr>
                                 </thead>
                                 <tbody class="achv-body">
@@ -932,14 +1099,14 @@ body{
 
             <div class="tournament-card">
 
-                <h3 class="achv-title">🏅 Рейтинг співтовариства(початий хх.хх.ххххр)</h3>
+                <h3 class="achv-title">🏅 Рейтинг співтовариства "Strangers" (початий 01.11.2027 р.)</h3>
 
-                <div class="achv-table-block" data-api="/api/player-stats" data-fields="games,wins,draws,losses,goals_scored,goals_conceded" data-points-label="Рейтинг">
+                <div class="achv-table-block" data-api="/api/player-stats" data-fields="games,wins,draws,losses,goals_scored,goals_conceded" data-points-label="Очки" data-rating-percent="true">
                     <div class="achv-table-wrap">
                         <table class="achv-table">
                             <thead>
                                 <tr>
-                                    <th>#</th><th>Нік</th><th>І</th><th>В</th><th>Н</th><th>П</th><th>ЗГ</th><th>ПГ</th><th>Рейтинг</th><th></th>
+                                    <th>#</th><th>Нік</th><th>І</th><th>В</th><th>Н</th><th>П</th><th>ЗГ</th><th>ПГ</th><th>Очки</th><th title="Відсоток набраних очок від максимально можливих: очки / (матчі × 3)">Рейтинг/%</th><th></th>
                                 </tr>
                             </thead>
                             <tbody class="achv-body">
@@ -970,61 +1137,14 @@ body{
 
             <div class="voting-type-card">
                 <h3 class="achv-title">🎬 Відео-голосування</h3>
-                <p class="poll-question">Який гол кращий?</p>
-                <div class="achievement-content">
-
-                    <div class="poll-option">
-                        <div class="poll-option-media">🎬</div>
-                        <div class="poll-option-label">Den1mteN — гол через себе (24.09)</div>
-                        <button class="poll-vote-btn">Голосувати</button>
-                    </div>
-
-                    <div class="poll-option">
-                        <div class="poll-option-media">🎬</div>
-                        <div class="poll-option-label">Valeo — дальній удар у дев'ятку</div>
-                        <button class="poll-vote-btn">Голосувати</button>
-                    </div>
-
-                    <div class="poll-option">
-                        <div class="poll-option-media">🎬</div>
-                        <div class="poll-option-label">TestUser3 — гол головою з кутового</div>
-                        <button class="poll-vote-btn">Голосувати</button>
-                    </div>
-
-                </div>
-                <p class="poll-note">Голосування ще не активне — з'явиться незабаром</p>
+                <div class="polls-list" data-block="video">Завантаження...</div>
             </div>
 
             <div class="voting-type-card">
                 <h3 class="achv-title">📸 Фото-голосування</h3>
-                <p class="poll-question">Який гравець, на вашу думку, кращий?</p>
-                <div class="achievement-content">
-
-                    <div class="poll-option">
-                        <div class="poll-option-media">📸</div>
-                        <div class="poll-option-label">Den1mteN</div>
-                        <button class="poll-vote-btn">Голосувати</button>
-                    </div>
-
-                    <div class="poll-option">
-                        <div class="poll-option-media">📸</div>
-                        <div class="poll-option-label">Valeo</div>
-                        <button class="poll-vote-btn">Голосувати</button>
-                    </div>
-
-                    <div class="poll-option">
-                        <div class="poll-option-media">📸</div>
-                        <div class="poll-option-label">TestUser3</div>
-                        <button class="poll-vote-btn">Голосувати</button>
-                    </div>
-
-                </div>
-                <p class="poll-note">Голосування ще не активне — з'явиться незабаром</p>
+                <div class="polls-list" data-block="photo">Завантаження...</div>
             </div>
 
-        </div>
-
-    </div>
 
         </div>
 
@@ -1209,7 +1329,7 @@ body{
 
 </div>
 
-<script src="/js/efootball-forum.js?v=6"></script>
+<script src="/js/efootball-forum.js?v=links2"></script>
 <script>
 
 function changeVideo(videoPath){
@@ -1234,7 +1354,58 @@ setInterval(()=>{
 
 </script>
 
-    <script src="/js/achievements.js?v=2"></script>
-</body>
-</html>
+    <script src="/js/achievements.js?v=4"></script>
+    <script src="/js/polls.js?v=3"></script>
+    <script src="/js/polls-admin.js?v=1"></script>
+    <script src="/js/tournament-matches.js?v=3"></script>
+    <script src="/js/tournament-archive.js?v=3"></script>
+    <script src="/js/tournament-lifecycle.js?v=1"></script>
+    <script src="/js/launch-week.js?v=3"></script>
+    <script src="/js/efootball-showcase-admin.js?v=1"></script>
 
+<div id="pollLightbox" class="poll-lightbox" role="dialog" aria-modal="true" aria-label="Перегляд зображення">
+    <button type="button" id="pollLightboxClose" class="poll-lightbox-close" aria-label="Закрити">×</button>
+    <img id="pollLightboxImg" src="" alt="">
+</div>
+<script>
+(function () {
+    var box = document.getElementById("pollLightbox");
+    var img = document.getElementById("pollLightboxImg");
+    var closeBtn = document.getElementById("pollLightboxClose");
+    if (!box || !img || !closeBtn) return;
+
+    function openLightbox(src, alt) {
+        img.src = src;
+        img.alt = alt || "";
+        box.classList.add("is-open");
+    }
+    function closeLightbox() {
+        box.classList.remove("is-open");
+        img.src = "";
+    }
+
+    document.addEventListener("click", function (e) {
+        var targetImg = e.target.closest(".poll-opt img, .poll-media");
+        if (targetImg && targetImg.getAttribute("src")) {
+            // Якщо опитування завершене або користувач клікнув безпосередньо по картинці — відкриваємо у повний розмір
+            e.preventDefault();
+            e.stopPropagation();
+            openLightbox(targetImg.getAttribute("src"), targetImg.getAttribute("alt"));
+            return;
+        }
+        if (e.target === box || e.target === closeBtn) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && box.classList.contains("is-open")) {
+            closeLightbox();
+        }
+    });
+})();
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Base · Den1mteN Space</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/layout.css?v=4">
+<link rel="stylesheet" href="/css/menu.css?v=1">
+<link rel="stylesheet" href="/css/cards.css">
+<link rel="stylesheet" href="/css/auth.css">
+<link rel="stylesheet" href="/css/profile-panel.css?v=awards1">
+<link rel="stylesheet" href="/css/anime.css?v=1">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22">
+</head>
+<body>
+<div class="bg"></div><div class="bg-overlay"></div><div class="glow"></div>
+<div class="brand"><h1>Den1mteN</h1><p>space • anime base • catalog • ratings</p></div>
+<div class="menu">
+    <a href="/">Home</a><a href="/music.html">Music</a><a href="/blog.html">Blog</a>
+    <a href="/healthy.html">Healthy</a><a href="/efootball.html">eFootball</a><a href="/notes.html">Notes</a>
+    <a href="/anime.html" class="active">Anime</a>
+</div>
+<div id="userPanel"></div>
+<div class="anime-container">
+    <div class="anime-header-card">
+        <div><h2>🌌 База Аніме Спільноти</h2><p class="anime-subtitle">Рекомендації, каталог тайтлів та оцінки учасників</p></div>
+        <div class="anime-controls">
+            <input type="text" id="animeSearch" placeholder="Пошук...">
+            <select id="animeSort"><option value="rating">За рейтингом ★</option><option value="newest">Нові</option></select>
+            <button type="button" id="animeToggleAddBtn" class="anime-admin-toggle" hidden>➕ Додати аніме</button>
+        </div>
+    </div>
+    <form id="animeAddForm" class="anime-add-form" hidden>
+        <h3>➕ Додати нове аніме</h3>
+        <div class="anime-form-grid">
+            <input type="text" name="title" placeholder="Назва аніме *" required>
+            <input type="text" name="original_title" placeholder="Оригінальна назва">
+            <input type="text" name="genres" placeholder="Жанри (Екшен, Фентезі)">
+            <input type="number" name="release_year" placeholder="Рік виходу">
+            <input type="text" name="episodes" placeholder="Серій (напр. 24 еп.)">
+            <input type="url" name="poster_url" placeholder="URL постера">
+        </div>
+        <div class="anime-file-row"><label>🖼️ Постер файлом: <input type="file" name="poster" accept="image/*"></label></div>
+        <textarea name="description" rows="3" placeholder="Короткий опис..."></textarea>
+        <div class="anime-form-actions"><button type="submit" class="anime-submit-btn">💾 Зберегти</button><span id="animeFormStatus" class="anime-status"></span></div>
+    </form>
+    <div id="animeGrid" class="anime-grid"><div class="anime-loading">Завантаження...</div></div>
+</div>
+<script src="/js/profile-menu.js?v=awards3"></script>
+<script src="/auth.js"></script>
+<script src="/js/anime.js?v=1"></script>
+    <script src="/js/member-link.js?v=2"></script>
+</body></html>

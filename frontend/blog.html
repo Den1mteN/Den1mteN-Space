@@ -899,8 +899,104 @@ body{
     flex-shrink: 0;
 }
 
+
+
+
+.blog-split-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+@media (max-width: 900px) {
+    .blog-split-row {
+        grid-template-columns: 1fr;
+    }
+}
+#jitsiConference:empty {
+    display: none;
+}
+#jitsiConference {
+    width: 100%;
+    min-height: 460px;
+    margin-top: 14px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+.conference-full-stage {
+    grid-column: 1 / -1;
+}
+.penalty-arena {
+    margin-top: 14px;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.penalty-hud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+.penalty-pitch {
+    position: relative;
+    min-height: 170px;
+    border-radius: 14px;
+    padding: 16px;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.7));
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+.penalty-keeper {
+    font-size: 28px;
+    transition: transform 0.25s ease;
+}
+.penalty-ball {
+    font-size: 26px;
+    transition: transform 0.25s ease;
+}
+.penalty-targets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(90px, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+}
+.penalty-target {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: inherit;
+    cursor: pointer;
+}
+.penalty-target:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+.conference-list {
+    margin: 12px 0;
+    display: grid;
+    gap: 10px;
+}
+.conference-admin {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 </style>
+    <link rel="stylesheet" href="/css/launch-week.css?v=2">
+    <link rel="stylesheet" href="/css/blog-inline-comments.css?v=1">
+<link rel="stylesheet" href="/css/devops-terminal.css?v=1">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22">
 </head>
+
+
 
 <body>
 
@@ -982,6 +1078,44 @@ body{
 
     </div>
 
+
+
+<!-- 💻 DEVOPS & LINUX TRAINING SANDBOX -->
+<section class="devops-sandbox" aria-label="Linux Training Terminal">
+    <div class="devops-topbar">
+        <div class="devops-dots"><span></span><span></span><span></span></div>
+        <div class="devops-title">den1mten@space: ~/devops-sandbox (bash)</div>
+        <span class="devops-badge">IT & DevOps Lab</span>
+    </div>
+    <div class="devops-body">
+        <div class="devops-term-pane" id="devopsTermPane">
+            <div class="devops-output" id="devopsOutput"></div>
+            <div class="devops-input-row">
+                <span class="devops-prompt" id="devopsPrompt">den1mten@space:~$</span>
+                <input type="text" id="devopsInput" class="devops-input" placeholder="Введи Linux-команду (напр. help, ls -la, ss -tulpn)..." autocomplete="off" spellcheck="false">
+            </div>
+        </div>
+        <aside class="devops-side-pane">
+            <div class="devops-quest-box">
+                <h4 id="devopsQuestTitle">Квест 1/4: Логи інциденту</h4>
+                <p class="devops-quest-text" id="devopsQuestText">Перейди в /var/log та знайди FLAG у логах Nginx.</p>
+            </div>
+            <div>
+                <div style="color:#94a3b8;font-size:11px;margin-bottom:6px;">Швидкий запуск команд:</div>
+                <div class="devops-chips">
+                    <button type="button" class="devops-chip" data-devcmd="help">help</button>
+                    <button type="button" class="devops-chip" data-devcmd="ls -la">ls -la</button>
+                    <button type="button" class="devops-chip" data-devcmd="cd /var/log">cd /var/log</button>
+                    <button type="button" class="devops-chip" data-devcmd="cat /var/log/nginx-error.log">cat error.log</button>
+                    <button type="button" class="devops-chip" data-devcmd="ss -tulpn">ss -tulpn</button>
+                    <button type="button" class="devops-chip" data-devcmd="docker ps">docker ps</button>
+                    <button type="button" class="devops-chip" data-devcmd="git status">git status</button>
+                    <button type="button" class="devops-chip" data-devcmd="clear">clear</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
 
 <!-- ✍️ CREATE POST -->
 <div id="createPostSection" class="block create-post-section" style="display:none; margin-bottom:30px;">
@@ -1097,6 +1231,60 @@ body{
 
 </div>
 
+
+<div class="blog-split-row">
+<!-- 🎥 ONLINE CONFERENCE -->
+<div id="conferenceSection" class="block">
+    <h2>🎥 Відеочат / Конференція</h2>
+    <p id="conferenceStatus" class="chat-status">Завантаження статусу конференції...</p>
+    <div id="conferenceList" class="conference-list"></div>
+    <div id="conferenceAdmin" class="conference-admin" style="display:none;">
+        <input
+            id="conferenceNameInput"
+            type="text"
+            placeholder="Назва нової кімнати..."
+            maxlength="120"
+        >
+        <button id="createConferenceBtn" type="button">
+            ➕ Створити конференцію
+        </button>
+    </div>
+</div>
+
+<!-- ⚽ PENALTY MINI-GAME -->
+<div class="block">
+    <h2>⚽ Пенальті</h2>
+    <div class="penalty-arena">
+        <div class="penalty-hud">
+            <span>Голи: <strong id="penaltyScore">0</strong></span>
+            <span>Удар: <strong id="penaltyShot">0</strong></span>
+        </div>
+        <div class="penalty-pitch">
+            <div id="penaltyKeeper" class="penalty-keeper">🧤</div>
+            <div id="penaltyBall" class="penalty-ball">⚽</div>
+        </div>
+        <p id="penaltyMessage" class="chat-status">Обери напрямок удару:</p>
+        <div class="penalty-targets">
+            <button type="button" class="penalty-target" data-target="left">↖ Вліво</button>
+            <button type="button" class="penalty-target" data-target="center">⬆ Центр</button>
+            <button type="button" class="penalty-target" data-target="right">↗ Вправо</button>
+            <button type="button" class="penalty-target" data-target="low-left">↙ Низ зліва</button>
+            <button type="button" class="penalty-target" data-target="low-center">⬇ Низ центр</button>
+            <button type="button" class="penalty-target" data-target="low-right">↘ Низ справа</button>
+        </div>
+        <button id="penaltyRestart" type="button" style="margin-top:12px;">
+            🔄 Нова серія
+        </button>
+    </div>
+</div>
+</div>
+
+<!-- 🖥️ JITSI FULL-WIDTH STAGE -->
+<div id="jitsiStageBlock" class="block conference-full-stage" style="display:none;">
+    <h2>🖥️ Екран конференції</h2>
+    <div id="jitsiConference"></div>
+</div>
+
 <!-- 📰 POST MODAL -->
 <div id="postModal" class="post-modal">
 
@@ -1206,8 +1394,30 @@ setInterval(()=>{
 
 </script>
 
-<script src="/js/blog.js?v=7"></script>
+<script src="https://meet.jit.si/external_api.js"></script>
+<script src="/js/blog.js?v=9"></script>
 
+
+    <script src="/js/launch-week.js?v=3"></script>
+    <script src="/js/blog-inline-comments.js?v=2"></script>
+<script src="/js/member-link.js?v=3"></script>
+<script src="/js/devops-terminal.js?v=1"></script>
+
+<script>
+(function () {
+    var target = document.getElementById("jitsiConference");
+    var stage = document.getElementById("jitsiStageBlock");
+    if (!target || !stage) return;
+    function syncStage() {
+        var hasContent = target.children.length > 0 || target.textContent.trim().length > 0;
+        stage.style.display = hasContent ? "block" : "none";
+    }
+    syncStage();
+    new MutationObserver(syncStage).observe(target, { childList: true, subtree: true, characterData: true });
+})();
+</script>
 
 </body>
+
+
 </html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard — Den1mteN Space</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css?v=2">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+        <a href="/index.html" class="brand">
+            Den1mteN
+            <span>Space</span>
+        </a>
+
+        <nav class="dashboard-nav">
+            <a href="/index.html">Home</a>
+            <a href="/music.html">Music</a>
+            <a href="/blog.html">Blog</a>
+            <a href="/healthy.html">Healthy</a>
+            <a href="/efootball.html">eFootball</a>
+            <a href="/notes.html">Notes</a>
+    <a href="/market.html">Market</a>
+        </nav>
+
+    </header>
+
+
+    <main class="dashboard-page">
+
+        <section class="dashboard-intro">
+
+            <div>
+                <h1>
+                    Welcome back,
+                    <span id="dashboardUsername">Den1mteN</span> 👋
+                </h1>
+
+                <p>
+                    Your activity in Den1mteN Space
+                </p>
+            </div>
+
+            <a href="/index.html" class="back-home">
+                ← Home
+            </a>
+
+        </section>
+
+
+<section class="dashboard-stats">
+
+    <a href="/notes.html" class="stat-card">
+        <div class="stat-icon">📝</div>
+        <div>
+            <div class="stat-label">Notes</div>
+            <div class="stat-value" id="notesCount">0</div>
+        </div>
+    </a>
+
+    <a href="/efootball.html" class="stat-card">
+        <div class="stat-icon">💬</div>
+        <div>
+            <div class="stat-label">Forum posts</div>
+            <div class="stat-value" id="forumPostsCount">0</div>
+        </div>
+    </a>
+
+    <div class="stat-card">
+        <div class="stat-icon">❤️</div>
+        <div>
+            <div class="stat-label">Likes</div>
+            <div class="stat-value" id="likesCount">0</div>
+        </div>
+    </div>
+
+    <a href="/blog.html" class="stat-card">
+        <div class="stat-icon">👁</div>
+        <div>
+            <div class="stat-label">Blog views</div>
+            <div class="stat-value" id="blogViews">0</div>
+        </div>
+    </a>
+
+</section>
+
+        <section class="activity-section">
+
+            <h2>Latest activity</h2>
+
+            <div
+                id="activityList"
+                class="activity-list"
+            >
+                <div class="activity-loading">
+                    Loading activity...
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-links">
+
+            <a
+                href="/notes.html"
+                class="dashboard-link"
+            >
+                📝 Open Notes
+            </a>
+
+            <a
+                href="/efootball.html"
+                class="dashboard-link"
+            >
+                ⚽ Open eFootball
+            </a>
+
+            <a
+                href="/blog.html"
+                class="dashboard-link"
+            >
+                ✍️ Open Blog
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <script src="/js/dashboard.js?v=1"></script>
+
+<script src="/js/member-link.js?v=2"></script>
+</body>
+</html>

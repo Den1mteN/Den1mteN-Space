@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Market • Den1mteN Space</title>
+
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/menu.css?v=1">
+<link rel="stylesheet" href="/css/gifts.css?v=3">
+<link rel="stylesheet" href="/css/market.css?v=3">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22">
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="bg-overlay"></div>
+<div class="glow"></div>
+
+<div class="brand">
+    <h1>Den1mteN</h1>
+    <p>space • music • thoughts • notes • eFootball</p>
+</div>
+
+<div class="menu">
+    <a href="/">Home</a>
+    <a href="/music.html">Music</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/healthy.html">Healthy</a>
+    <a href="/efootball.html">eFootball</a>
+    <a href="/notes.html">Notes</a>
+    <a href="/market.html">Market</a>
+</div>
+
+<main class="gifts-page">
+
+    <header class="gifts-head">
+        <h2 class="gifts-title">🛍️ Community Market</h2>
+        <p class="gifts-sub">Оголошення учасників спільноти</p>
+    </header>
+
+    <div class="gifts-notice" id="marketNotice" hidden></div>
+
+    <div class="market-safety">
+        Оплата й доставка відбуваються між учасниками поза сайтом. Не надсилайте
+        передоплату незнайомим людям і не передавайте особисті дані без потреби.
+        Нові оголошення публікуються після перевірки модератором.
+    </div>
+
+    <section class="gifts-section" id="adminSection" hidden>
+        <h3>На розгляді (модерація)</h3>
+        <div class="market-list" id="pendingList"></div>
+    </section>
+
+    <section class="gifts-section">
+        <h3>Оголошення</h3>
+        <div class="market-filter">
+            <label for="categoryFilter">Категорія</label>
+            <select id="categoryFilter">
+                <option value="">Усі</option>
+                <option value="electronics">Електроніка</option>
+                <option value="clothes">Одяг</option>
+                <option value="home">Дім</option>
+                <option value="hobby">Хобі</option>
+                <option value="services">Послуги</option>
+                <option value="other">Інше</option>
+            </select>
+            <label class="public-toggle"><input id="freeFilter" type="checkbox"> Лише безкоштовні</label>
+        </div>
+        <div class="market-grid" id="marketGrid">Завантаження...</div>
+    </section>
+
+    <section class="gifts-section">
+        <h3>Додати оголошення</h3>
+        <div class="send-form">
+
+            <div class="market-edit-banner" id="mEditBanner" hidden><span id="mEditText"></span> <button type="button" class="market-btn" id="mEditCancel">Скасувати редагування</button></div>
+
+            <input id="mTitle" type="text" placeholder="Назва" maxlength="100" autocomplete="off">
+
+            <select id="mCategory">
+                <option value="">Оберіть категорію</option>
+                <option value="electronics">Електроніка</option>
+                <option value="clothes">Одяг</option>
+                <option value="home">Дім</option>
+                <option value="hobby">Хобі</option>
+                <option value="services">Послуги</option>
+                <option value="other">Інше</option>
+            </select>
+
+            <input id="mPrice" type="text" placeholder="Ціна, наприклад 500 грн або договірна" maxlength="40" autocomplete="off">
+
+            <label class="public-toggle"><input id="mFree" type="checkbox"> Віддам даром</label>
+
+            <input id="mContact" type="text" placeholder="Як з вами зв’язатись, наприклад Telegram @нік" maxlength="100" autocomplete="off">
+
+            <textarea id="mDescription" placeholder="Опис: що пропонуєте, стан, умови" maxlength="2000" rows="5"></textarea>
+
+            <div class="market-keep" id="mKeep" hidden></div>
+
+            <label class="photo-label">Фото (до 3 штук, JPG, PNG або WebP, до 3 МБ кожне)</label>
+            <input id="mPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+
+            <button id="mSubmit" type="button">Надіслати на розгляд</button>
+            <div class="send-status" id="mStatus"></div>
+
+        </div>
+    </section>
+
+    <section class="gifts-section">
+        <h3>Мої оголошення</h3>
+        <div class="market-list" id="myListings"></div>
+    </section>
+
+</main>
+
+<script src="/js/market.js?v=4"></script>
+<script src="/js/member-link.js?v=2"></script>
+</body>
+</html>
