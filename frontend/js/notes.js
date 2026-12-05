@@ -1895,3 +1895,64 @@ dayElement.appendChild(indicators);
     });
 
 });
+
+// 🔍 Live global search & status filter across Tasks, Notes, Reminders, Goals
+(function initNotesToolbar() {
+    const searchInput = document.getElementById("notesGlobalSearch");
+    const clearBtn = document.getElementById("notesSearchClear");
+    const pills = document.querySelectorAll("#notesFilterPills .notes-pill");
+    if (!searchInput || !pills.length) return;
+
+    let currentFilter = "all";
+    const listIds = ["tasksList", "notesList", "remindersList", "goalsList"];
+
+    function applyFilter() {
+        const q = searchInput.value.trim().toLowerCase();
+        if (clearBtn) clearBtn.hidden = !q;
+
+        listIds.forEach(id => {
+            const container = document.getElementById(id);
+            if (!container) return;
+            Array.from(container.children).forEach(item => {
+                if (item.classList.contains("empty") || item.tagName === "P") return;
+                const text = (item.textContent || "").toLowerCase();
+                const cb = item.querySelector('input[type="checkbox"]');
+                const isDone = item.classList.contains("completed") ||
+                               item.classList.contains("done") ||
+                               (cb && cb.checked);
+
+                const matchesQuery = !q || text.includes(q);
+                const matchesStatus =
+                    currentFilter === "all" ||
+                    (currentFilter === "active" && !isDone) ||
+                    (currentFilter === "done" && isDone);
+
+                item.style.display = (matchesQuery && matchesStatus) ? "" : "none";
+            });
+        });
+    }
+
+    searchInput.addEventListener("input", applyFilter);
+    if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            applyFilter();
+            searchInput.focus();
+        });
+    }
+
+    pills.forEach(btn => {
+        btn.addEventListener("click", () => {
+            pills.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.dataset.filter || "all";
+            applyFilter();
+        });
+    });
+
+    const observer = new MutationObserver(applyFilter);
+    listIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "checked"] });
+    });
+})();

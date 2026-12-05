@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <title>Твій ЗАХИЩЕНИЙ кабінет</title>
 
-<link rel="stylesheet" href="/css/notes.css?v=28">
+<link rel="stylesheet" href="/css/notes.css?v=33">
 
-<script src="/js/notes.js?v=15" defer></script>
+<script src="/js/notes.js?v=16" defer></script>
 <script src="/js/snake.js?v=5" defer></script>
-<script src="/js/session.js?v=1"></script>
+<script src="/js/session.js?v=3"></script>
 <script src="/js/reminder-watcher.js?v=1"></script>
     <link rel="stylesheet" href="/css/launch-week.css?v=2">
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22">
@@ -44,46 +44,30 @@
 
 </div>
 
+
+
 <!-- 📦 CONTENT -->
 <div class="container">
 
-<!-- 📊 NOTES OVERVIEW -->
 
-<div class="notes-overview">
-
-    <div class="overview-card">
-        <div class="overview-icon">📝</div>
-        <div>
-            <div class="overview-label">Notes</div>
-            <div class="overview-value" id="summaryNotes">0</div>
-        </div>
-    </div>
-
-    <div class="overview-card">
-        <div class="overview-icon">✅</div>
-        <div>
-            <div class="overview-label">Tasks</div>
-            <div class="overview-value" id="summaryTasks">0</div>
-        </div>
-    </div>
-
-    <div class="overview-card">
-        <div class="overview-icon">🔔</div>
-        <div>
-            <div class="overview-label">Reminders</div>
-            <div class="overview-value" id="summaryReminders">0</div>
-        </div>
-    </div>
-
-    <div class="overview-card">
-        <div class="overview-icon">🎯</div>
-        <div>
-            <div class="overview-label">Goals</div>
-            <div class="overview-value" id="summaryGoals">0</div>
-        </div>
-    </div>
 
 </div>
+
+
+
+    <!-- 🔍 QUICK SEARCH & FILTERS -->
+    <div class="notes-toolbar" id="notesToolbar">
+        <div class="notes-search-wrap">
+            <span class="notes-search-icon">🔍</span>
+            <input id="notesGlobalSearch" type="text" placeholder="Швидкий пошук по задачах, нотатках, нагадуваннях і цілях..." autocomplete="off">
+            <button type="button" id="notesSearchClear" title="Очистити" hidden>✕</button>
+        </div>
+        <div class="notes-filter-pills" id="notesFilterPills">
+            <button type="button" class="notes-pill active" data-filter="all">Усі</button>
+            <button type="button" class="notes-pill" data-filter="active">Активні</button>
+            <button type="button" class="notes-pill" data-filter="done">Виконані</button>
+        </div>
+    </div>
 
     <!-- 🌌 HERO -->
     <div class="hero">
@@ -279,7 +263,7 @@
 
 <script src="/js/status-hints.js?v=2" defer></script>
     <script src="/js/launch-week.js?v=3"></script>
-<script src="/js/member-link.js?v=2"></script>
+<script src="/js/member-link.js?v=11"></script>
 </body>
 
 </html>
