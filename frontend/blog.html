@@ -943,23 +943,43 @@ body{
 }
 .penalty-pitch {
     position: relative;
-    min-height: 170px;
+    height: 190px;
     border-radius: 14px;
-    padding: 16px;
-    background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.7));
-    border: 1px solid rgba(52, 211, 153, 0.25);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.18), rgba(15, 23, 42, 0.75));
+    border: 1px solid rgba(52, 211, 153, 0.3);
+}
+.penalty-pitch::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 14%;
+    right: 14%;
+    height: 92px;
+    border: 2px dashed rgba(255, 255, 255, 0.26);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    pointer-events: none;
 }
 .penalty-keeper {
-    font-size: 28px;
-    transition: transform 0.25s ease;
+    position: absolute;
+    left: 50%;
+    bottom: 105px;
+    transform: translateX(-50%);
+    font-size: 32px;
+    line-height: 1;
+    z-index: 2;
+    transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s ease;
 }
 .penalty-ball {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
     font-size: 26px;
-    transition: transform 0.25s ease;
+    line-height: 1;
+    z-index: 3;
+    transition: left 0.38s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s ease;
 }
 .penalty-targets {
     display: grid;
@@ -1395,12 +1415,12 @@ setInterval(()=>{
 </script>
 
 <script src="https://meet.jit.si/external_api.js"></script>
-<script src="/js/blog.js?v=9"></script>
+<script src="/js/blog.js?v=12"></script>
 
 
     <script src="/js/launch-week.js?v=3"></script>
     <script src="/js/blog-inline-comments.js?v=2"></script>
-<script src="/js/member-link.js?v=3"></script>
+<script src="/js/member-link.js?v=11"></script>
 <script src="/js/devops-terminal.js?v=1"></script>
 
 <script>

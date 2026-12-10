@@ -1,62 +1,145 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
-<meta charset="UTF-8">
-<title>Den1mteN Space</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Den1mteN Space</title>
+    <script src="/js/session.js?v=3"></script>
 
-<link rel="stylesheet" href="/css/main.css">
-<link rel="stylesheet" href="/css/layout.css?v=8">
-<link rel="stylesheet" href="/css/menu.css?v=1">
-<link rel="stylesheet" href="/css/cards.css">
-<link rel="stylesheet" href="/css/auth.css">
-<link rel="stylesheet" href="/css/profile-panel.css?v=awards1">
-<link rel="stylesheet" href="/css/top-active-block.css?v=1">
-<link rel="stylesheet" href="/css/settings.css">
-
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css?v=8">
+    <link rel="stylesheet" href="/css/menu.css?v=1">
+    <link rel="stylesheet" href="/css/cards.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/profile-panel.css?v=awards2">
+    <link rel="stylesheet" href="/css/top-active-block.css?v=1">
+    <link rel="stylesheet" href="/css/settings.css">
     <link rel="stylesheet" href="/css/launch-week.css?v=2">
     <link rel="stylesheet" href="/css/stickers.css?v=7">
-    <link rel="stylesheet" href="/css/cosmic-splats.css?v=37">
+    <link rel="stylesheet" href="/css/cosmic-splats.css?v=scifiportals1">
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22">
 </head>
-
-
 <body>
 
 <div class="bg"></div>
 <div class="bg-overlay"></div>
 <div class="glow"></div>
 
-<!-- 🧠 BRAND -->
+<!-- BRAND -->
 <div class="brand">
-
     <h1>Den1mteN</h1>
-
-    <p>
-        space • music • thoughts • notes • eFootball
-    </p>
-
+    <p>space • music • thoughts • notes • eFootball</p>
 </div>
 
-<!-- 🧭 MENU -->
-<div class="menu">
-
+<!-- MENU -->
+<nav class="menu" aria-label="Головне меню">
     <a href="/">Home</a>
-
     <a href="/music.html">Music</a>
-
     <a href="/blog.html">Blog</a>
-
     <a href="/healthy.html">Healthy</a>
-
     <a href="/efootball.html">eFootball</a>
-
     <a href="/notes.html">Notes</a>
-
-</div>
+</nav>
 
 <div id="userPanel"></div>
 
-<!-- FUTURE TAB PLACEHOLDERS (DESKTOP) -->
+<!-- 👤 HIGHLIGHTED FULL PROFILE & MESSAGES BANNER (HOME) -->
+<div id="homeFullProfileBar" hidden style="max-width:680px;margin:14px auto 18px;padding:0 14px;position:relative;z-index:25;">
+    <a id="homeFullProfileLink" data-direct-profile="1" href="/member.html" style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;border-radius:16px;text-decoration:none;background:linear-gradient(135deg,rgba(14,165,233,0.22) 0%,rgba(34,229,255,0.14) 50%,rgba(168,85,247,0.2) 100%);border:1.5px solid rgba(34,229,255,0.65);box-shadow:0 0 24px rgba(34,229,255,0.28),inset 0 0 16px rgba(34,229,255,0.12);color:#ffffff;transition:transform 0.18s ease,box-shadow 0.18s ease;">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <span style="width:38px;height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:rgba(34,229,255,0.2);border:1px solid rgba(34,229,255,0.5);font-size:19px;flex-shrink:0;">👤</span>
+            <div style="min-width:0;">
+                <div style="font-size:14.5px;font-weight:800;letter-spacing:0.01em;color:#ffffff;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span id="homeFullProfileTitle">Мій повний профіль</span>
+                    <span id="homeDmUnreadPill" hidden style="padding:2px 8px;border-radius:999px;background:#f43f5e;color:#fff;font-size:11px;font-weight:800;box-shadow:0 2px 10px rgba(244,63,94,0.55);">0 нових</span>
+                </div>
+                <div style="font-size:12px;color:#bae6fd;margin-top:2px;">Архів фото, коментарі та особисті повідомлення</div>
+            </div>
+        </div>
+        <span style="padding:7px 12px;border-radius:10px;background:rgba(34,229,255,0.22);border:1px solid rgba(34,229,255,0.5);color:#22e5ff;font-size:12.5px;font-weight:800;white-space:nowrap;flex-shrink:0;">Відкрити →</span>
+    </a>
+</div>
+<script>
+(function () {
+    function decodeUser(token) {
+        if (!token) return "";
+        try {
+            var part = token.split(".")[1];
+            if (!part) return "";
+            var b64 = part.replace(/-/g, "+").replace(/_/g, "/");
+            while (b64.length % 4) b64 += "=";
+            var json = decodeURIComponent(atob(b64).split("").map(function (c) {
+                return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(""));
+            var payload = JSON.parse(json);
+            return String(payload.username || payload.user || payload.name || "").trim();
+        } catch (_) { return ""; }
+    }
+
+    function syncHomeProfileBar() {
+        var bar = document.getElementById("homeFullProfileBar");
+        var link = document.getElementById("homeFullProfileLink");
+        var title = document.getElementById("homeFullProfileTitle");
+        var pill = document.getElementById("homeDmUnreadPill");
+        if (!bar || !link) return;
+
+        var token = localStorage.getItem("token");
+        var uname = decodeUser(token);
+        if (!token || !uname) {
+            bar.hidden = true;
+            return;
+        }
+
+        bar.hidden = false;
+        link.href = "/member.html?u=" + encodeURIComponent(uname);
+        if (!link.dataset.directBound) {
+            link.dataset.directBound = "1";
+            link.addEventListener("click", function (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+                ev.stopImmediatePropagation();
+                window.location.href = link.href;
+            }, true);
+        }
+        if (title) {
+            title.textContent = "Профіль @" + uname;
+            title.setAttribute("data-member", uname);
+            var roleCache = {};
+            try { roleCache = JSON.parse(localStorage.getItem("den1mten_member_roles_v1") || "{}") || {}; } catch (_) {}
+            var cachedRole = roleCache[uname.toLowerCase()] || "";
+            var isAdm = cachedRole === "admin" || /^(super_?admin|admin([_-].*)?)$/i.test(uname);
+            var isMod = !isAdm && (cachedRole === "mod" || /^(moder|mod)([_-].*)?$/i.test(uname));
+            if (isAdm) {
+                title.classList.add("member-role-admin");
+            } else if (isMod) {
+                title.classList.add("member-role-mod");
+            }
+        }
+
+        fetch("/api/messages/unread-count", {
+            headers: { Authorization: "Bearer " + token },
+            cache: "no-store"
+        })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+            if (!d || !d.success || !pill) return;
+            var cnt = Number(d.unread || 0);
+            pill.textContent = "💬 " + cnt + " нових";
+            pill.hidden = cnt < 1;
+        })
+        .catch(function () {});
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", syncHomeProfileBar);
+    } else {
+        syncHomeProfileBar();
+    }
+    setInterval(syncHomeProfileBar, 15000);
+})();
+</script>
+
+<!-- FUTURE TAB PLACEHOLDERS (DESKTOP & MOBILE) -->
 <div class="tab-splat-placeholders" aria-label="Майбутні вкладки">
     <div class="tab-splat tab-splat--1"><span>тут може бути ваша вкладка</span></div>
     <div class="tab-splat tab-splat--2"><span>тут може бути ваша вкладка</span></div>
@@ -69,315 +152,107 @@
 
 <!-- TOP CARDS -->
 <div class="top-cards">
-
-    <!-- GIFTS & AWARDS -->
-
-<section class="top-card gifts-card" id="giftsCard">
-    <span class=\"splat-label\">Gifts</span>
-</section>
-
-    <!-- 🔥 FEATURED POST -->
-    <section class="top-card featured-card">
-        <div class="featured-post" id="featured-post">
-
-            Loading...
-
-        </div>
+    <section class="top-card gifts-card" id="giftsCard">
+        <span class="splat-label">Gifts</span>
     </section>
 
-    <!-- COMMUNITY MARKET -->
+    <section class="top-card featured-card">
+        <div class="featured-post" id="featured-post">Loading...</div>
+    </section>
+
     <section class="top-card market-card" id="marketCard">
-    <span class=\"splat-label\">Market</span>
-</section>
-
+        <span class="splat-label">Market</span>
+    </section>
 </div>
 
+<!-- PHOTOS -->
 <div class="photos">
-
-    <!-- LEFT PHOTO -->
     <div class="photo-card left-photo">
-        <img src="/assets/images/ava.jpg">
+        <img src="/assets/images/ava.jpg" alt="Den1mteN avatar" loading="lazy">
     </div>
-
-    <!-- RIGHT PHOTO -->
     <div class="photo-card right-photo">
-        <img src="/assets/images/devil.jpg">
-
+        <img src="/assets/images/devil.jpg" alt="Den1mteN artwork" loading="lazy">
+    </div>
 </div>
 
-    </div>
+<!-- HOME ROW -->
 <div class="home-row">
-
     <section>
-
         <h2>🎵 Latest Music</h2>
-
-        <div id="tracks">
-
-            Loading...
-
-        </div>
-
-
+        <div id="tracks">Loading...</div>
     </section>
 
     <section id="animeHomeSection" class="anime-home-card" onclick="location.href='/anime.html'" style="cursor:pointer;" title="Відкрити базу аніме">
-    <span class=\"splat-label\">Anime</span>
-</section>
-
-    <section id="popularForumSection" style="cursor:pointer;" title="Перейти до теми">
-
-        <h2>⚽ Найпопулярніша тема eFootball</h2>
-
-        <div id="popularForumPost">
-
-            Loading...
-
-        </div>
-
+        <span class="splat-label">Anime</span>
     </section>
 
+    <section id="popularForumSection" style="cursor:pointer;" title="Перейти до теми">
+        <h2>⚽ Найпопулярніша тема eFootball</h2>
+        <div id="popularForumPost">Loading...</div>
+    </section>
 </div>
 
-<!-- LOGIN MODAL -->
-
+<!-- LOGIN & REGISTER MODAL -->
 <div id="loginModal">
-
     <div class="loginWindow">
+        <span id="closeLogin">×</span>
+        <h2>Welcome back</h2>
+        <p>Enter your Space</p>
+        <input id="email" type="email" placeholder="Email">
+        <input id="password" type="password" placeholder="Password">
+        <button id="loginBtn">Login</button>
+        <button id="registerOpen">Create account</button>
 
-        <span id="closeLogin">&times;</span>
-
-<h2>Welcome back</h2>
-
-<p>
-
-    Enter your Space
-
-</p>
-
-
-        <input
-            id="email"
-            type="email"
-            placeholder="Email">
-
-        <input
-            id="password"
-            type="password"
-            placeholder="Password">
-
-        <button id="loginBtn">
-
-            Login
-
-        </button>
-
-        <button id="registerOpen">
-    Create account
-       </button>
-
-    <div id="registerModal" class="loginWindow">
-
-    <span id="closeRegister">&times;</span>
-
-    <h2>Create account</h2>
-
-    <input
-        id="registerUsername"
-        type="text"
-        placeholder="Username">
-
-    <input
-        id="registerEmail"
-        type="email"
-        placeholder="Email">
-
-    <input
-        id="registerPassword"
-        type="password"
-        placeholder="Password">
-
-    <button id="registerBtn">
-        Register
-    </button>
-
-</div>
-
+        <div id="registerModal" class="loginWindow">
+            <span id="closeRegister">×</span>
+            <h2>Create account</h2>
+            <input id="registerUsername" type="text" placeholder="Username">
+            <input id="registerEmail" type="email" placeholder="Email">
+            <input id="registerPassword" type="password" placeholder="Password">
+            <button id="registerBtn">Register</button>
+        </div>
     </div>
-
 </div>
 
+<!-- SETTINGS MODAL -->
 <div id="settingsModal" class="settings-modal hidden">
-
     <div class="settings-panel">
-
-        <button id="closeSettings" class="settings-close">
-            &times;
-        </button>
-
+        <button id="closeSettings" class="settings-close">×</button>
         <h2>⚙ Settings</h2>
 
-        <!-- USERNAME -->
-
         <div class="settings-section">
-
             <h3>Username</h3>
-
-            <input
-                id="settingsUsername"
-                type="text"
-                placeholder="New username">
-
-            <button id="updateUsernameBtn">
-                Update username
-            </button>
-
+            <input id="settingsUsername" type="text" placeholder="New username">
+            <button id="updateUsernameBtn">Update username</button>
         </div>
 
-        <!-- EMAIL -->
-
         <div class="settings-section">
-
             <h3>Email</h3>
-
-            <input
-                id="settingsEmail"
-                type="email"
-                placeholder="New email">
-
-            <input
-                id="settingsEmailPassword"
-                type="password"
-                placeholder="Current password">
-
-            <button id="updateEmailBtn">
-                Update email
-            </button>
-
+            <input id="settingsEmail" type="email" placeholder="New email">
+            <input id="settingsEmailPassword" type="password" placeholder="Current password">
+            <button id="updateEmailBtn">Update email</button>
         </div>
-
-        <!-- PASSWORD -->
 
         <div class="settings-section">
-
             <h3>Password</h3>
-
-            <input
-                id="currentPassword"
-                type="password"
-                placeholder="Current password">
-
-            <input
-                id="newPassword"
-                type="password"
-                placeholder="New password">
-
-            <input
-                id="confirmPassword"
-                type="password"
-                placeholder="Confirm new password">
-
-            <button id="updatePasswordBtn">
-                Change password
-            </button>
-
+            <input id="currentPassword" type="password" placeholder="Current password">
+            <input id="newPassword" type="password" placeholder="New password">
+            <input id="confirmPassword" type="password" placeholder="Confirm new password">
+            <button id="updatePasswordBtn">Change password</button>
         </div>
-
     </div>
-
 </div>
 
 <script src="/app.js?v=4"></script>
 <script src="/js/profile-menu.js?v=awards3"></script>
 <script src="/js/top-active-block.js?v=2"></script>
-<script src="/auth.js"></script>
+<script src="/auth.js?v=2"></script>
 <script src="/js/settings.js"></script>
-
-    <script src="/js/launch-week.js?v=3"></script>
-    <script src="/js/stickers.js?v=6" defer></script>
-    <script src="/js/home-gifts.js?v=2"></script>
-    <script src="/js/home-market.js?v=2"></script>
-<script src="/js/member-link.js?v=2"></script>
-<script>
-(function () {
-    if (window.__tabSplatsClickBound) return;
-    window.__tabSplatsClickBound = true;
-    document.addEventListener("click", function (e) {
-        var splat = e.target.closest && e.target.closest(".tab-splat");
-        if (!splat) return;
-        splat.classList.add("is-clicked");
-        setTimeout(function () { splat.classList.remove("is-clicked"); }, 220);
-        if (typeof window.onTabSplatClick === "function") {
-            window.onTabSplatClick(splat);
-        }
-    });
-})();
-</script>
-
-<script>
-(function () {
-    if (window.__splatMobileModalInit) return;
-    window.__splatMobileModalInit = true;
-
-    var backdrop = document.createElement("div");
-    backdrop.className = "splat-mobile-backdrop";
-    backdrop.setAttribute("role", "dialog");
-    backdrop.setAttribute("aria-modal", "true");
-    backdrop.setAttribute("aria-hidden", "true");
-    backdrop.innerHTML =
-        "<div class=\"splat-mobile-dialog\">" +
-            "<button type=\"button\" class=\"splat-mobile-close\" aria-label=\"Закрити\">×</button>" +
-            "<div class=\"splat-mobile-badge\" id=\"splatMobileBadge\"></div>" +
-            "<div class=\"splat-mobile-text\" id=\"splatMobileText\"></div>" +
-        "</div>";
-    document.body.appendChild(backdrop);
-
-    var badgeEl = document.getElementById("splatMobileBadge");
-    var textEl = document.getElementById("splatMobileText");
-    var closeBtn = backdrop.querySelector(".splat-mobile-close");
-
-    function closeModal() {
-        backdrop.classList.remove("is-open");
-        backdrop.setAttribute("aria-hidden", "true");
-    }
-
-    function getSplatNumber(splat) {
-        var m = splat.className.match(/tab-splat--(\d+)/);
-        return m ? "Клякса К" + m[1] : "Клякса";
-    }
-
-    function getSplatText(splat) {
-        var span = splat.querySelector("span");
-        var raw = (span ? span.textContent : splat.textContent) || "";
-        raw = raw.trim();
-        return raw || splat.getAttribute("data-splat-text") || splat.getAttribute("aria-label") || "";
-    }
-
-    var prevHandler = window.onTabSplatClick;
-    window.onTabSplatClick = function (splat) {
-        if (typeof prevHandler === "function") {
-            prevHandler(splat);
-        }
-        if (window.innerWidth <= 980) {
-            badgeEl.textContent = getSplatNumber(splat);
-            textEl.textContent = getSplatText(splat);
-            backdrop.setAttribute("aria-hidden", "false");
-            backdrop.classList.add("is-open");
-        }
-    };
-
-    closeBtn.addEventListener("click", closeModal);
-    backdrop.addEventListener("click", function (e) {
-        if (e.target === backdrop) closeModal();
-    });
-    document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && backdrop.classList.contains("is-open")) {
-            closeModal();
-        }
-    });
-})();
-</script>
-
+<script src="/js/launch-week.js?v=3"></script>
+<script src="/js/stickers.js?v=6" defer></script>
+<script src="/js/home-gifts.js?v=3"></script>
+<script src="/js/home-market.js?v=3"></script>
+<script src="/js/member-link.js?v=11"></script>
+<script src="/js/home.js?v=1"></script>
 </body>
-
 </html>

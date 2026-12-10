@@ -840,13 +840,31 @@ body{
 }
 
 </style>
-<script src="/js/session.js?v=2"></script>
+<script src="/js/session.js?v=3"></script>
 <script src="/js/reminder-watcher.js?v=1"></script>
     <link rel="stylesheet" href="/css/achievements.css?v=15">
     <link rel="stylesheet" href="/css/launch-week.css?v=2">
     <link rel="stylesheet" href="/css/efootball-showcase-admin.css?v=2">
-<script src="/js/member-link.js?v=4"></script>
+<script src="/js/member-link.js?v=11"></script>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22">
+
+<style id="tm-list-scroll-fix">
+#tmList, .tm-list, .tm-block .tm-list {
+    display: block !important;
+    max-height: 176px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-right: 6px !important;
+    scrollbar-width: thin;
+}
+#tmList::-webkit-scrollbar, .tm-list::-webkit-scrollbar {
+    width: 6px;
+}
+#tmList::-webkit-scrollbar-thumb, .tm-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+}
+</style>
 </head>
 
 
@@ -913,7 +931,7 @@ body{
 
                 Тут ти знайдеш
                 корисні поради
-                щодо гри eFootball, а наше товариство "Strangers" підкаже що і як.
+                щодо гри eFootball, а наше товариство "eTigers" підкаже що і як.
 
                 <br><br>
 
@@ -931,6 +949,9 @@ body{
         </div>
 
     </div>
+
+    <!-- 🎬 WEEKLY VIDEO & HALL OF FAME (eTigers) -->
+    <section class="card" id="efootballWeeklyVideoRoot" aria-label="Відео тижня та Зал слави eTigers"></section>
 
     <!-- 🏆 ACHIEVEMENTS -->
 
@@ -1099,7 +1120,7 @@ body{
 
             <div class="tournament-card">
 
-                <h3 class="achv-title">🏅 Рейтинг співтовариства "Strangers" (початий 01.11.2027 р.)</h3>
+                <h3 class="achv-title">🏅 Рейтинг співтовариства "eTigers" (початий 01.11.2027 р.)</h3>
 
                 <div class="achv-table-block" data-api="/api/player-stats" data-fields="games,wins,draws,losses,goals_scored,goals_conceded" data-points-label="Очки" data-rating-percent="true">
                     <div class="achv-table-wrap">
@@ -1177,170 +1198,10 @@ body{
 
     </div>
 
-    <!-- 🎬 VIDEO HUB -->
-
-    <div class="card">
-
-        <div class="video-title">
-
-            🎬 Best Goals & Highlights
-
-        </div>
-
-        <div class="video-desc">
-
-            Тут буде
-            головне відео тижня,
-            найкращі голи,
-            ranked gameplay,
-            tutorials
-            та атмосфера eFootball community.
-
-        </div>
-
-        <!-- MAIN PLAYER + POPULAR PHOTO -->
-
-        <div class="video-main-row">
-
-            <div class="main-video-player">
-
-                <video
-                    id="mainVideo"
-                    controls
-                    muted>
-
-                    <source
-                        src="/assets/videos/video_efootball1.mp4"
-                        type="video/mp4">
-
-                </video>
-
-            </div>
-
-            <div class="photo-placeholder-box">
-                Найпопулярніша картинка з'явиться тут
-            </div>
-
-        </div>
-
-        <!-- SELECTOR -->
-
-        <div class="video-section-title">🎬 Насолоджуйся відео</div>
-
-        <div class="video-selector">
-
-            <div
-                class="video-card"
-                onclick="changeVideo('/assets/videos/video_efootball1.mp4')">
-
-                <video muted>
-
-                    <source
-                        src="/assets/videos/video_efootball1.mp4"
-                        type="video/mp4">
-
-                </video>
-
-                <h3>
-                    ⚽ Ностальгія
-                </h3>
-
-            </div>
-
-            <div
-                class="video-card"
-                onclick="changeVideo('/assets/videos/video_efootball2.mp4')">
-
-                <video muted>
-
-                    <source
-                        src="/assets/videos/video_efootball2.mp4"
-                        type="video/mp4">
-
-                </video>
-
-                <h3>
-                    🔥 Top Goals
-                </h3>
-
-            </div>
-
-            <div
-                class="video-card"
-                onclick="changeVideo('/assets/videos/video_efootball3.mp4')">
-
-                <video muted>
-
-                    <source
-                        src="/assets/videos/video_efootball3.mp4"
-                        type="video/mp4">
-
-                </video>
-
-                <h3>
-                    🎮 Ranked Match
-                </h3>
-
-            </div>
-
-            <div
-                class="video-card"
-                onclick="changeVideo('/assets/videos/video_efootball4.mp4')">
-
-                <video muted>
-
-                    <source
-                        src="/assets/videos/video_efootball4.mp4"
-                        type="video/mp4">
-
-                </video>
-
-                <h3>
-                    🧠 Tutorials
-                </h3>
-
-            </div>
-
-        </div>
-
-        <!-- ACHIEVEMENTS SCREENS -->
-
-        <div class="video-section-title">🏆 Дивись та повторюй досягнення</div>
-
-        <div class="screens-grid">
-
-            <div class="screen-placeholder-card">Скрін рахунку з'явиться тут</div>
-            <div class="screen-placeholder-card">Статистика матчу з'явиться тут</div>
-            <div class="screen-placeholder-card">Топ тижня з'явиться тут</div>
-            <div class="screen-placeholder-card">Рекорд сезону з'явиться тут</div>
-
-        </div>
-
-    </div>
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
 </div>
 
 <script src="/js/efootball-forum.js?v=links2"></script>
 <script>
-
-function changeVideo(videoPath){
-
-    const player =
-    document.getElementById('mainVideo');
-
-    player.src = videoPath;
-
-    player.play();
-}
 
 /* ✨ glow */
 
@@ -1362,6 +1223,7 @@ setInterval(()=>{
     <script src="/js/tournament-lifecycle.js?v=1"></script>
     <script src="/js/launch-week.js?v=3"></script>
     <script src="/js/efootball-showcase-admin.js?v=1"></script>
+    <script src="/js/efootball-weekly-video.js?v=2"></script>
 
 <div id="pollLightbox" class="poll-lightbox" role="dialog" aria-modal="true" aria-label="Перегляд зображення">
     <button type="button" id="pollLightboxClose" class="poll-lightbox-close" aria-label="Закрити">×</button>

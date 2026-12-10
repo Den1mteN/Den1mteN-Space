@@ -587,7 +587,6 @@ if (taskInput) {
 
 
 renderTasks();
-console.log("Notes JS loaded");
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -623,7 +622,6 @@ const goalDeadlineInput = document.getElementById("goalDeadlineInput");
 
 
     if (!calendar) {
-        console.log("Calendar not found");
         return;
     }
 
@@ -800,10 +798,6 @@ const goalDeadlineInput = document.getElementById("goalDeadlineInput");
 
         renderReminders();
 
-        console.log(
-            "Selected date:",
-            getDateKey(year, month, day)
-        );
     }
 
     /*

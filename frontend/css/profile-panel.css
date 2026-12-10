@@ -358,3 +358,76 @@
     text-shadow: 0 0 10px rgba(0,255,255,.6);
 
 }
+
+
+/* Den1mteN Space — extendable profile achievements */
+.profile-achievements {
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid rgba(0, 229, 255, 0.24);
+    border-radius: 12px;
+    background: rgba(0, 229, 255, 0.045);
+}
+
+.profile-achievements__heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.profile-achievements__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile-achievement {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 9px;
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    border-radius: 10px;
+    background: rgba(0, 229, 255, 0.055);
+}
+
+.profile-achievement__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: rgba(0, 229, 255, 0.12);
+    font-size: 22px;
+}
+
+.profile-achievement__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.profile-achievement__copy strong {
+    font-size: 13px;
+}
+
+.profile-achievement__copy small {
+    color: inherit;
+    opacity: 0.78;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.profile-achievements__empty {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: 0.8;
+}

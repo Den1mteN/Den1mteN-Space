@@ -375,3 +375,224 @@
         display: none !important;
     }
 }
+
+/* GIFTS & MARKET LABEL SIZE & GLOW */
+#giftsCard .splat-label,
+#marketCard .splat-label {
+    font-size: 64px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.05em !important;
+    line-height: 1.05 !important;
+}
+#giftsCard .splat-label {
+    color: #00f5ff !important;
+    text-shadow:
+        0 0 10px #00f5ff,
+        0 0 22px rgba(0, 245, 255, 0.9),
+        0 0 36px rgba(34, 211, 238, 0.75) !important;
+}
+#marketCard .splat-label {
+    color: #00f5ff !important;
+    text-shadow:
+        0 0 10px #00f5ff,
+        0 0 22px rgba(0, 245, 255, 0.9),
+        0 0 36px rgba(59, 130, 246, 0.75) !important;
+}
+@media (max-width: 980px) {
+    #giftsCard .splat-label,
+    #marketCard .splat-label {
+        font-size: 68px !important;
+    }
+}
+
+/* === SCI-FI RING PORTALS (GIFTS, MARKET, ANIME) === */
+@keyframes portalOrbitCW {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes portalOrbitCCW {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+/* Спільна геометрія та точні центри для всіх трьох порталів (228x228px) */
+#giftsCard.gifts-card,
+#marketCard.market-card,
+#animeHomeSection.anime-home-card {
+    width: 137px !important;
+    min-width: 137px !important;
+    max-width: 137px !important;
+    height: 137px !important;
+    min-height: 137px !important;
+    max-height: 137px !important;
+    padding: 14px !important;
+    z-index: 15 !important;
+    border-radius: 50% !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#giftsCard.gifts-card {
+    left: 43px !important;
+    bottom: 19px !important;
+}
+
+#marketCard.market-card {
+    right: 43px !important;
+    bottom: 19px !important;
+}
+
+#animeHomeSection.anime-home-card {
+    margin: 9px auto !important;
+    align-self: center !important;
+    justify-self: center !important;
+}
+
+/* Зовнішня навігаційна орбіта (HUD-кільце) */
+#giftsCard.gifts-card::before,
+#marketCard.market-card::before,
+#animeHomeSection.anime-home-card::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: -8.5px !important;
+    z-index: -1 !important;
+    border-radius: 50% !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    pointer-events: none !important;
+    animation: portalOrbitCW 26s linear infinite !important;
+    transition: filter 0.35s ease, scale 0.35s ease !important;
+}
+
+/* Внутрішній контур реактора та голографічне ядро */
+#giftsCard.gifts-card::after,
+#marketCard.market-card::after,
+#animeHomeSection.anime-home-card::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 8.5px !important;
+    z-index: -1 !important;
+    border-radius: 50% !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    pointer-events: none !important;
+    animation: portalOrbitCCW 18s linear infinite !important;
+    transition: filter 0.35s ease, scale 0.35s ease !important;
+}
+
+#giftsCard.gifts-card:hover,
+#marketCard.market-card:hover,
+#animeHomeSection.anime-home-card:hover {
+    transform: scale(1.05) !important;
+}
+
+#giftsCard.gifts-card:hover::before,
+#marketCard.market-card:hover::before,
+#animeHomeSection.anime-home-card:hover::before {
+    animation-duration: 9s !important;
+}
+
+#giftsCard.gifts-card:hover::after,
+#marketCard.market-card:hover::after,
+#animeHomeSection.anime-home-card:hover::after {
+    animation-duration: 7s !important;
+}
+
+/* 1. GIFTS — Золото-бурштиновий Sci-Fi портал */
+#giftsCard.gifts-card::before {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Ccircle cx='130' cy='130' r='122' fill='none' stroke='%23ffd166' stroke-width='1.5' stroke-opacity='0.45' stroke-dasharray='18 8 4 8'/%3E%3Ccircle cx='130' cy='130' r='112' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-opacity='0.88' stroke-dasharray='58 22 14 22'/%3E%3Cpath d='M130 4 L130 16 M130 244 L130 256 M4 130 L16 130 M244 130 L256 130' stroke='%23fff3b0' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='130' cy='18' r='4.5' fill='%23fff3b0'/%3E%3Ccircle cx='242' cy='130' r='4' fill='%23ffb703'/%3E%3Ccircle cx='130' cy='242' r='4.5' fill='%23f472b6'/%3E%3Ccircle cx='18' cy='130' r='4' fill='%23ffb703'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 0 18px rgba(255, 183, 3, 0.65)) !important;
+}
+
+#giftsCard.gifts-card::after {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cdefs%3E%3CradialGradient id='gPortalCore' cx='40%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23fff3b0' stop-opacity='0.52'/%3E%3Cstop offset='38%25' stop-color='%23ffb703' stop-opacity='0.78'/%3E%3Cstop offset='76%25' stop-color='%239d174d' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%231e092b' stop-opacity='0.96'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='110' cy='110' r='96' fill='url(%23gPortalCore)' stroke='%23fde68a' stroke-width='2.2' stroke-opacity='0.9'/%3E%3Ccircle cx='110' cy='110' r='83' fill='none' stroke='%23ffd166' stroke-width='2' stroke-dasharray='32 16 6 16' stroke-opacity='0.82'/%3E%3Ccircle cx='110' cy='110' r='70' fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.28'/%3E%3Cellipse cx='86' cy='66' rx='28' ry='13' transform='rotate(-25 86 66)' fill='%23ffffff' fill-opacity='0.26'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 22px rgba(255, 183, 3, 0.45)) !important;
+}
+
+#giftsCard .splat-label {
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #fffbeb !important;
+    text-shadow:
+        0 2px 0 rgba(59, 7, 100, 0.95),
+        0 4px 14px rgba(15, 5, 28, 0.98),
+        0 0 22px rgba(255, 209, 102, 0.85) !important;
+}
+
+/* 2. MARKET — Бірюзово-сапфіровий Sci-Fi портал */
+#marketCard.market-card::before {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Ccircle cx='130' cy='130' r='122' fill='none' stroke='%2367e8f9' stroke-width='1.5' stroke-opacity='0.45' stroke-dasharray='18 8 4 8'/%3E%3Ccircle cx='130' cy='130' r='112' fill='none' stroke='%2306b6d4' stroke-width='3.5' stroke-opacity='0.88' stroke-dasharray='58 22 14 22'/%3E%3Cpath d='M130 4 L130 16 M130 244 L130 256 M4 130 L16 130 M244 130 L256 130' stroke='%23cffafe' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='130' cy='18' r='4.5' fill='%23cffafe'/%3E%3Ccircle cx='242' cy='130' r='4' fill='%2322d3ee'/%3E%3Ccircle cx='130' cy='242' r='4.5' fill='%2334d399'/%3E%3Ccircle cx='18' cy='130' r='4' fill='%2338bdf8'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.65)) !important;
+}
+
+#marketCard.market-card::after {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cdefs%3E%3CradialGradient id='mPortalCore' cx='60%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23cffafe' stop-opacity='0.52'/%3E%3Cstop offset='38%25' stop-color='%2306b6d4' stop-opacity='0.78'/%3E%3Cstop offset='76%25' stop-color='%231d4ed8' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%23071329' stop-opacity='0.96'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='110' cy='110' r='96' fill='url(%23mPortalCore)' stroke='%2367e8f9' stroke-width='2.2' stroke-opacity='0.9'/%3E%3Ccircle cx='110' cy='110' r='83' fill='none' stroke='%2322d3ee' stroke-width='2' stroke-dasharray='32 16 6 16' stroke-opacity='0.82'/%3E%3Ccircle cx='110' cy='110' r='70' fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.28'/%3E%3Cellipse cx='134' cy='66' rx='28' ry='13' transform='rotate(25 134 66)' fill='%23ffffff' fill-opacity='0.26'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 22px rgba(34, 211, 238, 0.45)) !important;
+}
+
+#marketCard .splat-label {
+    font-size: 30px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #ecfeff !important;
+    text-shadow:
+        0 2px 0 rgba(12, 26, 62, 0.95),
+        0 4px 14px rgba(6, 14, 38, 0.98),
+        0 0 22px rgba(34, 211, 238, 0.85) !important;
+}
+
+/* 3. ANIME — Неоново-малиновий та фіолетовий Sci-Fi портал */
+#animeHomeSection.anime-home-card::before {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Ccircle cx='130' cy='130' r='122' fill='none' stroke='%23f472b6' stroke-width='1.5' stroke-opacity='0.48' stroke-dasharray='18 8 4 8'/%3E%3Ccircle cx='130' cy='130' r='112' fill='none' stroke='%23e879f9' stroke-width='3.5' stroke-opacity='0.88' stroke-dasharray='58 22 14 22'/%3E%3Cpath d='M130 4 L130 16 M130 244 L130 256 M4 130 L16 130 M244 130 L256 130' stroke='%23fae8ff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='130' cy='18' r='4.5' fill='%23fae8ff'/%3E%3Ccircle cx='242' cy='130' r='4' fill='%23fbbf24'/%3E%3Ccircle cx='130' cy='242' r='4.5' fill='%23f43f5e'/%3E%3Ccircle cx='18' cy='130' r='4' fill='%23c084fc'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 0 18px rgba(232, 121, 249, 0.65)) !important;
+}
+
+#animeHomeSection.anime-home-card::after {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cdefs%3E%3CradialGradient id='aPortalCore' cx='48%25' cy='30%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23fae8ff' stop-opacity='0.52'/%3E%3Cstop offset='38%25' stop-color='%23d946ef' stop-opacity='0.78'/%3E%3Cstop offset='76%25' stop-color='%23be123c' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%23190929' stop-opacity='0.96'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='110' cy='110' r='96' fill='url(%23aPortalCore)' stroke='%23f472b6' stroke-width='2.2' stroke-opacity='0.9'/%3E%3Ccircle cx='110' cy='110' r='83' fill='none' stroke='%23fbbf24' stroke-width='2' stroke-dasharray='32 16 6 16' stroke-opacity='0.82'/%3E%3Ccircle cx='110' cy='110' r='70' fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.28'/%3E%3Cellipse cx='106' cy='64' rx='30' ry='13' transform='rotate(-12 106 64)' fill='%23ffffff' fill-opacity='0.26'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 22px rgba(244, 63, 94, 0.45)) !important;
+}
+
+#animeHomeSection .splat-label {
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #fff7ed !important;
+    text-shadow:
+        0 2px 0 rgba(76, 5, 25, 0.95),
+        0 4px 14px rgba(24, 6, 36, 0.98),
+        0 0 22px rgba(244, 114, 182, 0.85) !important;
+}
+
+/* Мобільна адаптація для всіх трьох порталів */
+@media (max-width: 1140px) {
+    #giftsCard.gifts-card,
+    #marketCard.market-card {
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 126px !important;
+        min-width: 126px !important;
+        max-width: 126px !important;
+        height: 126px !important;
+        min-height: 126px !important;
+        max-height: 126px !important;
+        margin: 12px auto 18px !important;
+    }
+}
+
+@media (max-width: 980px) {
+    #animeHomeSection.anime-home-card {
+        width: 126px !important;
+        min-width: 126px !important;
+        max-width: 126px !important;
+        height: 126px !important;
+        min-height: 126px !important;
+        max-height: 126px !important;
+        margin: 14px auto 18px !important;
+    }
+}

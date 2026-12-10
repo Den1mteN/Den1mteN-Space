@@ -1,0 +1,115 @@
+.efootball-showcase-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 229, 255, 0.18);
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.efootball-showcase-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 12px;
+}
+
+.efootball-showcase-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  color: #b9c8ce;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  background: rgba(8, 15, 22, 0.72);
+}
+
+.efootball-showcase-admin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.efootball-showcase-btn {
+  flex: 1 1 135px;
+  min-height: 38px;
+  padding: 8px 12px;
+  color: #dffaff;
+  background: rgba(0, 229, 255, 0.10);
+  border: 1px solid rgba(0, 229, 255, 0.32);
+  border-radius: 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.efootball-showcase-btn:hover {
+  background: rgba(0, 229, 255, 0.20);
+}
+
+.efootball-showcase-btn.efootball-showcase-delete {
+  color: #ffc1c1;
+  border-color: rgba(255, 105, 105, 0.35);
+  background: rgba(255, 70, 70, 0.08);
+}
+
+.efootball-showcase-btn:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.efootball-showcase-status {
+  flex: 1 0 100%;
+  min-height: 1.4em;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .efootball-showcase-btn {
+    flex-basis: 100%;
+  }
+}
+
+/* === DESKTOP SHOWCASE BALANCE (KEEP MOBILE UNTOUCHED) === */
+@media (min-width: 769px) {
+  .achievements-grid .achievement-card:has(.efootball-showcase-frame) {
+    display: flex;
+    flex-direction: column;
+  }
+  .achievements-grid .achievement-card:has(.efootball-showcase-frame) .achv-panel.active {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding-top: 12px;
+  }
+  .efootball-showcase-frame {
+    aspect-ratio: 16 / 10;
+    max-height: 290px;
+    width: 100%;
+    flex: 1 1 auto;
+  }
+  .efootball-showcase-admin {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  .efootball-showcase-status {
+    min-height: 0;
+    line-height: 1.3;
+  }
+  .efootball-showcase-status:empty {
+    display: none;
+  }
+}

@@ -17,7 +17,7 @@ function renderProfileMenu(username) {
             <div class="profile-header">
 
                 <div class="profile-avatar">
-        <img id="profileAvatar" src="/assets/images/default-avatar.png">
+        <img id="profileAvatar" src="/assets/images/default-avatar.png?v=2">
                 </div>
 
 <div class="profile-user">
@@ -291,11 +291,15 @@ fetch("/api/me", {
             }
 
             let topActive = null;
+            let stickerCreator = null;
             const badgesData = await badgesPromise;
             if (badgesData && badgesData.success === true && Array.isArray(badgesData.badges)) {
                 topActive = badgesData.badges.find(badge =>
                     badge.badge_key === "top-active" &&
                     badge.period_key === "launch-2026"
+                ) || null;
+                stickerCreator = badgesData.badges.find(badge =>
+                    badge.badge_key === "sticker-creator"
                 ) || null;
             }
 
@@ -315,6 +319,13 @@ fetch("/api/me", {
                         : "",
                     icon: "🏆",
                     earned: topActive !== null
+                },
+                {
+                    id: "sticker-creator",
+                    title: "Sticker Muse · Авторка наліпок",
+                    description: "Авторка ідеї та дизайну фірмового стікерпаку Den1mteN Space",
+                    icon: "🎨",
+                    earned: stickerCreator !== null
                 }
             ];
 

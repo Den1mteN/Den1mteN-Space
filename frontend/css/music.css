@@ -1,0 +1,1204 @@
+
+/* === Extracted from music.html === */
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:black;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* 🌌 BACKGROUND */
+
+.bg{
+    position:fixed;
+    inset:0;
+
+    background-image:url('/assets/images/den.jpg');
+    background-size:cover;
+    background-position:center;
+
+    transform:scale(1.05);
+
+    z-index:-5;
+
+    animation:bgMove 18s ease-in-out infinite alternate;
+}
+
+@keyframes bgMove{
+
+    from{
+        transform:scale(1.05) translateX(0px);
+    }
+
+    to{
+        transform:scale(1.09) translateX(-12px);
+    }
+}
+
+/* 🌑 OVERLAY */
+
+.overlay{
+    position:fixed;
+    inset:0;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.68),
+        rgba(0,0,0,0.92)
+    );
+
+    z-index:-4;
+}
+
+/* ✨ GLOW */
+
+.glow{
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle at center,
+        rgba(255,180,0,0.10),
+        transparent 65%
+    );
+
+    z-index:-3;
+
+    animation:pulse 5s infinite;
+}
+
+@keyframes pulse{
+
+    0%{opacity:0.45;}
+    50%{opacity:1;}
+    100%{opacity:0.45;}
+}
+
+/* 🧠 BRAND */
+
+.brand{
+    position:absolute;
+    top:18px;
+    left:25px;
+}
+
+.brand h1{
+
+    margin:0;
+
+    font-size:25px;
+
+    letter-spacing:2px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #ffffff,
+        #ffb400,
+        #ffffff
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.brand p{
+
+    margin:0;
+
+    color:#ffb400;
+
+    font-size:12px;
+
+    letter-spacing:1px;
+}
+
+/* 🧭 MENU */
+
+.top-menu{
+
+    position:absolute;
+
+    top:20px;
+    right:25px;
+}
+
+.top-menu a{
+
+    color:white;
+
+    text-decoration:none;
+
+    margin-left:18px;
+
+    font-weight:bold;
+
+    transition:0.25s;
+}
+
+.top-menu a:hover{
+
+    color:#ffb400;
+
+    text-shadow:0 0 12px #ffb400;
+}
+
+/* 📦 CONTAINER */
+
+.container{
+
+    max-width:1380px;
+
+    margin:auto;
+
+    padding-top:130px;
+    padding-bottom:90px;
+}
+
+/* 🎬 HERO */
+
+.hero{
+
+    display:flex;
+
+    gap:30px;
+
+    align-items:center;
+
+    margin-bottom:45px;
+}
+
+.hero-video{
+
+    width:520px;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    border:
+    1px solid rgba(255,180,0,0.20);
+
+    box-shadow:
+    0 0 40px rgba(255,180,0,0.14);
+}
+
+.hero-video iframe{
+
+    width:100%;
+    height:300px;
+
+    display:block;
+}
+
+.hero-info{
+
+    flex:1;
+
+    background:
+    rgba(255,255,255,0.05);
+
+    border:
+    1px solid rgba(255,255,255,0.06);
+
+    border-radius:30px;
+
+    padding:38px;
+
+    backdrop-filter:blur(12px);
+}
+
+.hero-info h2{
+
+    margin-top:0;
+
+    font-size:48px;
+
+    color:#ffb400;
+}
+
+.hero-info p{
+
+    color:#dddddd;
+
+    line-height:2;
+
+    font-size:18px;
+}
+
+/* 🔥 ON FIRE */
+
+.fire-title{
+
+    font-size:42px;
+
+    color:#ffb400;
+
+    margin-top:70px;
+    margin-bottom:35px;
+
+    text-shadow:
+    0 0 20px rgba(255,180,0,0.35);
+}
+
+.fire-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:30px;
+}
+
+/* 📦 CARD */
+
+.card{
+
+    background:
+    rgba(255,255,255,0.05);
+
+    border:
+    1px solid rgba(255,255,255,0.06);
+
+    border-radius:28px;
+
+    padding:28px;
+
+    backdrop-filter:blur(12px);
+
+    transition:0.3s;
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 0 30px rgba(255,180,0,0.12);
+}
+
+/* 🎵 AUDIO */
+
+.track-title{
+
+    color:#ffb400;
+
+    font-size:28px;
+
+    margin-bottom:20px;
+}
+
+audio{
+
+    width:100%;
+}
+
+.track-meta{
+
+    margin-top:18px;
+
+    color:#aaaaaa;
+}
+
+/* 🎥 VIDEO */
+
+.video-frame{
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+.video-frame iframe,
+.video-frame video{
+
+    width:100%;
+
+    height:300px;
+
+    display:block;
+
+    background:black;
+}
+
+.video-name{
+
+    margin-top:18px;
+
+    color:#ffb400;
+
+    font-size:26px;
+}
+
+.video-desc{
+
+    margin-top:12px;
+
+    color:#cccccc;
+
+    line-height:1.9;
+}
+
+/* 🔘 TABS */
+
+.tabs{
+
+    display:flex;
+
+    gap:18px;
+
+    margin-top:65px;
+    margin-bottom:40px;
+
+    flex-wrap:wrap;
+}
+
+.tabs button{
+
+    padding:14px 24px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:
+    rgba(255,255,255,0.05);
+
+    border:
+    1px solid rgba(255,180,0,0.14);
+
+    color:#ffb400;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.25s;
+}
+
+.tabs button:hover{
+
+    background:#ffb400;
+
+    color:black;
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 0 18px rgba(255,180,0,0.35);
+}
+
+/* 📂 SECTION */
+
+.section{
+
+    display:none;
+
+    animation:fade 0.4s;
+}
+
+.section.active{
+
+    display:block;
+}
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0px);
+    }
+}
+
+/* 📝 LYRICS */
+
+.lyrics-title{
+
+    color:#ffb400;
+
+    font-size:30px;
+
+    margin-bottom:22px;
+}
+
+.lyrics-box{
+
+    background:
+    rgba(255,255,255,0.04);
+
+    border:
+    1px solid rgba(255,255,255,0.05);
+
+    border-radius:24px;
+
+    padding:28px;
+
+    color:#dddddd;
+
+    line-height:2;
+
+    white-space:pre-line;
+}
+
+/* 👤 ARTIST */
+
+.artist{
+
+    display:flex;
+
+    gap:28px;
+
+    align-items:center;
+}
+
+.artist-avatar{
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+
+    overflow:hidden;
+
+    border:
+    2px solid rgba(255,180,0,0.20);
+}
+
+.artist-avatar img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+.artist-info h2{
+
+    color:#ffb400;
+
+    font-size:40px;
+
+    margin-top:0;
+}
+
+.artist-info p{
+
+    color:#dddddd;
+
+    line-height:2;
+}
+
+#addTrackForm input,
+#addTrackForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 14px 16px;
+    margin-top: 10px;
+
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+
+    background: rgba(0,0,0,0.35);
+    color: white;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
+}
+
+#addTrackForm textarea {
+    resize: vertical;
+}
+
+#addTrackForm button {
+    margin-top: 10px;
+}
+
+
+#addVideoForm input,
+#addVideoForm textarea,
+#addVideoForm select {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 14px 16px;
+    margin-top: 10px;
+
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+
+    background: rgba(0,0,0,0.35);
+    color: white;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
+}
+
+#addVideoForm select option {
+    background: #1a1a1a;
+    color: white;
+}
+
+#addVideoForm textarea {
+    resize: vertical;
+}
+
+#addVideoForm button {
+    margin-top: 10px;
+}
+
+
+.fire-grid .track-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.fire-grid .track-meta span {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.fire-grid .fire-badge {
+    background: rgba(255, 100, 50, 0.2);
+    border: 1px solid rgba(255, 120, 50, 0.5);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-weight: 600;
+    opacity: 1 !important;
+}
+
+.music-edit-form {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,180,0,0.20);
+    background: rgba(0,0,0,0.25);
+}
+
+.music-edit-form input,
+.music-edit-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+    margin-top: 8px;
+
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+
+    background: rgba(0,0,0,0.35);
+    color: white;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
+}
+
+.music-edit-form textarea {
+    resize: vertical;
+}
+
+.music-edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.music-edit-actions button {
+    margin-top: 0;
+}
+
+
+/* 📱 MOBILE ADAPTATION */
+@media (max-width: 768px) {
+    .brand {
+        position: static;
+        padding: 16px 16px 6px;
+        text-align: center;
+    }
+    .top-menu {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 14px;
+        padding: 8px 12px 14px;
+    }
+    .top-menu a {
+        margin-left: 0;
+        font-size: 14px;
+    }
+    .container {
+        padding: 16px 12px 70px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .hero {
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+    .hero-video {
+        width: 100%;
+        border-radius: 18px;
+    }
+    .hero-video iframe {
+        height: 210px;
+    }
+    .hero-info {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+    .tabs button {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 130px;
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+    .section.active {
+        display: block !important;
+        width: 100%;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .fire-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    #tracksContainer, #videosContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+    #tracksContainer .card, #videosContainer .card {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 18px;
+    }
+    .artist {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+.tracks-hero {
+                text-align: center;
+                margin: 0 auto 28px;
+                padding: 24px 20px;
+                border-radius: 26px;
+                background: linear-gradient(135deg, rgba(255, 180, 0, 0.12), rgba(255, 255, 255, 0.03));
+                border: 1px solid rgba(255, 180, 0, 0.24);
+                backdrop-filter: blur(12px);
+            }
+            .tracks-hero-badge {
+                display: inline-block;
+                padding: 5px 14px;
+                border-radius: 999px;
+                background: rgba(255, 180, 0, 0.16);
+                border: 1px solid rgba(255, 180, 0, 0.4);
+                color: #ffb400;
+                font-size: 12px;
+                font-weight: bold;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                margin-bottom: 10px;
+            }
+            .tracks-hero h2 {
+                margin: 0 0 8px;
+                font-size: 30px;
+                letter-spacing: 1px;
+                background: linear-gradient(90deg, #ffffff, #ffb400, #ffffff);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .tracks-hero p {
+                margin: 0;
+                color: #cbd5e1;
+                font-size: 14px;
+            }
+
+            #tracks #addTrackForm {
+                max-width: 680px;
+                margin: 0 auto 30px;
+                border: 1px solid rgba(255, 180, 0, 0.28);
+                background: rgba(15, 18, 28, 0.78);
+            }
+            #tracks #addTrackForm input[type="text"],
+            #tracks #addTrackForm textarea,
+            #tracks #addTrackForm input[type="file"] {
+                width: 100%;
+                box-sizing: border-box;
+                margin-bottom: 12px;
+                padding: 12px 14px;
+                border-radius: 14px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                background: rgba(0, 0, 0, 0.45);
+                color: #fff;
+                font-size: 14px;
+            }
+            #tracks #addTrackForm input:focus,
+            #tracks #addTrackForm textarea:focus {
+                outline: none;
+                border-color: #ffb400;
+                box-shadow: 0 0 0 3px rgba(255, 180, 0, 0.15);
+            }
+            #tracks #submitNewTrackButton {
+                background: linear-gradient(135deg, #ffb400, #ff8c00);
+                color: #0b0f19;
+                font-weight: bold;
+                border: none;
+                border-radius: 14px;
+                padding: 12px 22px;
+                cursor: pointer;
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+            #tracks #submitNewTrackButton:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 24px rgba(255, 180, 0, 0.35);
+            }
+
+            #tracksContainer {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+                gap: 24px;
+                align-items: start;
+            }
+            @media (max-width: 520px) {
+                #tracksContainer {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            #tracksContainer .card {
+                position: relative;
+                background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(10, 12, 20, 0.85));
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 24px;
+                padding: 24px;
+                transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            }
+            #tracksContainer .card:hover {
+                transform: translateY(-4px);
+                border-color: rgba(255, 180, 0, 0.42);
+                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 180, 0, 0.14);
+            }
+            #tracksContainer .card.is-playing {
+                border-color: #ffb400;
+                box-shadow: 0 0 34px rgba(255, 180, 0, 0.28);
+            }
+
+            #tracksContainer .track-title {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 22px;
+                font-weight: bold;
+                color: #ffb400;
+                margin-bottom: 10px;
+                line-height: 1.3;
+            }
+            #tracksContainer .track-title::before {
+                content: "💿";
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: rgba(255, 180, 0, 0.14);
+                border: 1px solid rgba(255, 180, 0, 0.35);
+                font-size: 18px;
+                flex-shrink: 0;
+            }
+            #tracksContainer .card.is-playing .track-title::before {
+                animation: trackSpin 4s linear infinite;
+            }
+            @keyframes trackSpin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+
+            #tracksContainer audio {
+                width: 100%;
+                height: 42px;
+                margin: 14px 0;
+                border-radius: 12px;
+                color-scheme: dark;
+                background: rgba(0, 0, 0, 0.45);
+                border: 1px solid rgba(255, 180, 0, 0.22);
+            }
+
+            #tracksContainer .track-meta {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 10px;
+                margin-top: 10px;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+                font-size: 13px;
+                color: #cbd5e1;
+            }
+
+            #tracksContainer button {
+                background: rgba(255, 255, 255, 0.08);
+                color: #f8fafc;
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                border-radius: 999px;
+                padding: 7px 14px;
+                font-size: 13px;
+                cursor: pointer;
+                transition: background 0.2s, border-color 0.2s, transform 0.15s;
+            }
+            #tracksContainer button:hover {
+                background: rgba(255, 180, 0, 0.2);
+                border-color: rgba(255, 180, 0, 0.55);
+                color: #ffb400;
+            }
+
+            #tracksContainer pre,
+            #tracksContainer .track-lyrics {
+                margin-top: 12px;
+                padding: 14px 16px;
+                border-radius: 16px;
+                background: rgba(0, 0, 0, 0.42);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                color: #e2e8f0;
+                font-family: inherit;
+                font-size: 14px;
+                line-height: 1.6;
+                white-space: pre-wrap;
+            }
+
+            #tracksContainer textarea,
+            #tracksContainer input[type="text"] {
+                width: 100%;
+                box-sizing: border-box;
+                margin-top: 8px;
+                margin-bottom: 8px;
+                padding: 10px 12px;
+                border-radius: 12px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                background: rgba(0, 0, 0, 0.45);
+                color: #fff;
+                font-size: 13px;
+            }
+
+.section-hero-box {
+                text-align: center;
+                margin: 0 auto 28px;
+                padding: 24px 20px;
+                border-radius: 26px;
+                background: linear-gradient(135deg, rgba(255, 180, 0, 0.12), rgba(255, 255, 255, 0.03));
+                border: 1px solid rgba(255, 180, 0, 0.24);
+                backdrop-filter: blur(12px);
+            }
+            .section-hero-badge {
+                display: inline-block;
+                padding: 5px 14px;
+                border-radius: 999px;
+                background: rgba(255, 180, 0, 0.16);
+                border: 1px solid rgba(255, 180, 0, 0.4);
+                color: #ffb400;
+                font-size: 12px;
+                font-weight: bold;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                margin-bottom: 10px;
+            }
+            .section-hero-box h2 {
+                margin: 0 0 8px;
+                font-size: 30px;
+                letter-spacing: 1px;
+                background: linear-gradient(90deg, #ffffff, #ffb400, #ffffff);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .section-hero-box p {
+                margin: 0;
+                color: #cbd5e1;
+                font-size: 14px;
+            }
+
+            #videos #addVideoForm,
+            #genius #addGeniusPhotoForm,
+            #genius #addGeniusVideoForm {
+                border: 1px solid rgba(255, 180, 0, 0.28);
+                background: rgba(15, 18, 28, 0.82);
+            }
+            #videos #addVideoForm {
+                max-width: 680px;
+                margin: 0 auto 30px;
+            }
+            #videos #addVideoForm input[type="text"],
+            #videos #addVideoForm textarea,
+            #videos #addVideoForm select,
+            #videos #addVideoForm input[type="file"],
+            #genius #addGeniusPhotoForm input[type="text"],
+            #genius #addGeniusPhotoForm input[type="file"],
+            #genius #addGeniusVideoForm input[type="text"],
+            #genius #addGeniusVideoForm select,
+            #genius #addGeniusVideoForm input[type="file"] {
+                width: 100%;
+                box-sizing: border-box;
+                margin-bottom: 12px;
+                padding: 12px 14px;
+                border-radius: 14px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                background: rgba(0, 0, 0, 0.45);
+                color: #fff;
+                font-size: 14px;
+            }
+            #videos #addVideoForm input:focus,
+            #videos #addVideoForm textarea:focus,
+            #videos #addVideoForm select:focus,
+            #genius #addGeniusPhotoForm input:focus,
+            #genius #addGeniusVideoForm input:focus,
+            #genius #addGeniusVideoForm select:focus {
+                outline: none;
+                border-color: #ffb400;
+                box-shadow: 0 0 0 3px rgba(255, 180, 0, 0.15);
+            }
+            #videos #submitNewVideoButton,
+            #genius #submitNewGeniusPhotoButton,
+            #genius #submitNewGeniusVideoButton {
+                background: linear-gradient(135deg, #ffb400, #ff8c00);
+                color: #0b0f19;
+                font-weight: bold;
+                border: none;
+                border-radius: 14px;
+                padding: 12px 22px;
+                cursor: pointer;
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+            #videos #submitNewVideoButton:hover,
+            #genius #submitNewGeniusPhotoButton:hover,
+            #genius #submitNewGeniusVideoButton:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 24px rgba(255, 180, 0, 0.35);
+            }
+
+            #videosContainer {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+                gap: 24px;
+                align-items: start;
+            }
+            @media (max-width: 520px) {
+                #videosContainer {
+                    grid-template-columns: 1fr;
+                }
+            }
+            #videosContainer .card {
+                background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(10, 12, 20, 0.85));
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 24px;
+                padding: 24px;
+                transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            }
+            #videosContainer .card:hover {
+                transform: translateY(-4px);
+                border-color: rgba(255, 180, 0, 0.42);
+                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 180, 0, 0.14);
+            }
+            #videosContainer .track-title {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 22px;
+                font-weight: bold;
+                color: #ffb400;
+                margin-bottom: 12px;
+            }
+            #videosContainer .track-title::before {
+                content: "🎬";
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: rgba(255, 180, 0, 0.14);
+                border: 1px solid rgba(255, 180, 0, 0.35);
+                font-size: 17px;
+                flex-shrink: 0;
+            }
+            #videosContainer video,
+            #videosContainer iframe {
+                width: 100%;
+                border-radius: 16px;
+                border: 1px solid rgba(255, 180, 0, 0.22);
+                background: #000;
+                margin: 10px 0;
+            }
+            #videosContainer button,
+            #genius .genius-like-button,
+            #genius .genius-comment-form button,
+            #genius .genius-item-delete {
+                background: rgba(255, 255, 255, 0.08);
+                color: #f8fafc;
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                border-radius: 999px;
+                padding: 7px 14px;
+                font-size: 13px;
+                cursor: pointer;
+                transition: background 0.2s, border-color 0.2s, transform 0.15s;
+            }
+            #videosContainer button:hover,
+            #genius .genius-like-button:hover,
+            #genius .genius-comment-form button:hover {
+                background: rgba(255, 180, 0, 0.2);
+                border-color: rgba(255, 180, 0, 0.55);
+                color: #ffb400;
+            }
+            #genius .genius-like-button.is-liked {
+                background: rgba(255, 180, 0, 0.22);
+                border-color: #ffb400;
+                color: #ffb400;
+                font-weight: bold;
+            }
+            #genius .genius-item-delete {
+                margin-top: 12px;
+                border-color: rgba(239, 68, 68, 0.35);
+                color: #fca5a5;
+            }
+            #genius .genius-item-delete:hover {
+                background: rgba(239, 68, 68, 0.2);
+                border-color: #ef4444;
+                color: #fff;
+            }
+            #videosContainer textarea,
+            #videosContainer input[type="text"],
+            #genius .genius-comment-form textarea {
+                width: 100%;
+                box-sizing: border-box;
+                margin-top: 8px;
+                margin-bottom: 8px;
+                padding: 10px 12px;
+                border-radius: 12px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                background: rgba(0, 0, 0, 0.45);
+                color: #fff;
+                font-size: 13px;
+            }
+
+            /* Картки Real Genius у тому ж преміальному скляному стилі */
+            #genius .genius-column-title {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 12px 18px;
+                border-radius: 18px;
+                background: rgba(255, 180, 0, 0.1);
+                border: 1px solid rgba(255, 180, 0, 0.28);
+                color: #ffb400;
+                font-size: 22px;
+                margin: 0;
+            }
+            #genius .genius-item {
+                background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(10, 12, 20, 0.85));
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 24px;
+                padding: 20px;
+                backdrop-filter: blur(12px);
+                transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            }
+            #genius .genius-item:hover {
+                transform: translateY(-4px);
+                border-color: rgba(255, 180, 0, 0.42);
+                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 180, 0, 0.14);
+            }
+            #genius .genius-item video,
+            #genius .genius-item iframe {
+                border-radius: 14px;
+                border: 1px solid rgba(255, 180, 0, 0.2);
+                background: #000;
+            }
+            #genius .genius-item-caption {
+                margin: 14px 0 10px;
+                font-size: 17px;
+                font-weight: 600;
+                color: #f8fafc;
+            }
+            #genius .genius-item-actions {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+                font-size: 13px;
+                color: #cbd5e1;
+            }
+            #genius .genius-comments {
+                margin-top: 14px;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+                font-size: 13px;
+            }
+            #genius .genius-comment {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 7px 10px;
+                margin-bottom: 6px;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.04);
+            }
+            #genius .genius-comment-author {
+                color: #ffb400;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+.genius-split-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+        .genius-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-width: 0;
+        }
+        .genius-column-title {
+            margin: 0;
+            color: #ffb400;
+            font-size: 24px;
+        }
+        .genius-column .genius-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        @media (max-width: 900px) {
+            .genius-split-columns {
+                grid-template-columns: 1fr;
+            }
+        }

@@ -203,9 +203,31 @@ if (registerBtn) {
 // USER PANEL
 // ============================================
 
+function isJwtExpired(token) {
+    if (!token || typeof token !== "string") return true;
+    const parts = token.split(".");
+    if (parts.length < 2) return true;
+    try {
+        const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+        const payload = JSON.parse(atob(base64));
+        if (payload.exp && payload.exp * 1000 <= Date.now()) return true;
+        return false;
+    } catch (e) {
+        return true;
+    }
+}
+
 function updateUserPanel() {
 
-    const token = localStorage.getItem("token");
+    let token = localStorage.getItem("token");
+
+    if (token && isJwtExpired(token)) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("username");
+        localStorage.removeItem("email");
+        token = null;
+    }
+
     const username = localStorage.getItem("username");
 
     const panel = document.getElementById("userPanel");
@@ -216,7 +238,7 @@ function updateUserPanel() {
     // NOT LOGGED
     // -----------------------
 
-    if (!token) {
+    if (!token || !username) {
 
         panel.innerHTML = `
             <button id="loginOpen">

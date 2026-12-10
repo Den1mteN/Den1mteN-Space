@@ -262,7 +262,7 @@ async function loadTrackComments(trackId) {
                 return `
                     <div class="comment-item" data-comment-id="${comment.id}">
                         <div class="comment-meta">
-                            👤 ${escapeHtml(comment.username)}
+                            👤 ${typeof window.memberLinkHtml === "function" ? window.memberLinkHtml(comment.username) : `<span class="member-link" data-member="${escapeHtml(comment.username)}">${escapeHtml(comment.username)}</span>`}
                             • 📅 ${formatDate(comment.created_at)}
                             ${isCommentAuthor ? `
                                 <span class="comment-actions">
@@ -1221,7 +1221,7 @@ async function loadVideoComments(videoId) {
                 return `
                     <div class="comment-item" data-comment-id="${comment.id}">
                         <div class="comment-meta">
-                            👤 ${escapeHtml(comment.username)}
+                            👤 ${typeof window.memberLinkHtml === "function" ? window.memberLinkHtml(comment.username) : `<span class="member-link" data-member="${escapeHtml(comment.username)}">${escapeHtml(comment.username)}</span>`}
                             • 📅 ${formatDate(comment.created_at)}
                             ${isCommentAuthor ? `
                                 <span class="comment-actions">
@@ -2266,19 +2266,45 @@ async function loadFireSection() {
 }
 
 async function initializeMusic() {
+    try { await loadCurrentUser(); } catch (e) { console.error("User init:", e); }
+    try { loadFireSection(); } catch (e) { console.error("Fire init:", e); }
+    try { if (typeof setupAddTrackForm === "function") setupAddTrackForm(); } catch (e) { console.error("Track form:", e); }
+    try { if (typeof setupAddVideoForm === "function") setupAddVideoForm(); } catch (e) { console.error("Video form:", e); }
+    try { if (typeof setupGeniusForms === "function") setupGeniusForms(); } catch (e) { console.error("Genius forms:", e); }
 
-    await loadCurrentUser();
-
-    loadFireSection();
-
-    setupAddTrackForm();
-    setupAddVideoForm();
-    setupGeniusForms();
-
-    await loadTracks();
-    await loadVideos();
-    await loadGeniusGallery();
-
+    await Promise.allSettled([
+        loadTracks(),
+        loadVideos(),
+        typeof loadGeniusGallery === "function" ? loadGeniusGallery() : Promise.resolve()
+    ]);
 }
 
 initializeMusic();
+
+
+document.addEventListener("click", function (event) {
+    if (event.defaultPrevented) return;
+    if (event.button !== undefined && event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.target.closest("button")) return;
+
+    const el = event.target.closest(".comment-meta .member-link, .comment-meta [data-member]");
+    if (!el) return;
+
+    const username = (
+        el.getAttribute("data-member") ||
+        el.getAttribute("data-username") ||
+        el.textContent ||
+        ""
+    ).trim();
+    if (!username || username === "Користувач") return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (typeof window.openMemberProfileModal === "function") {
+        window.openMemberProfileModal(username);
+    } else {
+        window.location.href = "/member.html?u=" + encodeURIComponent(username);
+    }
+}, true);

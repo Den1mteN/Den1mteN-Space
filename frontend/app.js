@@ -178,3 +178,89 @@ async function loadPopularForumPost() {
 }
 
 loadPopularForumPost();
+
+
+async function loadPersonalGifts() {
+    const container = document.getElementById("personalGifts");
+
+    if (!container) {
+        return;
+    }
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        container.textContent = "Увійди в акаунт, щоб побачити свої подарунки.";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/gifts/wallet", {
+            headers: {
+                Authorization: "Bearer " + token
+            },
+            cache: "no-store"
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            container.textContent = "Увійди в акаунт знову, щоб побачити подарунки.";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Не вдалося завантажити гаманець");
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error("API не повернув дані гаманця");
+        }
+
+        const gifts = Array.isArray(data.personal_gifts)
+            ? data.personal_gifts
+            : [];
+
+        container.replaceChildren();
+
+        if (gifts.length === 0) {
+            container.textContent = "Поки що персональних подарунків немає.";
+            return;
+        }
+
+        const list = document.createElement("div");
+        list.className = "personal-gifts-list";
+
+        gifts.forEach((gift) => {
+            const item = document.createElement("div");
+            item.className = "personal-gift-item";
+
+            const icon = document.createElement("span");
+            icon.className = "personal-gift-icon";
+            icon.textContent = gift.icon || "🎁";
+
+            const details = document.createElement("div");
+            details.className = "personal-gift-details";
+
+            const name = document.createElement("div");
+            name.className = "personal-gift-name";
+            name.textContent = gift.name || gift.gift_key || "Подарунок";
+
+            const quantity = document.createElement("div");
+            quantity.className = "personal-gift-quantity";
+            quantity.textContent = "Кількість: " + Number(gift.quantity || 0);
+
+            details.append(name, quantity);
+            item.append(icon, details);
+            list.append(item);
+        });
+
+        container.append(list);
+
+    } catch (error) {
+        console.error("Помилка завантаження персональних подарунків:", error);
+        container.textContent = "Не вдалося завантажити подарунки. Спробуй оновити сторінку.";
+    }
+}
+
+loadPersonalGifts();
