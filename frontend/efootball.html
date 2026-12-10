@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="/css/efootball-showcase-admin.css?v=2">
 <script src="/js/member-link.js?v=11"></script>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22">
-    <link rel="stylesheet" href="/css/efootball.css?v=1">
+    <link rel="stylesheet" href="/css/efootball.css?v=2">
 </head>
 
 
@@ -363,7 +363,31 @@
     <img id="pollLightboxImg" src="" alt="">
 </div>
 
-    <script src="/js/efootball-page.js?v=1" defer></script>
+
+<!-- 🐯 ETIGERS FLOATING MASCOT WIDGET -->
+<div id="etigersMascotWidget" class="etigers-mascot" aria-label="Маскот eTigers">
+    <div class="etigers-mascot__bubble" id="etigersMascotBubble" role="button" tabindex="0">
+        <span id="etigersMascotText">Кидай інші ігри — залітай на турнір eTigers!</span>
+    </div>
+    <div class="etigers-mascot__card">
+        <button type="button" class="etigers-mascot__close" id="etigersMascotClose" title="Згорнути маскота" aria-label="Згорнути">×</button>
+        <div class="etigers-mascot__media" id="etigersMascotTrigger" role="button" tabindex="0" title="Перейти до турнірів eTigers">
+            <video id="etigersMascotVideo" autoplay muted loop playsinline preload="metadata">
+                <source src="/assets/videos/etigers-mascot.mp4" type="video/mp4">
+            </video>
+            <div class="etigers-mascot__fallback" id="etigersMascotFallback">
+                <span class="etigers-mascot__emoji">🐯</span>
+                <span class="etigers-mascot__tag">eTIGERS</span>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="etigers-mascot__pill" id="etigersMascotRestore" hidden>
+        <span>🐯</span>
+        <span>eTigers</span>
+    </button>
+</div>
+
+    <script src="/js/efootball-page.js?v=2" defer></script>
 </body>
 
 </html>
