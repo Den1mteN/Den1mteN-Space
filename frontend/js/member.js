@@ -370,7 +370,9 @@
         dmInput.style.height = Math.min(dmInput.scrollHeight, 120) + "px";
     }
     if (dmInput) {
-        dmInput.addEventListener("input", resizeDmInput);
+        ["input", "keyup", "change", "compositionupdate", "focus"].forEach(function (evtName) {
+            dmInput.addEventListener(evtName, resizeDmInput);
+        });
         dmInput.addEventListener("keydown", function (ev) {
             if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) {
                 ev.preventDefault();
