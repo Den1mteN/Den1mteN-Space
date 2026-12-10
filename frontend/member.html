@@ -118,6 +118,19 @@
   }
   .section-card { padding: 20px 24px; border-radius: 20px; background: var(--panel); border: 1px solid var(--panel-border); margin-bottom: 20px; }
   .section-card h3 { margin: 0 0 14px; font-size: 17px; }
+
+  /* === DM MULTILINE TEXTAREA & MESSAGE WRAP === */
+  #dmMessageInput {
+    min-height: 40px;
+    max-height: 120px;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  #dmMessagesFeed > div {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
 </style>
 <style id="member-dm-and-nav-fix">
   /* Ховаємо будь-яке перехідне/плаваюче меню на сторінці профілю */
@@ -415,8 +428,8 @@
         <div class="empty">Оберіть співрозмовника зліва або відкрийте його профіль і натисніть «Написати».</div>
       </div>
 
-      <form id="dmSendForm" style="padding:12px;border-top:1px solid rgba(148,163,184,0.14);display:flex;gap:8px;">
-        <input id="dmMessageInput" type="text" maxlength="1000" placeholder="Написати повідомлення..." autocomplete="off" disabled style="flex:1;padding:10px 14px;border-radius:12px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.06);color:#fff;font-size:13.5px;outline:none;">
+      <form id="dmSendForm" style="padding:12px;border-top:1px solid rgba(148,163,184,0.14);display:flex;align-items:flex-end;gap:8px;">
+        <textarea id="dmMessageInput" rows="1" maxlength="1000" placeholder="Написати повідомлення..." autocomplete="off" disabled style="flex:1;min-width:0;padding:10px 14px;border-radius:12px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.06);color:#fff;font-family:inherit;font-size:14px;line-height:1.4;outline:none;resize:none;overflow-y:auto;max-height:120px;box-sizing:border-box;"></textarea>
         <button type="submit" id="dmSendSubmit" disabled style="padding:10px 16px;border-radius:12px;border:1px solid rgba(34,229,255,0.45);background:rgba(34,229,255,0.2);color:#22e5ff;font-weight:700;cursor:pointer;">Надіслати</button>
       </form>
     </div>
@@ -426,6 +439,6 @@
 </main>
 
 <script src="/js/badges.js?v=1"></script>
-<script src="/js/member.js?v=9"></script>
+<script src="/js/member.js?v=dm-textarea1-9"></script>
 </body>
 </html>

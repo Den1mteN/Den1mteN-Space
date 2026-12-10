@@ -363,6 +363,28 @@
     var dmSubmit = document.getElementById("dmSendSubmit");
 
     var dmState = { activePeer: null, pollTimer: null };
+
+    function resizeDmInput() {
+        if (!dmInput) return;
+        dmInput.style.height = "auto";
+        dmInput.style.height = Math.min(dmInput.scrollHeight, 120) + "px";
+    }
+    if (dmInput) {
+        dmInput.addEventListener("input", resizeDmInput);
+        dmInput.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) {
+                ev.preventDefault();
+                if (dmForm && !dmSubmit.disabled) {
+                    if (typeof dmForm.requestSubmit === "function") {
+                        dmForm.requestSubmit();
+                    } else {
+                        dmForm.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+                    }
+                }
+            }
+        });
+    }
+
     var _dmBackBtn = document.getElementById("dmBackToDialogsBtn");
     if (_dmBackBtn) {
         _dmBackBtn.addEventListener("click", function () {
@@ -582,6 +604,7 @@
                 var d = r.ok ? await r.json() : null;
                 if (d && d.success) {
                     dmInput.value = "";
+                    resizeDmInput();
                     await openChatWith(dmState.activePeer);
                 }
             } finally {
