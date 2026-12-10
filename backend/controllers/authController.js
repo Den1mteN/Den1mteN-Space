@@ -27,13 +27,30 @@ exports.register = async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        await pool.query(
+        const insertRes = await pool.query(
             `INSERT INTO users
             (username, email, password_hash, status, role)
             VALUES
-            ($1, $2, $3, 'active', 'user')`,
+            ($1, $2, $3, 'active', 'user')
+            RETURNING id`,
             [username, email, hashedPassword]
         );
+
+        const newUserId = insertRes.rows[0].id;
+        const countRes = await pool.query(
+            "SELECT COUNT(*)::int AS reg_num FROM users WHERE id <= $1",
+            [newUserId]
+        );
+        const regNum = countRes.rows[0].reg_num;
+
+        if (regNum > 0 && regNum % 50 === 0) {
+            await pool.query(
+                `INSERT INTO user_badges (user_id, badge_key, period_key, place, points)
+                 VALUES ($1, 'milestone-user', $2, $3, 0)
+                 ON CONFLICT (user_id, badge_key, period_key) DO NOTHING`,
+                [newUserId, `milestone-${regNum}`, regNum]
+            );
+        }
 
         return res.json({
             success: true,

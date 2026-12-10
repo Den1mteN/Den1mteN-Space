@@ -7,9 +7,22 @@ const path = require("path");
 const multer = require("multer");
 const pool = require("./db/postgres");
 const { awardPoints } = require("./lib/points");
+const { optionalUserId, awardLike, awardConsume } = require("./lib/points-hooks");
 const app = express();
 
-const postsUploadDir = "/var/www/myproject/assets/images/posts";
+const postsUploadDir = "/var/lib/den1mten-uploads/posts";
+[
+    "/var/lib/den1mten-uploads/avatars",
+    "/var/lib/den1mten-uploads/winners",
+    "/var/lib/den1mten-uploads/polls",
+    "/var/lib/den1mten-uploads/market",
+    "/var/lib/den1mten-uploads/anime",
+    "/var/lib/den1mten-uploads/genius",
+    "/var/lib/den1mten-uploads/posts",
+    "/var/lib/den1mten-uploads/efootball-showcase",
+    "/var/lib/den1mten-uploads/music",
+    "/var/lib/den1mten-uploads/videos"
+].forEach((dir) => fs.mkdirSync(dir, { recursive: true }));
 
 const storage = multer.diskStorage({
 
@@ -63,7 +76,7 @@ const uploadPostImage = multer({
 
 });
 
-const avatarUploadDir = "/var/www/myproject/assets/images/avatars";
+const avatarUploadDir = "/var/lib/den1mten-uploads/avatars";
 
 const avatarStorage = multer.diskStorage({
 
@@ -116,7 +129,7 @@ const uploadAvatar = multer({
 
 });
 
-const tracksUploadDir = "/var/www/myproject/assets/music";
+const tracksUploadDir = "/var/lib/den1mten-uploads/music";
 
 const trackStorage = multer.diskStorage({
 
@@ -139,7 +152,7 @@ const trackStorage = multer.diskStorage({
 
 });
 
-const videosUploadDir = "/var/www/myproject/assets/videos";
+const videosUploadDir = "/var/lib/den1mten-uploads/videos";
 
 const videoStorage = multer.diskStorage({
 
@@ -162,7 +175,7 @@ const videoStorage = multer.diskStorage({
 
 });
 
-const uploadVideo = multer({
+const uploadVideoDefault = multer({
 
     storage: videoStorage,
 
@@ -192,7 +205,47 @@ const uploadVideo = multer({
     }
 
 });
-const geniusPhotosUploadDir = "/var/www/myproject/assets/images/genius";
+
+const uploadVideoVip = multer({
+
+    storage: videoStorage,
+
+    limits: {
+        fileSize: 1024 * 1024 * 1024
+    },
+
+    fileFilter: function (req, file, cb) {
+
+        const allowedTypes = [
+            "video/mp4",
+            "video/webm",
+            "video/quicktime",
+            "video/x-m4v"
+        ];
+
+        if (allowedTypes.includes(file.mimetype)) {
+
+            cb(null, true);
+
+        } else {
+
+            cb(new Error("Only MP4, WEBM, MOV and M4V video files are allowed"));
+
+        }
+
+    }
+
+});
+
+function uploadVideoMiddleware(req, res, next) {
+    const u = String((req.user && req.user.username) || "").trim().toLowerCase();
+    const up = u === "den1mten" ? uploadVideoVip : uploadVideoDefault;
+    up.single("video")(req, res, function (err) {
+        if (err) return res.status(400).json({ success: false, message: err.message || "Помилка завантаження відео" });
+        next();
+    });
+}
+const geniusPhotosUploadDir = "/var/lib/den1mten-uploads/genius";
 
 const geniusPhotoStorage = multer.diskStorage({
 
@@ -278,7 +331,7 @@ const authRoutes = require("./routes/auth");
 const authMiddleware = require("./middleware/auth");
 const jwt = require("jsonwebtoken");
 
-app.use(express.json());
+app.use(express.json({ limit: "6mb" }));
 app.use("/api", authRoutes);
 
 
@@ -346,17 +399,20 @@ app.post(
 
             }
 
-            const avatarUrl =
-                `/assets/images/avatars/${req.file.filename}`;
-
-            await pool.query(
-                `
-                UPDATE users
-                SET avatar_url = $1
-                WHERE id = $2
-                `,
-                [avatarUrl, req.user.id]
-            );
+            const avatarUrl = `/assets/images/avatars/${req.file.filename}`;
+            const client = await pool.connect();
+            try {
+                await client.query("BEGIN");
+                await client.query("UPDATE user_avatars SET is_current = FALSE WHERE user_id = $1", [req.user.id]);
+                await client.query("INSERT INTO user_avatars (user_id, image_url, is_current) VALUES ($1, $2, TRUE)", [req.user.id, avatarUrl]);
+                await client.query("UPDATE users SET avatar_url = $1 WHERE id = $2", [avatarUrl, req.user.id]);
+                await client.query("COMMIT");
+            } catch (txErr) {
+                await client.query("ROLLBACK");
+                throw txErr;
+            } finally {
+                client.release();
+            }
 
             return res.json({
 
@@ -1001,6 +1057,7 @@ VALUES
 ]
         );
 
+        if (String(content).trim().length >= 20) { await awardPoints(req.user.id, "blog_post", "post-" + result.rows[0].id); }
         res.status(201).json({
 
             success: true,
@@ -1980,7 +2037,7 @@ app.get("/api/videos", async (req, res) => {
 app.post(
     "/api/videos",
     authMiddleware,
-    uploadVideo.single("video"),
+    uploadVideoMiddleware,
     async (req, res) => {
 
     try {
@@ -2419,14 +2476,23 @@ app.post("/api/videos/:id/comments", authMiddleware, async (req, res) => {
 
         const videoId = req.params.id;
         const { content } = req.body;
+        const normalizedContent =
+            typeof content === "string" ? content.trim() : "";
 
-        if (!content || !content.trim()) {
+        if (!normalizedContent) {
 
             return res.status(400).json({
                 success: false,
                 message: "Comment content is required"
             });
 
+        }
+
+        if (normalizedContent.length > 2000) {
+            return res.status(400).json({
+                success: false,
+                message: "Comment must be 2000 characters or fewer"
+            });
         }
 
         const videoCheck = await pool.query(
@@ -2452,13 +2518,21 @@ app.post("/api/videos/:id/comments", authMiddleware, async (req, res) => {
             RETURNING
                 id, video_id, user_id, content, created_at
             `,
-            [videoId, req.user.id, content.trim()]
+            [videoId, req.user.id, normalizedContent]
+        );
+
+        const authorResult = await pool.query(
+            "SELECT username FROM users WHERE id = $1",
+            [req.user.id]
         );
 
         res.status(201).json({
             success: true,
             message: "Comment created",
-            comment: result.rows[0]
+            comment: {
+                ...result.rows[0],
+                username: authorResult.rows[0]?.username || "Користувач"
+            }
         });
 
     } catch (err) {
@@ -2851,6 +2925,12 @@ app.post("/api/posts/:id/like", authMiddleware, async (req, res) => {
             );
 
             liked = true;
+
+            const likeOwner = await pool.query("SELECT id, user_id FROM posts WHERE id = $1", [postId]);
+
+            if (likeOwner.rows.length > 0) {
+                await awardLike(likeOwner.rows[0].user_id, userId, "post-" + likeOwner.rows[0].id);
+            }
 
         }
 
@@ -6451,7 +6531,7 @@ app.delete("/api/tournament_archive/:id", authMiddleware, async (req, res) => {
 // TOURNAMENT LIFECYCLE + WINNER AVATAR
 // =====================================
 
-const winnerAvatarUploadDir = "/var/www/myproject/assets/images/winners";
+const winnerAvatarUploadDir = "/var/lib/den1mten-uploads/winners";
 
 const winnerAvatarStorage = multer.diskStorage({
 
@@ -6516,8 +6596,8 @@ function tournamentAdminOnly(req, res, next) {
 
 // Дозволені файли задаються сервером, шлях із запиту не використовується.
 const efootballShowcaseFiles = Object.freeze({
-    "best-squad": "/var/www/myproject/images/склак_Fedir_Riabov.png",
-    "best-division": "/var/www/myproject/images/місце.png"
+    "best-squad": "/var/lib/den1mten-uploads/efootball-showcase/best-squad.png",
+    "best-division": "/var/lib/den1mten-uploads/efootball-showcase/best-division.png"
 });
 
 const efootballShowcaseUpload = multer({
@@ -7000,7 +7080,7 @@ setInterval(publishLaunchWeekSummaryIfDue, 60 * 1000);
 
 const pollsFs = require("fs");
 
-const pollsUploadDir = "/var/www/myproject/assets/images/polls";
+const pollsUploadDir = "/var/lib/den1mten-uploads/polls";
 
 const pollStorage = multer.diskStorage({
 
@@ -7852,10 +7932,183 @@ app.use("/api", require("./routes/points"));
 // ===== END POINTS =====
 // ===== MEMBERS =====
 app.use("/api", require("./routes/members"));
+app.use("/api", require("./routes/messages"));
+app.use("/api", require("./routes/anime"));
 // ===== END MEMBERS =====
 // ===== MARKET =====
 app.use("/api", require("./routes/market"));
 // ===== END MARKET =====
+
+
+app.get("/api/stickers/stats", async (req, res) => {
+    try {
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS sticker_downloads (
+                id SERIAL PRIMARY KEY,
+                action_type VARCHAR(20) NOT NULL,
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            )
+        `);
+        const { rows } = await pool.query(`
+            SELECT
+                COUNT(*)::int AS total,
+                COUNT(*) FILTER (WHERE action_type = 'telegram')::int AS telegram,
+                COUNT(*) FILTER (WHERE action_type = 'zip')::int AS zip
+            FROM sticker_downloads
+        `);
+        res.json(rows[0] || { total: 0, telegram: 0, zip: 0 });
+    } catch (err) {
+        res.status(500).json({ error: "Failed to load stats" });
+    }
+});
+
+app.post("/api/stickers/track", express.json(), async (req, res) => {
+    try {
+        const type = req.body && req.body.type === "telegram" ? "telegram" : "zip";
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS sticker_downloads (
+                id SERIAL PRIMARY KEY,
+                action_type VARCHAR(20) NOT NULL,
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            )
+        `);
+        await pool.query("INSERT INTO sticker_downloads (action_type) VALUES ($1)", [type]);
+        const { rows } = await pool.query(`
+            SELECT
+                COUNT(*)::int AS total,
+                COUNT(*) FILTER (WHERE action_type = 'telegram')::int AS telegram,
+                COUNT(*) FILTER (WHERE action_type = 'zip')::int AS zip
+            FROM sticker_downloads
+        `);
+        res.json(rows[0] || { total: 0, telegram: 0, zip: 0 });
+    } catch (err) {
+        res.status(500).json({ error: "Failed to track download" });
+    }
+});
+
+
+app.get("/api/snake/leaderboard", optionalUserId, async (req, res) => {
+    try {
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS snake_scores (
+                id SERIAL PRIMARY KEY,
+                user_id INTEGER NULL,
+                player_name VARCHAR(64) NOT NULL,
+                best_score INTEGER NOT NULL DEFAULT 0,
+                updated_at TIMESTAMPTZ DEFAULT NOW()
+            )
+        `);
+        const topRes = await pool.query(`
+            SELECT player_name, best_score, updated_at
+            FROM snake_scores
+            WHERE best_score > 0
+            ORDER BY best_score DESC, updated_at ASC
+            LIMIT 5
+        `);
+        let myBest = 0;
+        if (req.userId) {
+            const meRes = await pool.query(
+                "SELECT best_score FROM snake_scores WHERE user_id = $1 LIMIT 1",
+                [req.userId]
+            );
+            if (meRes.rows[0]) myBest = meRes.rows[0].best_score;
+        }
+        res.json({
+            leaderboard: topRes.rows,
+            my_best: myBest
+        });
+    } catch (err) {
+        console.error("GET /api/snake/leaderboard error:", err);
+        res.status(500).json({ error: "Failed to load snake leaderboard" });
+    }
+});
+
+app.post("/api/snake/score", express.json(), optionalUserId, async (req, res) => {
+    try {
+        const score = Math.max(0, Math.min(99999, parseInt(req.body && req.body.score, 10) || 0));
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS snake_scores (
+                id SERIAL PRIMARY KEY,
+                user_id INTEGER NULL,
+                player_name VARCHAR(64) NOT NULL,
+                best_score INTEGER NOT NULL DEFAULT 0,
+                updated_at TIMESTAMPTZ DEFAULT NOW()
+            )
+        `);
+
+        if (req.userId && score > 0) {
+            let username = "Pioneer";
+            const uRes = await pool.query("SELECT username FROM users WHERE id = $1 LIMIT 1", [req.userId]);
+            if (uRes.rows[0] && uRes.rows[0].username) {
+                username = uRes.rows[0].username;
+            }
+            const existing = await pool.query(
+                "SELECT id, best_score FROM snake_scores WHERE user_id = $1 LIMIT 1",
+                [req.userId]
+            );
+            if (existing.rows[0]) {
+                if (score > existing.rows[0].best_score) {
+                    await pool.query(
+                        "UPDATE snake_scores SET best_score = $1, player_name = $2, updated_at = NOW() WHERE id = $3",
+                        [score, username, existing.rows[0].id]
+                    );
+                }
+            } else {
+                await pool.query(
+                    "INSERT INTO snake_scores (user_id, player_name, best_score) VALUES ($1, $2, $3)",
+                    [req.userId, username, score]
+                );
+            }
+        } else if (!req.userId && score > 0) {
+            const guestName = ((req.body && req.body.guestName) || "Гість").toString().trim().slice(0, 32) || "Гість";
+            const existingGuest = await pool.query(
+                "SELECT id, best_score FROM snake_scores WHERE user_id IS NULL AND player_name = $1 LIMIT 1",
+                [guestName]
+            );
+            if (existingGuest.rows[0]) {
+                if (score > existingGuest.rows[0].best_score) {
+                    await pool.query(
+                        "UPDATE snake_scores SET best_score = $1, updated_at = NOW() WHERE id = $2",
+                        [score, existingGuest.rows[0].id]
+                    );
+                }
+            } else {
+                await pool.query(
+                    "INSERT INTO snake_scores (user_id, player_name, best_score) VALUES (NULL, $1, $2)",
+                    [guestName, score]
+                );
+            }
+        }
+
+        const topRes = await pool.query(`
+            SELECT player_name, best_score, updated_at
+            FROM snake_scores
+            WHERE best_score > 0
+            ORDER BY best_score DESC, updated_at ASC
+            LIMIT 5
+        `);
+        let myBest = score;
+        if (req.userId) {
+            const meRes = await pool.query(
+                "SELECT best_score FROM snake_scores WHERE user_id = $1 LIMIT 1",
+                [req.userId]
+            );
+            if (meRes.rows[0]) myBest = meRes.rows[0].best_score;
+        }
+        res.json({
+            leaderboard: topRes.rows,
+            my_best: myBest
+        });
+    } catch (err) {
+        console.error("POST /api/snake/score error:", err);
+        res.status(500).json({ error: "Failed to save snake score" });
+    }
+});
+
+// =====================================
+// EFOOTBALL_WEEKLY_VIDEO (Modular Route)
+// =====================================
+require("./routes/efootball-weekly")(app, pool, authMiddleware, tournamentAdminOnly);
 
 app.listen(3000, "0.0.0.0", () => {
   console.log("Server running on port 3000");

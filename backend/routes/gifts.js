@@ -94,7 +94,7 @@ router.get("/gifts", async (req, res) => {
 
 });
 
-// Мій гаманець: запас подарунків і D-бали
+// Мій гаманець: запас подарунків, D-бали та персональні подарунки
 router.get("/gifts/wallet", authMiddleware, async (req, res) => {
 
     const client = await pool.connect();
@@ -114,11 +114,30 @@ router.get("/gifts/wallet", authMiddleware, async (req, res) => {
             [req.user.id]
         );
 
+        const personalGifts = await client.query(
+            `
+            SELECT
+                g.gift_key,
+                g.name,
+                g.icon,
+                g.price_points,
+                e.quantity
+            FROM user_gift_entitlements e
+            JOIN gifts g ON g.id = e.gift_id
+            WHERE e.user_id = $1
+              AND e.quantity > 0
+              AND g.is_active = TRUE
+            ORDER BY g.position, g.id
+            `,
+            [req.user.id]
+        );
+
         await client.query("COMMIT");
 
         return res.json({
             success: true,
-            wallet: wallet.rows[0]
+            wallet: wallet.rows[0],
+            personal_gifts: personalGifts.rows
         });
 
     } catch (err) {
@@ -235,18 +254,49 @@ router.post("/gifts/send", authMiddleware, async (req, res) => {
         );
 
         const wallet = walletResult.rows[0];
-        const isFree = gift.price_points === 0;
 
-        if (isFree && wallet.gift_stock < 1) {
-            throw new HttpError(400, "Запас безкоштовних подарунків вичерпано");
+        const entitlementResult = await client.query(
+            `
+            SELECT quantity
+            FROM user_gift_entitlements
+            WHERE user_id = $1 AND gift_id = $2
+            FOR UPDATE
+            `,
+            [fromUserId, gift.id]
+        );
+
+        const hasEntitlement =
+            entitlementResult.rows.length > 0 &&
+            entitlementResult.rows[0].quantity > 0;
+
+        const isBaseGift = gift.price_points === 0;
+        const useFreeStock = !hasEntitlement && isBaseGift && wallet.gift_stock > 0;
+        const effectivePrice = hasEntitlement || useFreeStock ? 0 : (isBaseGift ? 10 : gift.price_points);
+
+        if (!hasEntitlement && !useFreeStock && wallet.d_points < effectivePrice) {
+            throw new HttpError(400, "Недостатньо D-балів (потрібно " + effectivePrice + ")");
         }
 
-        if (!isFree && wallet.d_points < gift.price_points) {
-            throw new HttpError(400, "Недостатньо D-балів");
+        if (hasEntitlement) {
+            const consumed = await client.query(
+                `
+                UPDATE user_gift_entitlements
+                SET quantity = quantity - 1,
+                    updated_at = NOW()
+                WHERE user_id = $1
+                  AND gift_id = $2
+                  AND quantity > 0
+                `,
+                [fromUserId, gift.id]
+            );
+
+            if (consumed.rowCount !== 1) {
+                throw new HttpError(409, "Не вдалося використати персональний подарунок");
+            }
         }
 
-        const stockDelta = isFree ? -1 : 0;
-        const pointsDelta = isFree ? 0 : -gift.price_points;
+        const stockDelta = useFreeStock ? -1 : 0;
+        const pointsDelta = (hasEntitlement || useFreeStock) ? 0 : -effectivePrice;
 
         await client.query(
             `
@@ -275,7 +325,7 @@ router.post("/gifts/send", authMiddleware, async (req, res) => {
                 (user_id, kind, stock_delta, points_delta, ref_id, note)
             VALUES ($1, 'gift_sent', $2, $3, $4, $5)
             `,
-            [fromUserId, stockDelta, pointsDelta, sendResult.rows[0].id, gift.name]
+            [fromUserId, stockDelta, pointsDelta, sendResult.rows[0].id, hasEntitlement ? "Персональний безкоштовний екземпляр: " + gift.name : gift.name]
         );
 
         await client.query("COMMIT");

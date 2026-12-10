@@ -63,12 +63,19 @@
             .efw-comments-box{background:rgba(15,23,42,.5);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
             .efw-comm-form{display:flex;gap:6px}
             .efw-input,.efw-select{background:#1e293b;border:1px solid rgba(255,255,255,.16);color:#f8fafc;border-radius:9px;padding:7px 10px;font-size:12.5px}
-            .efw-comm-list{max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;font-size:12px}
+            .efw-comm-list.is-scrollable{max-height:156px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(56,189,248,0.45) transparent;}
+        .efw-comm-list.is-scrollable::-webkit-scrollbar{width:5px;}
+        .efw-comm-list.is-scrollable::-webkit-scrollbar-thumb{background:rgba(56,189,248,0.45);border-radius:999px;}
+        .efw-comm-list{max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;font-size:12px}
             .efw-comm-item{background:rgba(30,41,59,.65);padding:6px 9px;border-radius:8px;color:#e2e8f0}
             .efw-tabs{display:flex;flex-wrap:wrap;gap:5px}
             .efw-tab{padding:5px 9px;border-radius:8px;font-size:11.5px;font-weight:700;border:1px solid rgba(255,255,255,.12);background:rgba(30,41,59,.65);color:#cbd5e1;cursor:pointer}
             .efw-tab.is-active{background:rgba(56,189,248,.22);border-color:#38bdf8;color:#fff}
-            .efw-table-scroll{flex:1;overflow:auto;max-height:430px;border-radius:10px;border:1px solid rgba(255,255,255,.08)}
+            .efw-table-scroll{max-height:290px;overflow-y:auto;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(56,189,248,0.45) transparent;}
+        .efw-table-scroll::-webkit-scrollbar{width:5px;height:5px;}
+        .efw-table-scroll::-webkit-scrollbar-thumb{background:rgba(56,189,248,0.45);border-radius:999px;}
+        .efw-table thead th{position:sticky;top:0;z-index:2;background:#0f172a;}
+        .efw-table-scroll.efw-table-scroll-old{flex:1;overflow:auto;max-height:430px;border-radius:10px;border:1px solid rgba(255,255,255,.08)}
             .efw-table{width:100%;border-collapse:collapse;font-size:12.5px}
             .efw-table th,.efw-table td{padding:8px 9px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
             .efw-table th{position:sticky;top:0;background:#0f172a;color:#94a3b8;font-size:11.5px;z-index:1}
@@ -286,7 +293,13 @@
         const tabsHtml = [`<button type="button" class="efw-tab ${state.filterCategory === "all" ? "is-active" : ""}" data-cat="all">Усі (${state.archive.length})</button>`]
             .concat(Object.entries(CATEGORIES).map(([k, info]) => `<button type="button" class="efw-tab ${state.filterCategory === k ? "is-active" : ""}" data-cat="${k}">${info.icon} ${info.label} (${state.archive.filter((x) => x.category === k).length})</button>`)).join("");
 
-        const tbodyHtml = rows.length
+        const activeMatchesCat = v && (state.filterCategory === "all" || v.category === state.filterCategory);
+        const liveCommentsCount = Array.isArray(state.comments) ? state.comments.length : (v ? (v.comments_count || 0) : 0);
+        const liveRowHtml = activeMatchesCat
+            ? `<tr style="background:rgba(56,189,248,0.08);border-left:3px solid #38bdf8;"><td><span style="display:inline-block;padding:2px 6px;border-radius:6px;background:rgba(239,68,68,0.18);color:#f87171;font-weight:700;font-size:11px;">🔴 В ефірі</span><div style="font-size:11px;color:#94a3b8;margin-top:2px;">до ${fmtDate(v.expires_at)}</div></td><td><span style="color:${cat.color};font-weight:700;">${cat.icon} ${esc(cat.label)}</span></td><td><strong>${esc(v.title)}</strong><div style="font-size:11px;color:#38bdf8;">@${esc(v.author)}</div></td><td>❤️ ${v.likes_count || 0}</td><td>👁 ${v.views_count || 0}</td><td>💬 ${liveCommentsCount}</td><td><span style="font-size:11px;color:#38bdf8;">Триває</span></td></tr>`
+            : "";
+
+        const archiveRowsHtml = rows.length
             ? rows.map((item) => {
                 const c = CATEGORIES[item.category] || CATEGORIES.goal;
                 const shotCell = item.screenshot_url
@@ -294,7 +307,9 @@
                     : `<span style="font-size:11px;color:#64748b;">—</span>`;
                 return `<tr><td>${fmtDate(item.started_at)}–${fmtDate(item.archived_at || item.expires_at)}</td><td><span style="color:${c.color};font-weight:700;">${c.icon} ${esc(c.label)}</span></td><td><strong>${esc(item.title)}</strong><div style="font-size:11px;color:#38bdf8;">@${esc(item.author)}</div></td><td>❤️ ${item.likes_count}</td><td>👁 ${item.views_count}</td><td>💬 ${item.comments_count || 0}</td><td>${shotCell}</td></tr>`;
             }).join("")
-            : `<tr style="opacity:.75;"><td>Приклад</td><td><span style="color:#fbbf24;font-weight:700;">⚽ Кращий гол</span></td><td><strong>Наклбол з 32 м</strong><div style="font-size:11px;color:#38bdf8;">@safon777</div></td><td>❤️ 0</td><td>👁 0</td><td>💬 0</td><td><button type="button" class="efw-shot-btn" id="efwDemoShotBtn">🖼 Приклад</button></td></tr>`;
+            : (liveRowHtml ? "" : `<tr><td colspan="7" style="text-align:center;color:#64748b;padding:18px 10px;">🏆 Архів поповниться після завершення першого 7-денного тижня</td></tr>`);
+
+        const tbodyHtml = liveRowHtml + archiveRowsHtml;
 
         const commHtml = state.comments.length
             ? state.comments.map((c) => `<div class="efw-comm-item"><strong style="color:#38bdf8;">${esc(c.author_name)}</strong>: ${esc(c.body)}</div>`).join("")
@@ -318,7 +333,7 @@
                        <input type="text" name="body" class="efw-input" style="flex:1;" maxlength="300" placeholder="Написати коментар..." required>
                        <button type="submit" class="efw-btn efw-btn-primary">➤</button>
                    </form>
-                   <div class="efw-comm-list">${commHtml}</div>
+                   <div class="efw-comm-list ${state.comments.length > 3 ? "is-scrollable" : ""}">${commHtml}</div>
                </div>`
             : `<div class="efw-video-box"><div class="efw-placeholder"><div style="font-size:34px;">🎬⚽</div><strong style="color:#f8fafc;">Відео тижня очікує публікації</strong><span style="font-size:12.5px;color:#94a3b8;">Таймер запуститься на 7 днів після завантаження ролика.</span>${state.isAdmin ? `<button type="button" class="efw-btn efw-btn-primary" id="efwPhUpload">+ Додати відео тижня</button>` : ""}</div></div>`;
 
@@ -329,7 +344,6 @@
 
         root.querySelectorAll(".efw-tab").forEach((b) => b.addEventListener("click", () => { state.filterCategory = b.dataset.cat; render(); }));
         root.querySelectorAll(".efw-shot-btn[data-shot-url]").forEach((b) => b.addEventListener("click", () => openShotLightbox(b.dataset.shotUrl, b.dataset.shotTitle)));
-        document.getElementById("efwDemoShotBtn")?.addEventListener("click", () => openShotLightbox(buildSummarySnapshotDataUrl({ title: "Наклбол з 32 м", author: "safon777", category: "goal", views_count: 142, likes_count: 38, comments_count: 9 }), "Приклад скріна Залу слави"));
         document.getElementById("efwSortSel")?.addEventListener("change", (e) => { state.sortBy = e.target.value; render(); });
         document.getElementById("efwTopUploadBtn")?.addEventListener("click", openUploadModal);
         document.getElementById("efwPhUpload")?.addEventListener("click", openUploadModal);

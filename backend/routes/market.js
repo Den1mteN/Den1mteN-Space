@@ -14,7 +14,7 @@ const MAX_PER_DAY = 5;
 const MAX_PHOTOS = 3;
 const MAX_PHOTO_SIZE = 3 * 1024 * 1024;
 
-const UPLOAD_DIR = "/var/www/myproject/assets/images/market";
+const UPLOAD_DIR = "/var/lib/den1mten-uploads/market";
 const URL_PREFIX = "/assets/images/market/";
 
 const EXT_BY_TYPE = {
@@ -496,6 +496,179 @@ router.delete("/market/:id", authMiddleware, async (req, res) => {
 
     } catch (err) {
         return serverError(res, "DELETE /api/market/:id error:", err);
+    }
+
+});
+
+// Редагувати своє оголошення, після чого воно знову йде на розгляд
+router.put("/market/:id", authMiddleware, uploadPhotos, async (req, res) => {
+
+    const files = req.files || [];
+
+    async function reject(status, message) {
+        await cleanupFiles(files);
+        return fail(res, status, message);
+    }
+
+    const id = parseId(req.params.id);
+
+    if (!id) {
+        return reject(400, "Некоректний id");
+    }
+
+    const isFree = req.body.is_free === true || req.body.is_free === "true";
+    const title = String(req.body.title || "").trim();
+    const description = String(req.body.description || "").trim();
+    const category = String(req.body.category || "").trim();
+    const price = isFree ? null : (String(req.body.price || "").trim() || null);
+    const contact = String(req.body.contact || "").trim() || null;
+
+    if (title.length < 3 || title.length > 100) {
+        return reject(400, "Назва має містити від 3 до 100 символів");
+    }
+
+    if (description.length < 10 || description.length > 2000) {
+        return reject(400, "Опис має містити від 10 до 2000 символів");
+    }
+
+    if (!CATEGORIES.includes(category)) {
+        return reject(400, "Оберіть категорію");
+    }
+
+    if (price && price.length > 40) {
+        return reject(400, "Ціна задовга, максимум 40 символів");
+    }
+
+    if (contact && contact.length > 100) {
+        return reject(400, "Контакт задовгий, максимум 100 символів");
+    }
+
+    let keepUrls = [];
+
+    try {
+
+        const parsed = JSON.parse(String(req.body.keep_images || "[]"));
+
+        if (Array.isArray(parsed)) {
+            keepUrls = parsed.filter(function (u) {
+                return typeof u === "string";
+            });
+        }
+
+    } catch (e) {
+        return reject(400, "Некоректний список фото");
+    }
+
+    for (const file of files) {
+        if (!(await isRealImage(file.path))) {
+            return reject(400, "Один із файлів не схожий на зображення");
+        }
+    }
+
+    const client = await pool.connect();
+
+    try {
+
+        await client.query("BEGIN");
+
+        const current = await client.query(
+            `
+            SELECT image_urls, status
+            FROM market_listings
+            WHERE id = $1 AND user_id = $2
+            FOR UPDATE
+            `,
+            [id, req.user.id]
+        );
+
+        if (current.rows.length === 0) {
+            await client.query("ROLLBACK");
+            return reject(404, "Оголошення не знайдено");
+        }
+
+        const row = current.rows[0];
+
+        if (row.status === "closed") {
+            await client.query("ROLLBACK");
+            return reject(400, "Закрите оголошення редагувати не можна");
+        }
+
+        const oldUrls = row.image_urls || [];
+
+        const kept = oldUrls.filter(function (u) {
+            return keepUrls.includes(u);
+        });
+
+        if (kept.length + files.length > MAX_PHOTOS) {
+            await client.query("ROLLBACK");
+            return reject(400, "Можна мати не більше 3 фото");
+        }
+
+        const pendingCount = await client.query(
+            `
+            SELECT COUNT(*)::int AS cnt
+            FROM market_listings
+            WHERE user_id = $1 AND status = 'pending' AND id <> $2
+            `,
+            [req.user.id, id]
+        );
+
+        if (pendingCount.rows[0].cnt >= MAX_PENDING) {
+            await client.query("ROLLBACK");
+            return reject(429, "Забагато оголошень на розгляді, дочекайтеся рішення модератора");
+        }
+
+        const newUrls = kept.concat(files.map(function (file) {
+            return URL_PREFIX + file.filename;
+        }));
+
+        await client.query(
+            `
+            UPDATE market_listings
+            SET title = $3,
+                description = $4,
+                category = $5,
+                price = $6,
+                contact = $7,
+                is_free = $8,
+                image_urls = $9,
+                status = 'pending',
+                reject_reason = NULL,
+                approved_at = NULL
+            WHERE id = $1 AND user_id = $2
+            `,
+            [id, req.user.id, title, description, category, price, contact, isFree, newUrls]
+        );
+
+        await client.query("COMMIT");
+
+        const removed = oldUrls.filter(function (u) {
+            return !kept.includes(u);
+        });
+
+        await removeStoredImages(removed);
+
+        return res.json({
+            success: true,
+            message: "Зміни збережено, оголошення надіслано на повторний розгляд"
+        });
+
+    } catch (err) {
+
+        try {
+            await client.query("ROLLBACK");
+        } catch (e) {
+            console.error("market edit rollback error:", e);
+        }
+
+        await cleanupFiles(files);
+
+        return serverError(res, "PUT /api/market/:id error:", err);
+
+    } finally {
+
+        client.release();
+
     }
 
 });

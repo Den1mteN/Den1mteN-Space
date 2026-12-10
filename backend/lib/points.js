@@ -5,7 +5,10 @@ const RULES = {
     streak_7: { points: 10, note: "Серія 7 днів активності" },
     comment: { points: 2, dailyCap: 10, note: "Коментар" },
     forum_topic: { points: 5, dailyCap: 10, note: "Тема на форумі" },
-    blog_post: { points: 5, dailyCap: 10, note: "Допис у блозі" }
+    blog_post: { points: 5, dailyCap: 10, note: "Допис у блозі" },
+    like_received: { points: 1, dailyCap: 10, note: "Отриманий лайк" },
+    watch_video: { points: 3, dailyCap: 15, note: "Перегляд відео" },
+    listen_track: { points: 3, dailyCap: 15, note: "Прослуховування треку" }
 };
 
 async function awardPoints(userId, kind, refKey) {
