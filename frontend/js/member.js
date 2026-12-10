@@ -360,6 +360,19 @@
     var dmFeed = document.getElementById("dmMessagesFeed");
     var dmForm = document.getElementById("dmSendForm");
     var dmInput = document.getElementById("dmMessageInput");
+    if (dmInput && dmInput.tagName === "INPUT") {
+        var ta = document.createElement("textarea");
+        ta.id = dmInput.id;
+        ta.rows = 1;
+        ta.maxLength = dmInput.maxLength || 1000;
+        ta.placeholder = dmInput.placeholder || "Написати повідомлення...";
+        ta.autocomplete = "off";
+        ta.disabled = dmInput.disabled;
+        ta.value = dmInput.value || "";
+        ta.style.cssText = "flex:1;min-width:0;padding:10px 14px;border-radius:12px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.06);color:#fff;font-family:inherit;font-size:16px;line-height:1.35;outline:none;resize:none;overflow-y:auto;min-height:42px;max-height:120px;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;";
+        dmInput.parentNode.replaceChild(ta, dmInput);
+        dmInput = ta;
+    }
     var dmSubmit = document.getElementById("dmSendSubmit");
 
     var dmState = { activePeer: null, pollTimer: null };
