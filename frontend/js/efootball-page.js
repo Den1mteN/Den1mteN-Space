@@ -116,8 +116,64 @@ setInterval(()=>{
         }, 1600);
     }
 
-    if (trigger) trigger.addEventListener("click", goToTournaments);
-    if (bubble) bubble.addEventListener("click", goToTournaments);
+    var modal = document.getElementById("etigersMascotModal");
+    var modalVideo = document.getElementById("etigersModalVideo");
+    var modalClose = document.getElementById("etigersModalClose");
+    var modalCta = document.getElementById("etigersModalCta");
+
+    function openMascotModal() {
+        if (!modal || !modalVideo) {
+            goToTournaments();
+            return;
+        }
+        if (video) {
+            try { video.pause(); } catch (e) {}
+        }
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        modalVideo.currentTime = 0;
+        modalVideo.muted = false;
+        modalVideo.volume = 1;
+        var playPromise = modalVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(function () {});
+        }
+    }
+
+    function closeMascotModal() {
+        if (!modal) return;
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        if (modalVideo) {
+            try {
+                modalVideo.pause();
+                modalVideo.muted = true;
+            } catch (e) {}
+        }
+        if (video && !root.classList.contains("is-collapsed")) {
+            try { video.play(); } catch (e) {}
+        }
+    }
+
+    if (trigger) trigger.addEventListener("click", openMascotModal);
+    if (bubble) bubble.addEventListener("click", openMascotModal);
+    if (modalClose) modalClose.addEventListener("click", closeMascotModal);
+    if (modal) {
+        modal.addEventListener("click", function (e) {
+            if (e.target === modal) closeMascotModal();
+        });
+    }
+    if (modalCta) {
+        modalCta.addEventListener("click", function () {
+            closeMascotModal();
+            goToTournaments();
+        });
+    }
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal && modal.classList.contains("is-open")) {
+            closeMascotModal();
+        }
+    });
 
     setInterval(function () {
         if (root.classList.contains("is-collapsed") || !textEl || !bubble) return;
