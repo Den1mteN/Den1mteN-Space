@@ -63,10 +63,10 @@
             .efw-comments-box{background:rgba(15,23,42,.5);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
             .efw-comm-form{display:flex;gap:6px}
             .efw-input,.efw-select{background:#1e293b;border:1px solid rgba(255,255,255,.16);color:#f8fafc;border-radius:9px;padding:7px 10px;font-size:12.5px}
-            .efw-comm-list.is-scrollable{max-height:156px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(56,189,248,0.45) transparent;}
-        .efw-comm-list.is-scrollable::-webkit-scrollbar{width:5px;}
-        .efw-comm-list.is-scrollable::-webkit-scrollbar-thumb{background:rgba(56,189,248,0.45);border-radius:999px;}
-        .efw-comm-list{max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;font-size:12px}
+            .efw-comm-list{max-height:98px;overflow-y:auto;overflow-x:hidden;padding-right:4px;display:flex;flex-direction:column;gap:6px;font-size:12px;scrollbar-width:thin;scrollbar-color:rgba(56,189,248,0.45) transparent;}
+            .efw-comm-list.is-scrollable{max-height:98px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(56,189,248,0.45) transparent;}
+            .efw-comm-list::-webkit-scrollbar,.efw-comm-list.is-scrollable::-webkit-scrollbar{width:5px;}
+            .efw-comm-list::-webkit-scrollbar-thumb,.efw-comm-list.is-scrollable::-webkit-scrollbar-thumb{background:rgba(56,189,248,0.45);border-radius:999px;}
             .efw-comm-item{background:rgba(30,41,59,.65);padding:6px 9px;border-radius:8px;color:#e2e8f0}
             .efw-tabs{display:flex;flex-wrap:wrap;gap:5px}
             .efw-tab{padding:5px 9px;border-radius:8px;font-size:11.5px;font-weight:700;border:1px solid rgba(255,255,255,.12);background:rgba(30,41,59,.65);color:#cbd5e1;cursor:pointer}
@@ -342,6 +342,10 @@
             <div class="efw-col"><div class="efw-col-head"><h3 class="efw-col-title">🏆 Зал слави</h3><select class="efw-select" id="efwSortSel"><option value="date" ${state.sortBy === "date" ? "selected" : ""}>Нові</option><option value="likes" ${state.sortBy === "likes" ? "selected" : ""}>За лайками</option><option value="views" ${state.sortBy === "views" ? "selected" : ""}>За переглядами</option><option value="comments" ${state.sortBy === "comments" ? "selected" : ""}>За коментарями</option></select></div><div class="efw-tabs">${tabsHtml}</div><div class="efw-table-scroll"><table class="efw-table"><thead><tr><th>Дати</th><th>Категорія</th><th>Момент</th><th>❤️</th><th>👁</th><th>💬</th><th>Скрін</th></tr></thead><tbody>${tbodyHtml}</tbody></table></div></div>
         </div>`;
 
+        const commListEl = root.querySelector(".efw-comm-list");
+        if (commListEl) {
+            commListEl.scrollTop = commListEl.scrollHeight;
+        }
         root.querySelectorAll(".efw-tab").forEach((b) => b.addEventListener("click", () => { state.filterCategory = b.dataset.cat; render(); }));
         root.querySelectorAll(".efw-shot-btn[data-shot-url]").forEach((b) => b.addEventListener("click", () => openShotLightbox(b.dataset.shotUrl, b.dataset.shotTitle)));
         document.getElementById("efwSortSel")?.addEventListener("change", (e) => { state.sortBy = e.target.value; render(); });
