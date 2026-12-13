@@ -344,7 +344,7 @@
 
         const commListEl = root.querySelector(".efw-comm-list");
         if (commListEl) {
-            commListEl.scrollTop = commListEl.scrollHeight;
+            commListEl.scrollTop = 0;
         }
         root.querySelectorAll(".efw-tab").forEach((b) => b.addEventListener("click", () => { state.filterCategory = b.dataset.cat; render(); }));
         root.querySelectorAll(".efw-shot-btn[data-shot-url]").forEach((b) => b.addEventListener("click", () => openShotLightbox(b.dataset.shotUrl, b.dataset.shotTitle)));
