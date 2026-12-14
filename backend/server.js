@@ -1,3 +1,4 @@
+const { TAB_MODERATOR_ROLES, VALID_ROLES, hasTabAccess, isValidRole } = require("./lib/tab-roles");
 
 require("dotenv").config();
 
@@ -741,7 +742,7 @@ app.put(
 
         try {
 
-            if (!req.user || req.user.role !== "admin") {
+            if (!hasTabAccess(req.user, "blog")) {
 
                 return res.status(403).json({
                     success: false,
@@ -839,7 +840,7 @@ app.delete(
 
         try {
 
-            if (!req.user || req.user.role !== "admin") {
+            if (!hasTabAccess(req.user, "blog")) {
 
                 return res.status(403).json({
                     success: false,
@@ -1134,6 +1135,7 @@ app.put("/api/posts/:id", authMiddleware, async (req, res) => {
 
         }
 
+        const canModerateBlog = hasTabAccess(req.user, "blog");
         const result = await pool.query(
 
             `
@@ -1143,7 +1145,7 @@ app.put("/api/posts/:id", authMiddleware, async (req, res) => {
                 content = $2,
                 updated_at = CURRENT_TIMESTAMP
             WHERE id = $3
-            AND user_id = $4
+            AND ($5::boolean = true OR user_id = $4)
             RETURNING
                 id,
                 user_id,
@@ -1157,7 +1159,8 @@ app.put("/api/posts/:id", authMiddleware, async (req, res) => {
                 title,
                 content,
                 postId,
-                req.user.id
+                req.user.id,
+                canModerateBlog
             ]
 
         );
@@ -1207,16 +1210,18 @@ app.delete("/api/posts/:id", authMiddleware, async (req, res) => {
 
         const postId = req.params.id;
 
+        const canModerateBlog = hasTabAccess(req.user, "blog");
         const result = await pool.query(
             `
             DELETE FROM posts
             WHERE id = $1
-            AND user_id = $2
+            AND ($3::boolean = true OR user_id = $2)
             RETURNING id
             `,
             [
                 postId,
-                req.user.id
+                req.user.id,
+                canModerateBlog
             ]
         );
 
@@ -3159,13 +3164,14 @@ app.put("/api/comments/:id", authMiddleware, async (req, res) => {
 
         }
 
+        const canModerateBlog = hasTabAccess(req.user, "blog");
         const result = await pool.query(
 
             `
             UPDATE comments
             SET content = $1
             WHERE id = $2
-            AND user_id = $3
+            AND ($4::boolean = true OR user_id = $3)
             RETURNING
                 id,
                 post_id,
@@ -3177,7 +3183,8 @@ app.put("/api/comments/:id", authMiddleware, async (req, res) => {
             [
                 content.trim(),
                 commentId,
-                req.user.id
+                req.user.id,
+                canModerateBlog
             ]
 
         );
@@ -3226,18 +3233,20 @@ app.delete("/api/comments/:id", authMiddleware, async (req, res) => {
 
         const commentId = req.params.id;
 
+        const canModerateBlog = hasTabAccess(req.user, "blog");
         const result = await pool.query(
 
             `
             DELETE FROM comments
             WHERE id = $1
-            AND user_id = $2
+            AND ($3::boolean = true OR user_id = $2)
             RETURNING id
             `,
 
             [
                 commentId,
-                req.user.id
+                req.user.id,
+                canModerateBlog
             ]
 
         );
@@ -5111,7 +5120,7 @@ app.post("/api/conferences", authMiddleware, async (req, res) => {
 
     try {
 
-        if (req.user.role !== "admin") {
+        if (!hasTabAccess(req.user, "blog")) {
 
             return res.status(403).json({
                 success: false,
@@ -5184,7 +5193,7 @@ app.delete("/api/conferences/:id", authMiddleware, async (req, res) => {
 
     try {
 
-        if (req.user.role !== "admin") {
+        if (!hasTabAccess(req.user, "blog")) {
 
             return res.status(403).json({
                 success: false,
@@ -8109,6 +8118,67 @@ app.post("/api/snake/score", express.json(), optionalUserId, async (req, res) =>
 // EFOOTBALL_WEEKLY_VIDEO (Modular Route)
 // =====================================
 require("./routes/efootball-weekly")(app, pool, authMiddleware, tournamentAdminOnly);
+
+
+// =====================================
+// ADMIN: TAB MODERATORS MANAGEMENT
+// =====================================
+app.get("/api/admin/roles", authMiddleware, async (req, res) => {
+    if (!req.user || req.user.role !== "admin") {
+        return res.status(403).json({ success: false, message: "Admin only" });
+    }
+    try {
+        const mods = await pool.query(
+            "SELECT id, username, role, status FROM users WHERE role <> 'user' ORDER BY id ASC"
+        );
+        const users = await pool.query(
+            "SELECT id, username, role FROM users WHERE status = 'active' ORDER BY username ASC LIMIT 300"
+        );
+        return res.json({
+            success: true,
+            tabRoles: TAB_MODERATOR_ROLES,
+            validRoles: VALID_ROLES,
+            staff: mods.rows,
+            users: users.rows
+        });
+    } catch (err) {
+        console.error("GET /api/admin/roles error:", err);
+        return res.status(500).json({ success: false, message: "Database error" });
+    }
+});
+
+app.post("/api/admin/users/role", authMiddleware, async (req, res) => {
+    if (!req.user || req.user.role !== "admin") {
+        return res.status(403).json({ success: false, message: "Admin only" });
+    }
+    const { username, role } = req.body || {};
+    if (!username || !String(username).trim()) {
+        return res.status(400).json({ success: false, message: "Username is required" });
+    }
+    if (!isValidRole(role)) {
+        return res.status(400).json({
+            success: false,
+            message: "Invalid role",
+            validRoles: VALID_ROLES
+        });
+    }
+    if (String(username).trim().toLowerCase() === String(req.user.username || "").trim().toLowerCase() && String(role).trim() !== "admin") {
+        return res.status(400).json({ success: false, message: "Не можна зняти роль admin із самого себе" });
+    }
+    try {
+        const result = await pool.query(
+            "UPDATE users SET role = $1 WHERE LOWER(username) = LOWER($2) RETURNING id, username, role, status",
+            [String(role).trim(), String(username).trim()]
+        );
+        if (result.rows.length === 0) {
+            return res.status(404).json({ success: false, message: "Користувача не знайдено" });
+        }
+        return res.json({ success: true, user: result.rows[0] });
+    } catch (err) {
+        console.error("POST /api/admin/users/role error:", err);
+        return res.status(500).json({ success: false, message: "Database error" });
+    }
+});
 
 app.listen(3000, "0.0.0.0", () => {
   console.log("Server running on port 3000");

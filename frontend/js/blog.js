@@ -1,5 +1,12 @@
 let currentUser = null;
 
+function canManageBlog(user) {
+    if (typeof window.hasTabAccess === "function") {
+        return window.hasTabAccess(user, "blog");
+    }
+    return Boolean(user && (user.role === "admin" || user.role === "moderator" || user.role === "blog_moderator"));
+}
+
 async function loadCurrentUser() {
 
     const token =
@@ -224,7 +231,7 @@ document
 
                 const isAuthor =
     currentUser &&
-    Number(currentUser.id) === Number(post.user_id);
+    (Number(currentUser.id) === Number(post.user_id) || canManageBlog(currentUser));
 
 editPostButton.style.display =
     isAuthor ? "block" : "none";
@@ -933,7 +940,7 @@ async function loadComments(postId) {
 
                 const isCommentAuthor =
                     currentUser &&
-                    Number(currentUser.id) === Number(comment.user_id);
+                    (Number(currentUser.id) === Number(comment.user_id) || canManageBlog(currentUser));
 
                 return `
                     <div class="comment-item" data-comment-id="${comment.id}">
@@ -1655,8 +1662,7 @@ async function loadChatMessages() {
         }
 
         const isAdmin =
-            currentUser &&
-            currentUser.role === "admin";
+            canManageBlog(currentUser);
 
         chatMessages.innerHTML =
             messages.map(message => `
@@ -1919,7 +1925,7 @@ async function deleteConference(conferenceId) {
 
     if (
         !currentUser ||
-        currentUser.role !== "admin"
+        !canManageBlog(currentUser)
     ) {
         alert("Недостатньо прав.");
         return;
@@ -2097,7 +2103,7 @@ async function loadConferences() {
                         ▶️ Приєднатися
                     </button>
 
-                    ${currentUser && currentUser.role === "admin" ? `
+                    ${canManageBlog(currentUser) ? `
                         <button
                             type="button"
                             class="delete-conference-btn"
@@ -2363,7 +2369,7 @@ function initializeConferenceManagement() {
     }
 
     if (
-        currentUser.role === "admin" &&
+        canManageBlog(currentUser) &&
         adminPanel
     ) {
 
