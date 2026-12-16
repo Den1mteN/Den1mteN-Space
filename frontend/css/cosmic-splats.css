@@ -513,7 +513,7 @@
     .tab-splat--3 { top: 1319px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; }
     .tab-splat--3:active { transform: translateX(-50%) scale(0.96) !important; }
     .tab-splat--4 { top: 478px !important; left: 72px !important; right: auto !important; }
-    .tab-splat--5 { top: 658px !important; right: 14px !important; left: auto !important; }
+    .tab-splat--5 { top: 652px !important; right: 58px !important; left: auto !important; }
     .tab-splat--6 { top: 1412px !important; right: 30% !important; left: auto !important; }
     .tab-splat--7 { top: 1560px !important; right: calc(18% - 113px) !important; left: auto !important; }
 }
