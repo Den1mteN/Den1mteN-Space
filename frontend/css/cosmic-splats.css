@@ -570,9 +570,12 @@
     #popularForumSection {
         position: relative !important;
         z-index: 5 !important;
-        margin-top: 10px !important;
-        padding-top: 14px !important;
-        border-top: 1px solid rgba(0, 229, 255, 0.24) !important;
-        transform: translateY(calc(-100% + 12px)) !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        border-top: none !important;
+        transform: translateY(calc(-100% + 46px)) !important;
+    }
+    .brand-sticker-wrap {
+        margin-top: 38px !important;
     }
 }
