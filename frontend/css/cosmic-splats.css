@@ -562,10 +562,10 @@
     #animeHomeSection.anime-home-card {
         position: relative !important;
         z-index: 15 !important;
-        transform: translateX(-126px) !important;
+        transform: translate(189px, -189px) !important;
     }
     #animeHomeSection.anime-home-card:hover {
-        transform: translateX(-126px) scale(1.05) !important;
+        transform: translate(189px, -189px) scale(1.05) !important;
     }
     #popularForumSection {
         position: relative !important;
