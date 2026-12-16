@@ -488,7 +488,7 @@
 
 @media (min-width: 981px) {
     body { position: relative !important; }
-    .tab-splat--1 { top: 66px !important; left: 24px !important; right: auto !important; }
+    .tab-splat--1 { top: 66px !important; left: 100px !important; right: auto !important; }
     .tab-splat--2 { top: 295px !important; left: 22px !important; right: auto !important; }
     .tab-splat--3 { top: 714px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; }
     .tab-splat--3:hover { transform: translateX(-50%) scale(1.05) !important; }
