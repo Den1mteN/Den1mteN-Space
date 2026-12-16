@@ -546,3 +546,30 @@
     background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20220%20220%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27pKhaki%27%20cx%3D%2744%25%27%20cy%3D%2731%25%27%20r%3D%2768%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ecfccb%27%20stop-opacity%3D%270.48%27/%3E%3Cstop%20offset%3D%2736%25%27%20stop-color%3D%27%234d5d2b%27%20stop-opacity%3D%270.86%27/%3E%3Cstop%20offset%3D%2774%25%27%20stop-color%3D%27%2336421d%27%20stop-opacity%3D%270.93%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23121709%27%20stop-opacity%3D%270.98%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%27110%27%20r%3D%2796%27%20fill%3D%27url%28%23pKhaki%29%27%20stroke%3D%27%23bef264%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.88%27/%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%27110%27%20r%3D%2783%27%20fill%3D%27none%27%20stroke%3D%27%23fde047%27%20stroke-width%3D%272%27%20stroke-dasharray%3D%2732%2016%206%2016%27%20stroke-opacity%3D%270.78%27/%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%27110%27%20r%3D%2770%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271%27%20stroke-opacity%3D%270.24%27/%3E%3Cellipse%20cx%3D%2796%27%20cy%3D%2765%27%20rx%3D%2728%27%20ry%3D%2713%27%20transform%3D%27rotate%28-18%2096%2065%29%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.22%27/%3E%3C/svg%3E") !important;
     filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 20px rgba(77, 93, 43, 0.55)) !important;
 }
+
+
+/* === MOBILE SHIFT: MARKET (-2W), ANIME (-1W), FORUM (-1H) === */
+@media (max-width: 1140px) {
+    #marketCard.market-card {
+        transform: translateX(-252px) !important;
+    }
+    #marketCard.market-card:hover {
+        transform: translateX(-252px) scale(1.05) !important;
+    }
+}
+
+@media (max-width: 980px) {
+    #animeHomeSection.anime-home-card {
+        position: relative !important;
+        z-index: 15 !important;
+        transform: translateX(-126px) !important;
+    }
+    #animeHomeSection.anime-home-card:hover {
+        transform: translateX(-126px) scale(1.05) !important;
+    }
+    #popularForumSection {
+        position: relative !important;
+        z-index: 5 !important;
+        transform: translateY(-100%) !important;
+    }
+}
