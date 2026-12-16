@@ -1,0 +1,413 @@
+#giftsCard.gifts-card,#marketCard.market-card,#animeHomeSection.anime-home-card{background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important;isolation:isolate;position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+#giftsCard.gifts-card::before,#marketCard.market-card::before,#animeHomeSection.anime-home-card::before{content:"";position:absolute;inset:-24px;z-index:-1;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat;transition:transform .25s ease,filter .25s ease}
+#giftsCard.gifts-card::before{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImcxIiBjeD0iMzUlIiBjeT0iMzAlIiByPSI3MCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlYzQ4OTkiIHN0b3Atb3BhY2l0eT0iMC44OCIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjOGI1Y2Y2IiBzdG9wLW9wYWNpdHk9IjAuODQiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZTFiNGIiIHN0b3Atb3BhY2l0eT0iMC45MiIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik0xMTggMjJjOSAwIDEyIDI0IDIxIDIyIDEwLTIgMTctMjcgMjYtMjIgOCA1LTQgMjggMyAzNCA4IDYgMjktMTQgMzUtNiA2IDgtMTkgMjQtMTUgMzMgNCA5IDMyIDUgMzIgMTUgMCAxMC0yOCAxMS0yOCAyMSAwIDEwIDI3IDE3IDIyIDI2LTUgOC0yOC02LTM0IDItNiA4IDE1IDI4IDcgMzUtOCA2LTIzLTE4LTMyLTE0LTkgNC00IDMzLTE0IDM0LTEwIDEtMTMtMjctMjMtMjdzLTE0IDI5LTI0IDI3Yy05LTItMy0zMC0xMi0zNC05LTQtMjUgMTktMzMgMTItNy03IDE1LTI2IDktMzQtNi04LTMwIDUtMzUtNC00LTkgMjMtMTYgMjItMjYtMS0xMC0yOC0xMi0yNy0yMiAxLTEwIDI4LTQgMzItMTMgNC05LTIwLTI2LTEzLTM0IDctNyAyNyAxNCAzNSA4IDgtNi0yLTMwIDctMzQgOS00IDE0IDIyIDI0IDIxIDUgMCA0LTE5IDEwLTE5eiIgZmlsbD0idXJsKCNnMSkiIHN0cm9rZT0iI2Y0NzJiNiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1vcGFjaXR5PSIwLjc1Ii8+PGNpcmNsZSBjeD0iMzQiIGN5PSI0NiIgcj0iNSIgZmlsbD0iI2Y0NzJiNiIvPjxjaXJjbGUgY3g9IjIwOCIgY3k9IjQyIiByPSI0LjUiIGZpbGw9IiNhODU1ZjciLz48Y2lyY2xlIGN4PSIyMTYiIGN5PSIxODIiIHI9IjYiIGZpbGw9IiNlYzQ4OTkiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjE5OCIgcj0iNS41IiBmaWxsPSIjOGI1Y2Y2Ii8+PGNpcmNsZSBjeD0iMTc4IiBjeT0iMjE0IiByPSIzLjUiIGZpbGw9IiNmOWE4ZDQiLz48L3N2Zz4=");filter:drop-shadow(0 0 14px rgba(236,72,153,.45))}
+#marketCard.market-card::before{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImcyIiBjeD0iNjUlIiBjeT0iMzIlIiByPSI3MCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwNmI2ZDQiIHN0b3Atb3BhY2l0eT0iMC44OCIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjM2I4MmY2IiBzdG9wLW9wYWNpdHk9IjAuODQiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZjE3MmEiIHN0b3Atb3BhY2l0eT0iMC45MiIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik0xMjQgMjBjMTAgMSAxMSAyNiAyMSAyNSAxMC0xIDIwLTI1IDI5LTE5IDggNi03IDI4IDAgMzUgNyA3IDMwLTExIDM1LTIgNSA5LTIxIDIyLTE4IDMyIDMgOSAzMSA4IDMwIDE4LTEgMTAtMjkgOS0zMCAxOS0xIDEwIDI1IDIwIDE5IDI4LTYgOC0yNy04LTM0LTEtNyA3IDEyIDI5IDMgMzUtOSA2LTIxLTIwLTMxLTE3LTkgMy03IDMyLTE3IDMyLTEwIDAtMTAtMjgtMjAtMjktMTAtMS0xNyAyNy0yNiAyNC05LTMtMS0zMC0xMC0zNS05LTUtMjcgMTctMzQgOS03LTggMTctMjQgMTItMzMtNS05LTMwIDItMzQtNy00LTkgMjQtMTQgMjQtMjQgMC0xMC0yNy0xNS0yNS0yNSAyLTEwIDI5LTIgMzQtMTEgNS05LTE3LTI4LTktMzUgOC03IDI1IDE2IDM0IDExIDktNSAxLTMwIDExLTMzIDEwLTMgMTIgMjMgMjIgMjN6IiBmaWxsPSJ1cmwoI2cyKSIgc3Ryb2tlPSIjMjJkM2VlIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLW9wYWNpdHk9IjAuNzgiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjU4IiByPSI1LjUiIGZpbGw9IiMyMmQzZWUiLz48Y2lyY2xlIGN4PSIyMDQiIGN5PSIzOCIgcj0iNC41IiBmaWxsPSIjMzhiZGY4Ii8+PGNpcmNsZSBjeD0iMjEyIiBjeT0iMTg4IiByPSI1LjUiIGZpbGw9IiMwNmI2ZDQiLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjIwMiIgcj0iNC41IiBmaWxsPSIjNjM2NmYxIi8+PGNpcmNsZSBjeD0iMTQ1IiBjeT0iMjE4IiByPSIzIiBmaWxsPSIjNjdlOGY5Ii8+PC9zdmc+");filter:drop-shadow(0 0 14px rgba(34,211,238,.45))}
+#animeHomeSection.anime-home-card::before{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImczIiBjeD0iNDUlIiBjeT0iNDAlIiByPSI2OCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNjMDg0ZmMiIHN0b3Atb3BhY2l0eT0iMC44OCIvPjxzdG9wIG9mZnNldD0iNDUlIiBzdG9wLWNvbG9yPSIjZjQzZjVlIiBzdG9wLW9wYWNpdHk9IjAuODIiLz48c3RvcCBvZmZzZXQ9Ijc4JSIgc3RvcC1jb2xvcj0iI2Y1OWUwYiIgc3RvcC1vcGFjaXR5PSIwLjc1Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMWUxYjRiIiBzdG9wLW9wYWNpdHk9IjAuOTIiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSJNMTIwIDIyYzkgMCAxMSAyMyAyMCAyMiA5LTEgMTktMjQgMjctMTkgOCA1LTYgMjYgMSAzMiA3IDYgMjgtMTEgMzMtMyA1IDgtMTkgMjEtMTYgMzAgMyA5IDI5IDcgMjggMTYtMSA5LTI3IDktMjggMTgtMSA5IDIzIDE4IDE4IDI2LTUgOC0yNS03LTMxIDAtNiA3IDExIDI3IDMgMzItOCA1LTIwLTE4LTI5LTE1LTkgMy02IDMwLTE1IDMwLTkgMC05LTI2LTE4LTI3LTktMS0xNiAyNS0yNCAyMi04LTMtMS0yOC05LTMyLTgtNC0yNSAxNi0zMSA5LTYtNyAxNS0yMiAxMC0zMC01LTgtMjggMi0zMi02LTQtOCAyMi0xMyAyMi0yMiAwLTktMjUtMTQtMjMtMjMgMi05IDI3LTIgMzEtMTAgNC04LTE2LTI2LTgtMzIgOC02IDIzIDE1IDMxIDEwIDgtNSAxLTI4IDEwLTMxIDktMyAxMSAyMSAyMCAyMXoiIGZpbGw9InVybCgjZzMpIiBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2Utb3BhY2l0eT0iMC43OCIvPjxjaXJjbGUgY3g9IjM0IiBjeT0iNTAiIHI9IjUiIGZpbGw9IiNmYmJmMjQiLz48Y2lyY2xlIGN4PSIyMDYiIGN5PSI0NiIgcj0iNC41IiBmaWxsPSIjZTg3OWY5Ii8+PGNpcmNsZSBjeD0iMjA4IiBjeT0iMTg4IiByPSI1LjUiIGZpbGw9IiNmNDNmNWUiLz48Y2lyY2xlIGN4PSIzNiIgY3k9IjE5MiIgcj0iNSIgZmlsbD0iI2E4NTVmNyIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjIxOCIgcj0iMy41IiBmaWxsPSIjZmRlNjhhIi8+PC9zdmc+");filter:drop-shadow(0 0 14px rgba(245,158,11,.42))}
+#giftsCard.gifts-card:hover::before,#marketCard.market-card:hover::before,#animeHomeSection.anime-home-card:hover::before{transform:scale(1.06) rotate(2deg)}
+.splat-label{display:inline-block;font-weight:800;letter-spacing:.04em;line-height:1.1;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 18px rgba(255,255,255,.25);user-select:none}
+#giftsCard .splat-label,#marketCard .splat-label{font-size:22px}
+#animeHomeSection .splat-label{font-size:20px}
+
+/* === 7 FUTURE TAB PORTALS (IDENTICAL TO GIFTS / MARKET / ANIME) === */
+.tab-splat-placeholders {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+}
+.tab-splat {
+    position: absolute;
+    width: 137px;
+    height: 137px;
+    padding: 14px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab-splat::before {
+    content: "";
+    position: absolute;
+    inset: -8.5px;
+    z-index: -1;
+    border-radius: 50%;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    animation: portalOrbitCW 26s linear infinite;
+}
+.tab-splat::after {
+    content: "";
+    position: absolute;
+    inset: 8.5px;
+    z-index: -1;
+    border-radius: 50%;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    animation: portalOrbitCCW 18s linear infinite;
+}
+.tab-splat:hover { transform: scale(1.05); }
+.tab-splat:hover::before { animation-duration: 9s; }
+.tab-splat:hover::after { animation-duration: 7s; }
+.tab-splat span {
+    position: relative;
+    z-index: 2;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #fffbeb;
+    text-shadow: 0 2px 0 rgba(15, 5, 28, 0.95), 0 4px 12px rgba(6, 14, 38, 0.98), 0 0 18px rgba(192, 132, 252, 0.85);
+    user-select: none;
+}
+.tab-splat--1::before, .tab-splat--4::before { background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImcxIiBjeD0iMzUlIiBjeT0iMzAlIiByPSI3MCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlYzQ4OTkiIHN0b3Atb3BhY2l0eT0iMC44OCIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjOGI1Y2Y2IiBzdG9wLW9wYWNpdHk9IjAuODQiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZTFiNGIiIHN0b3Atb3BhY2l0eT0iMC45MiIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik0xMTggMjJjOSAwIDEyIDI0IDIxIDIyIDEwLTIgMTctMjcgMjYtMjIgOCA1LTQgMjggMyAzNCA4IDYgMjktMTQgMzUtNiA2IDgtMTkgMjQtMTUgMzMgNCA5IDMyIDUgMzIgMTUgMCAxMC0yOCAxMS0yOCAyMSAwIDEwIDI3IDE3IDIyIDI2LTUgOC0yOC02LTM0IDItNiA4IDE1IDI4IDcgMzUtOCA2LTIzLTE4LTMyLTE0LTkgNC00IDMzLTE0IDM0LTEwIDEtMTMtMjctMjMtMjdzLTE0IDI5LTI0IDI3Yy05LTItMy0zMC0xMi0zNC05LTQtMjUgMTktMzMgMTItNy03IDE1LTI2IDktMzQtNi04LTMwIDUtMzUtNC00LTkgMjMtMTYgMjItMjYtMS0xMC0yOC0xMi0yNy0yMiAxLTEwIDI4LTQgMzItMTMgNC05LTIwLTI2LTEzLTM0IDctNyAyNyAxNCAzNSA4IDgtNi0yLTMwIDctMzQgOS00IDE0IDIyIDI0IDIxIDUgMCA0LTE5IDEwLTE5eiIgZmlsbD0idXJsKCNnMSkiIHN0cm9rZT0iI2Y0NzJiNiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1vcGFjaXR5PSIwLjc1Ii8+PGNpcmNsZSBjeD0iMzQiIGN5PSI0NiIgcj0iNSIgZmlsbD0iI2Y0NzJiNiIvPjxjaXJjbGUgY3g9IjIwOCIgY3k9IjQyIiByPSI0LjUiIGZpbGw9IiNhODU1ZjciLz48Y2lyY2xlIGN4PSIyMTYiIGN5PSIxODIiIHI9IjYiIGZpbGw9IiNlYzQ4OTkiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjE5OCIgcj0iNS41IiBmaWxsPSIjOGI1Y2Y2Ii8+PGNpcmNsZSBjeD0iMTc4IiBjeT0iMjE0IiByPSIzLjUiIGZpbGw9IiNmOWE4ZDQiLz48L3N2Zz4=");filter:drop-shadow(0 0 14px rgba(236,72,153,.45)) }
+.tab-splat--1::after, .tab-splat--4::after { background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cdefs%3E%3CradialGradient id='gPortalCore' cx='40%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23fff3b0' stop-opacity='0.52'/%3E%3Cstop offset='38%25' stop-color='%23ffb703' stop-opacity='0.78'/%3E%3Cstop offset='76%25' stop-color='%239d174d' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%231e092b' stop-opacity='0.96'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='110' cy='110' r='96' fill='url(%23gPortalCore)' stroke='%23fde68a' stroke-width='2.2' stroke-opacity='0.9'/%3E%3Ccircle cx='110' cy='110' r='83' fill='none' stroke='%23ffd166' stroke-width='2' stroke-dasharray='32 16 6 16' stroke-opacity='0.82'/%3E%3Ccircle cx='110' cy='110' r='70' fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.28'/%3E%3Cellipse cx='86' cy='66' rx='28' ry='13' transform='rotate(-25 86 66)' fill='%23ffffff' fill-opacity='0.26'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 22px rgba(255, 183, 3, 0.45)) !important; }
+.tab-splat--2::before, .tab-splat--6::before { background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImcyIiBjeD0iNjUlIiBjeT0iMzIlIiByPSI3MCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwNmI2ZDQiIHN0b3Atb3BhY2l0eT0iMC44OCIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjM2I4MmY2IiBzdG9wLW9wYWNpdHk9IjAuODQiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZjE3MmEiIHN0b3Atb3BhY2l0eT0iMC45MiIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik0xMjQgMjBjMTAgMSAxMSAyNiAyMSAyNSAxMC0xIDIwLTI1IDI5LTE5IDggNi03IDI4IDAgMzUgNyA3IDMwLTExIDM1LTIgNSA5LTIxIDIyLTE4IDMyIDMgOSAzMSA4IDMwIDE4LTEgMTAtMjkgOS0zMCAxOS0xIDEwIDI1IDIwIDE5IDI4LTYgOC0yNy04LTM0LTEtNyA3IDEyIDI5IDMgMzUtOSA2LTIxLTIwLTMxLTE3LTkgMy03IDMyLTE3IDMyLTEwIDAtMTAtMjgtMjAtMjktMTAtMS0xNyAyNy0yNiAyNC05LTMtMS0zMC0xMC0zNS05LTUtMjcgMTctMzQgOS03LTggMTctMjQgMTItMzMtNS05LTMwIDItMzQtNy00LTkgMjQtMTQgMjQtMjQgMC0xMC0yNy0xNS0yNS0yNSAyLTEwIDI5LTIgMzQtMTEgNS05LTE3LTI4LTktMzUgOC03IDI1IDE2IDM0IDExIDktNSAxLTMwIDExLTMzIDEwLTMgMTIgMjMgMjIgMjN6IiBmaWxsPSJ1cmwoI2cyKSIgc3Ryb2tlPSIjMjJkM2VlIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLW9wYWNpdHk9IjAuNzgiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjU4IiByPSI1LjUiIGZpbGw9IiMyMmQzZWUiLz48Y2lyY2xlIGN4PSIyMDQiIGN5PSIzOCIgcj0iNC41IiBmaWxsPSIjMzhiZGY4Ii8+PGNpcmNsZSBjeD0iMjEyIiBjeT0iMTg4IiByPSI1LjUiIGZpbGw9IiMwNmI2ZDQiLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjIwMiIgcj0iNC41IiBmaWxsPSIjNjM2NmYxIi8+PGNpcmNsZSBjeD0iMTQ1IiBjeT0iMjE4IiByPSIzIiBmaWxsPSIjNjdlOGY5Ii8+PC9zdmc+");filter:drop-shadow(0 0 14px rgba(34,211,238,.45)) }
+.tab-splat--2::after, .tab-splat--6::after { background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cdefs%3E%3CradialGradient id='mPortalCore' cx='60%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23cffafe' stop-opacity='0.52'/%3E%3Cstop offset='38%25' stop-color='%2306b6d4' stop-opacity='0.78'/%3E%3Cstop offset='76%25' stop-color='%231d4ed8' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%23071329' stop-opacity='0.96'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='110' cy='110' r='96' fill='url(%23mPortalCore)' stroke='%2367e8f9' stroke-width='2.2' stroke-opacity='0.9'/%3E%3Ccircle cx='110' cy='110' r='83' fill='none' stroke='%2322d3ee' stroke-width='2' stroke-dasharray='32 16 6 16' stroke-opacity='0.82'/%3E%3Ccircle cx='110' cy='110' r='70' fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.28'/%3E%3Cellipse cx='134' cy='66' rx='28' ry='13' transform='rotate(25 134 66)' fill='%23ffffff' fill-opacity='0.26'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 22px rgba(34, 211, 238, 0.45)) !important; }
+.tab-splat--3::before, .tab-splat--5::before, .tab-splat--7::before { content:"";position:absolute;inset:-24px;z-index:-1;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat;transition:transform .25s ease,filter .25s ease }
+.tab-splat--3::after, .tab-splat--5::after, .tab-splat--7::after { content: "" !important;
+    position: absolute !important;
+    inset: 8.5px !important;
+    z-index: -1 !important;
+    border-radius: 50% !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    pointer-events: none !important;
+    animation: portalOrbitCCW 18s linear infinite !important;
+    transition: filter 0.35s ease, scale 0.35s ease !important; }
+
+@media (min-width: 981px) {
+    body { position: relative; }
+    .tab-splat--1 { top: 66px; left: 24px; }
+    .tab-splat--2 { top: 295px; left: 22px; }
+    .tab-splat--3 { top: 714px; left: 50%; transform: translateX(-50%); }
+    .tab-splat--3:hover { transform: translateX(-50%) scale(1.05); }
+    .tab-splat--4 { top: 255px; right: 24px; }
+    .tab-splat--5 { top: 954px; right: 24px; }
+    .tab-splat--6 { top: 1034px; left: 393px; }
+    .tab-splat--7 { top: 1094px; right: 18px; }
+}
+
+@media (max-width: 980px) {
+    body { position: relative; }
+    .tab-splat {
+        width: 78px;
+        height: 78px;
+        padding: 9px;
+        -webkit-tap-highlight-color: rgba(236, 72, 153, 0.25);
+        touch-action: manipulation;
+    }
+    .tab-splat::before { inset: -5px; }
+    .tab-splat::after { inset: 5px; }
+    .tab-splat span { font-size: 7px; line-height: 1.12; }
+    .tab-splat--1 { top: 50px; left: 199px; }
+    .tab-splat--2 { top: 235px; left: 121px; }
+    .tab-splat--3 { top: 1319px; left: 50%; transform: translateX(-50%); }
+    .tab-splat--3:active { transform: translateX(-50%) scale(0.96); }
+    .tab-splat--4 { top: 478px; left: 72px; }
+    .tab-splat--5 { top: 689px; left: calc(44% + 227px); }
+    .tab-splat--6 { top: 1412px; right: 30%; }
+    .tab-splat--7 { top: 1560px; right: calc(18% - 113px); }
+}
+
+/* MOBILE SPLAT ZOOM MODAL */
+.splat-mobile-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(5, 7, 16, 0.72);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.splat-mobile-backdrop.is-open {
+    display: flex;
+}
+.splat-mobile-dialog {
+    position: relative;
+    width: min(90vw, 380px);
+    min-height: 210px;
+    padding: 28px 22px 24px;
+    border-radius: 24px;
+    background: radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.35), rgba(18, 22, 42, 0.96));
+    border: 1px solid rgba(196, 181, 253, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    color: #fff;
+    text-align: center;
+    transform: scale(0.55);
+    opacity: 0;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+}
+.splat-mobile-backdrop.is-open .splat-mobile-dialog {
+    transform: scale(1);
+    opacity: 1;
+}
+.splat-mobile-badge {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    margin-bottom: 14px;
+}
+.splat-mobile-text {
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 600;
+    word-break: break-word;
+}
+.splat-mobile-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+@media (min-width: 981px) {
+    .splat-mobile-backdrop {
+        display: none !important;
+    }
+}
+
+/* GIFTS & MARKET LABEL SIZE & GLOW */
+#giftsCard .splat-label,
+#marketCard .splat-label {
+    font-size: 64px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.05em !important;
+    line-height: 1.05 !important;
+}
+#giftsCard .splat-label {
+    color: #00f5ff !important;
+    text-shadow:
+        0 0 10px #00f5ff,
+        0 0 22px rgba(0, 245, 255, 0.9),
+        0 0 36px rgba(34, 211, 238, 0.75) !important;
+}
+#marketCard .splat-label {
+    color: #00f5ff !important;
+    text-shadow:
+        0 0 10px #00f5ff,
+        0 0 22px rgba(0, 245, 255, 0.9),
+        0 0 36px rgba(59, 130, 246, 0.75) !important;
+}
+@media (max-width: 980px) {
+    #giftsCard .splat-label,
+    #marketCard .splat-label {
+        font-size: 68px !important;
+    }
+}
+
+/* === SCI-FI RING PORTALS (GIFTS, MARKET, ANIME) === */
+@keyframes portalOrbitCW {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes portalOrbitCCW {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+/* Спільна геометрія та точні центри для всіх трьох порталів (228x228px) */
+#giftsCard.gifts-card,
+#marketCard.market-card,
+#animeHomeSection.anime-home-card {
+    width: 137px !important;
+    min-width: 137px !important;
+    max-width: 137px !important;
+    height: 137px !important;
+    min-height: 137px !important;
+    max-height: 137px !important;
+    padding: 14px !important;
+    z-index: 15 !important;
+    border-radius: 50% !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#giftsCard.gifts-card {
+    left: 43px !important;
+    bottom: 19px !important;
+}
+
+#marketCard.market-card {
+    right: 43px !important;
+    bottom: 19px !important;
+}
+
+#animeHomeSection.anime-home-card {
+    margin: 9px auto !important;
+    align-self: center !important;
+    justify-self: center !important;
+}
+
+/* Зовнішня навігаційна орбіта (HUD-кільце) */
+#giftsCard.gifts-card::before,
+#marketCard.market-card::before,
+#animeHomeSection.anime-home-card::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: -8.5px !important;
+    z-index: -1 !important;
+    border-radius: 50% !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    pointer-events: none !important;
+    animation: portalOrbitCW 26s linear infinite !important;
+    transition: filter 0.35s ease, scale 0.35s ease !important;
+}
+
+/* Внутрішній контур реактора та голографічне ядро */
+#giftsCard.gifts-card::after,
+#marketCard.market-card::after,
+#animeHomeSection.anime-home-card::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 8.5px !important;
+    z-index: -1 !important;
+    border-radius: 50% !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    pointer-events: none !important;
+    animation: portalOrbitCCW 18s linear infinite !important;
+    transition: filter 0.35s ease, scale 0.35s ease !important;
+}
+
+#giftsCard.gifts-card:hover,
+#marketCard.market-card:hover,
+#animeHomeSection.anime-home-card:hover {
+    transform: scale(1.05) !important;
+}
+
+#giftsCard.gifts-card:hover::before,
+#marketCard.market-card:hover::before,
+#animeHomeSection.anime-home-card:hover::before {
+    animation-duration: 9s !important;
+}
+
+#giftsCard.gifts-card:hover::after,
+#marketCard.market-card:hover::after,
+#animeHomeSection.anime-home-card:hover::after {
+    animation-duration: 7s !important;
+}
+
+/* 1. GIFTS — Золото-бурштиновий Sci-Fi портал */
+#giftsCard.gifts-card::before {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Ccircle cx='130' cy='130' r='122' fill='none' stroke='%23ffd166' stroke-width='1.5' stroke-opacity='0.45' stroke-dasharray='18 8 4 8'/%3E%3Ccircle cx='130' cy='130' r='112' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-opacity='0.88' stroke-dasharray='58 22 14 22'/%3E%3Cpath d='M130 4 L130 16 M130 244 L130 256 M4 130 L16 130 M244 130 L256 130' stroke='%23fff3b0' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='130' cy='18' r='4.5' fill='%23fff3b0'/%3E%3Ccircle cx='242' cy='130' r='4' fill='%23ffb703'/%3E%3Ccircle cx='130' cy='242' r='4.5' fill='%23f472b6'/%3E%3Ccircle cx='18' cy='130' r='4' fill='%23ffb703'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 0 18px rgba(255, 183, 3, 0.65)) !important;
+}
+
+#giftsCard.gifts-card::after {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cdefs%3E%3CradialGradient id='gPortalCore' cx='40%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23fff3b0' stop-opacity='0.52'/%3E%3Cstop offset='38%25' stop-color='%23ffb703' stop-opacity='0.78'/%3E%3Cstop offset='76%25' stop-color='%239d174d' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%231e092b' stop-opacity='0.96'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='110' cy='110' r='96' fill='url(%23gPortalCore)' stroke='%23fde68a' stroke-width='2.2' stroke-opacity='0.9'/%3E%3Ccircle cx='110' cy='110' r='83' fill='none' stroke='%23ffd166' stroke-width='2' stroke-dasharray='32 16 6 16' stroke-opacity='0.82'/%3E%3Ccircle cx='110' cy='110' r='70' fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.28'/%3E%3Cellipse cx='86' cy='66' rx='28' ry='13' transform='rotate(-25 86 66)' fill='%23ffffff' fill-opacity='0.26'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 22px rgba(255, 183, 3, 0.45)) !important;
+}
+
+#giftsCard .splat-label {
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #fffbeb !important;
+    text-shadow:
+        0 2px 0 rgba(59, 7, 100, 0.95),
+        0 4px 14px rgba(15, 5, 28, 0.98),
+        0 0 22px rgba(255, 209, 102, 0.85) !important;
+}
+
+/* 2. MARKET — Бірюзово-сапфіровий Sci-Fi портал */
+#marketCard.market-card::before {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Ccircle cx='130' cy='130' r='122' fill='none' stroke='%2367e8f9' stroke-width='1.5' stroke-opacity='0.45' stroke-dasharray='18 8 4 8'/%3E%3Ccircle cx='130' cy='130' r='112' fill='none' stroke='%2306b6d4' stroke-width='3.5' stroke-opacity='0.88' stroke-dasharray='58 22 14 22'/%3E%3Cpath d='M130 4 L130 16 M130 244 L130 256 M4 130 L16 130 M244 130 L256 130' stroke='%23cffafe' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='130' cy='18' r='4.5' fill='%23cffafe'/%3E%3Ccircle cx='242' cy='130' r='4' fill='%2322d3ee'/%3E%3Ccircle cx='130' cy='242' r='4.5' fill='%2334d399'/%3E%3Ccircle cx='18' cy='130' r='4' fill='%2338bdf8'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.65)) !important;
+}
+
+#marketCard.market-card::after {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cdefs%3E%3CradialGradient id='mPortalCore' cx='60%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23cffafe' stop-opacity='0.52'/%3E%3Cstop offset='38%25' stop-color='%2306b6d4' stop-opacity='0.78'/%3E%3Cstop offset='76%25' stop-color='%231d4ed8' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%23071329' stop-opacity='0.96'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='110' cy='110' r='96' fill='url(%23mPortalCore)' stroke='%2367e8f9' stroke-width='2.2' stroke-opacity='0.9'/%3E%3Ccircle cx='110' cy='110' r='83' fill='none' stroke='%2322d3ee' stroke-width='2' stroke-dasharray='32 16 6 16' stroke-opacity='0.82'/%3E%3Ccircle cx='110' cy='110' r='70' fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.28'/%3E%3Cellipse cx='134' cy='66' rx='28' ry='13' transform='rotate(25 134 66)' fill='%23ffffff' fill-opacity='0.26'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 22px rgba(34, 211, 238, 0.45)) !important;
+}
+
+#marketCard .splat-label {
+    font-size: 30px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #ecfeff !important;
+    text-shadow:
+        0 2px 0 rgba(12, 26, 62, 0.95),
+        0 4px 14px rgba(6, 14, 38, 0.98),
+        0 0 22px rgba(34, 211, 238, 0.85) !important;
+}
+
+/* 3. ANIME — Неоново-малиновий та фіолетовий Sci-Fi портал */
+#animeHomeSection.anime-home-card::before {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Ccircle cx='130' cy='130' r='122' fill='none' stroke='%23f472b6' stroke-width='1.5' stroke-opacity='0.48' stroke-dasharray='18 8 4 8'/%3E%3Ccircle cx='130' cy='130' r='112' fill='none' stroke='%23e879f9' stroke-width='3.5' stroke-opacity='0.88' stroke-dasharray='58 22 14 22'/%3E%3Cpath d='M130 4 L130 16 M130 244 L130 256 M4 130 L16 130 M244 130 L256 130' stroke='%23fae8ff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='130' cy='18' r='4.5' fill='%23fae8ff'/%3E%3Ccircle cx='242' cy='130' r='4' fill='%23fbbf24'/%3E%3Ccircle cx='130' cy='242' r='4.5' fill='%23f43f5e'/%3E%3Ccircle cx='18' cy='130' r='4' fill='%23c084fc'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 0 18px rgba(232, 121, 249, 0.65)) !important;
+}
+
+#animeHomeSection.anime-home-card::after {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cdefs%3E%3CradialGradient id='aPortalCore' cx='48%25' cy='30%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23fae8ff' stop-opacity='0.52'/%3E%3Cstop offset='38%25' stop-color='%23d946ef' stop-opacity='0.78'/%3E%3Cstop offset='76%25' stop-color='%23be123c' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%23190929' stop-opacity='0.96'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='110' cy='110' r='96' fill='url(%23aPortalCore)' stroke='%23f472b6' stroke-width='2.2' stroke-opacity='0.9'/%3E%3Ccircle cx='110' cy='110' r='83' fill='none' stroke='%23fbbf24' stroke-width='2' stroke-dasharray='32 16 6 16' stroke-opacity='0.82'/%3E%3Ccircle cx='110' cy='110' r='70' fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.28'/%3E%3Cellipse cx='106' cy='64' rx='30' ry='13' transform='rotate(-12 106 64)' fill='%23ffffff' fill-opacity='0.26'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 22px rgba(244, 63, 94, 0.45)) !important;
+}
+
+#animeHomeSection .splat-label {
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #fff7ed !important;
+    text-shadow:
+        0 2px 0 rgba(76, 5, 25, 0.95),
+        0 4px 14px rgba(24, 6, 36, 0.98),
+        0 0 22px rgba(244, 114, 182, 0.85) !important;
+}
+
+/* Мобільна адаптація для всіх трьох порталів */
+@media (max-width: 1140px) {
+    #giftsCard.gifts-card,
+    #marketCard.market-card {
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 126px !important;
+        min-width: 126px !important;
+        max-width: 126px !important;
+        height: 126px !important;
+        min-height: 126px !important;
+        max-height: 126px !important;
+        margin: 12px auto 18px !important;
+    }
+}
+
+@media (max-width: 980px) {
+    #animeHomeSection.anime-home-card {
+        width: 126px !important;
+        min-width: 126px !important;
+        max-width: 126px !important;
+        height: 126px !important;
+        min-height: 126px !important;
+        max-height: 126px !important;
+        margin: 14px auto 18px !important;
+    }
+}
