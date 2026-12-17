@@ -105,7 +105,7 @@
             state.active = d.active || null;
             state.comments = Array.isArray(d.comments) ? d.comments : [];
             state.archive = Array.isArray(d.archive) ? d.archive : [];
-            state.queue = Array.isArray(data.queue) ? data.queue : [];
+            state.queue = Array.isArray(d.queue) ? d.queue : [];
         } catch (e) {}
         render();
     }
