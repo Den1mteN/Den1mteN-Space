@@ -8123,6 +8123,31 @@ require("./routes/efootball-weekly")(app, pool, authMiddleware, tournamentAdminO
 // =====================================
 // ADMIN: TAB MODERATORS MANAGEMENT
 // =====================================
+app.get("/api/public/roles", async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT username, role FROM users
+             WHERE role IN ('admin', 'administrator', 'superadmin', 'mod', 'moderator')
+                OR role LIKE '%_moderator'`
+        );
+        const roles = {};
+        for (const row of result.rows) {
+            const u = String(row.username || "").trim().toLowerCase();
+            const r = String(row.role || "").trim().toLowerCase();
+            if (!u) continue;
+            if (r === "admin" || r === "administrator" || r === "superadmin") {
+                roles[u] = "admin";
+            } else {
+                roles[u] = "mod";
+            }
+        }
+        res.json({ roles });
+    } catch (err) {
+        console.error("GET /api/public/roles error:", err);
+        res.status(500).json({ error: "DB error" });
+    }
+});
+
 app.get("/api/admin/roles", authMiddleware, async (req, res) => {
     if (!req.user || req.user.role !== "admin") {
         return res.status(403).json({ success: false, message: "Admin only" });

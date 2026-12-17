@@ -93,6 +93,24 @@
         });
     }
 
+    
+    (function loadPublicRoles() {
+        try {
+            fetch("/api/public/roles")
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (d) {
+                    if (!d || !d.roles || typeof d.roles !== "object") return;
+                    Object.keys(d.roles).forEach(function (u) {
+                        var role = d.roles[u];
+                        if (role === "admin" || role === "mod") {
+                            applyRoleToDom(u, role);
+                        }
+                    });
+                })
+                .catch(function () {});
+        } catch (_) {}
+    })();
+
     window.memberUrl = function (username) {
         return "/member.html?u=" + encodeURIComponent(username);
     };
