@@ -56,7 +56,7 @@
     function detectRoleByUsername(username, explicitRole) {
         var r = String(explicitRole || "").trim().toLowerCase();
         if (r === "admin" || r === "administrator" || r === "superadmin") return "admin";
-        if (r === "mod" || r === "moderator") return "mod";
+        if (r === "mod" || r === "moderator" || r.endsWith("_moderator")) return "mod";
 
         var u = String(username || "").trim().toLowerCase();
         if (!u) return "user";
@@ -114,7 +114,7 @@
         ".member-role-admin{color:#fbbf24 !important;font-weight:800 !important;text-shadow:0 0 12px rgba(251,191,36,0.5)}" +
         ".member-role-admin::after{content:\" 👑\";font-size:0.9em}" +
         ".member-role-mod{color:#a78bfa !important;font-weight:700 !important;text-shadow:0 0 12px rgba(167,139,250,0.45)}" +
-        ".member-role-mod::after{content:\" 👑\";font-size:0.9em}" +
+        ".member-role-mod::after{content:\" 🛡️\";font-size:0.9em}" +
         ".mm-backdrop{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,8,15,0.78);backdrop-filter:blur(6px);overflow-y:auto}" +
         ".mm-backdrop.open{display:flex}" +
         ".mm-card{position:relative;width:100%;max-width:360px;max-height:90dvh;overflow-y:auto;background:#0e1624;border:1px solid rgba(34,229,255,0.28);border-radius:18px;padding:20px;color:#e2e8f0;box-shadow:0 20px 50px rgba(0,0,0,0.65);font-family:inherit}" +
