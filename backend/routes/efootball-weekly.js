@@ -46,10 +46,12 @@ module.exports = function registerEfootballWeeklyRoutes(app, pool, authMiddlewar
                 expires_at TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '7 days'),
                 archived_at TIMESTAMPTZ
             );
-            ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS comments_count INT NOT NULL DEFAULT 0;
-            ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS screenshot_url TEXT;
-            ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS status VARCHAR(16) NOT NULL DEFAULT 'archived';
-            ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS file_path TEXT;
+        `);
+        await pool.query(`ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS comments_count INT NOT NULL DEFAULT 0;`);
+        await pool.query(`ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS screenshot_url TEXT;`);
+        await pool.query(`ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS status VARCHAR(16) NOT NULL DEFAULT 'archived';`);
+        await pool.query(`ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS file_path TEXT;`);
+        await pool.query(`
             CREATE TABLE IF NOT EXISTS efootball_video_comments (
                 id SERIAL PRIMARY KEY,
                 video_id INT NOT NULL REFERENCES efootball_video_stats(id) ON DELETE CASCADE,
@@ -57,9 +59,9 @@ module.exports = function registerEfootballWeeklyRoutes(app, pool, authMiddlewar
                 body TEXT NOT NULL,
                 created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );
-            UPDATE efootball_video_stats SET status = 'active' WHERE is_active = TRUE AND status = 'archived';
-            UPDATE efootball_video_stats SET file_path = $1 WHERE is_active = TRUE AND file_path IS NULL;
-        `, [legacyWeeklyFilePath]);
+        `);
+        await pool.query(`UPDATE efootball_video_stats SET status = 'active' WHERE is_active = TRUE AND status = 'archived';`);
+        await pool.query(`UPDATE efootball_video_stats SET file_path = $1 WHERE is_active = TRUE AND file_path IS NULL;`, [legacyWeeklyFilePath]);
     }
     initTable().catch((err) => console.error("initEfootballWeeklyTable error:", err));
 
