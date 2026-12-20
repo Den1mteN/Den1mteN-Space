@@ -1224,3 +1224,25 @@ audio{
 .video-comments-list::-webkit-scrollbar-track {
     background: transparent;
 }
+
+/* Scrollable track comments (~3 visible) */
+.track-comments-list {
+    max-height: 120px;
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(34, 229, 255, 0.35) transparent;
+}
+
+.track-comments-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.track-comments-list::-webkit-scrollbar-thumb {
+    background: rgba(34, 229, 255, 0.35);
+    border-radius: 999px;
+}
+
+.track-comments-list::-webkit-scrollbar-track {
+    background: transparent;
+}
