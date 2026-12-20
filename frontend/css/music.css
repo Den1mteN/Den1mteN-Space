@@ -1202,3 +1202,25 @@ audio{
                 grid-template-columns: 1fr;
             }
         }
+
+/* Scrollable video comments (~3 visible) */
+.video-comments-list {
+    max-height: 240px;
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(34, 229, 255, 0.35) transparent;
+}
+
+.video-comments-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.video-comments-list::-webkit-scrollbar-thumb {
+    background: rgba(34, 229, 255, 0.35);
+    border-radius: 999px;
+}
+
+.video-comments-list::-webkit-scrollbar-track {
+    background: transparent;
+}
