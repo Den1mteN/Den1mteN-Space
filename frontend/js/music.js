@@ -256,8 +256,10 @@ async function loadTrackComments(trackId) {
             comments.map(comment => {
 
                 const isCommentAuthor =
-                    currentUser &&
-                    Number(currentUser.id) === Number(comment.user_id);
+                    currentUser && (
+                        currentUser.role === "admin" ||
+                        Number(currentUser.id) === Number(comment.user_id)
+                    );
 
                 return `
                     <div class="comment-item" data-comment-id="${comment.id}">
@@ -1215,8 +1217,10 @@ async function loadVideoComments(videoId) {
             comments.map(comment => {
 
                 const isCommentAuthor =
-                    currentUser &&
-                    Number(currentUser.id) === Number(comment.user_id);
+                    currentUser && (
+                        currentUser.role === "admin" ||
+                        Number(currentUser.id) === Number(comment.user_id)
+                    );
 
                 return `
                     <div class="comment-item" data-comment-id="${comment.id}">
