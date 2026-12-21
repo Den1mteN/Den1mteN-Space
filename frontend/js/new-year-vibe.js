@@ -8,6 +8,11 @@
 
     const style = document.createElement("style");
     style.textContent = `
+        #ny-garland, #ny-garland *,
+        #ny-branch, #ny-branch *,
+        #ny-snow-layer, #ny-snow-layer * {
+            pointer-events: none !important;
+        }
         #ny-garland {
             position: fixed;
             top: 0;
@@ -16,7 +21,6 @@
             height: 14px;
             display: flex;
             justify-content: space-around;
-            pointer-events: none;
             z-index: 9998;
             overflow: hidden;
         }
@@ -33,18 +37,24 @@
         }
         #ny-branch {
             position: fixed;
-            top: -4px;
-            right: -6px;
-            width: 120px;
-            height: 100px;
-            pointer-events: none;
+            top: -8px;
+            right: -10px;
+            width: 175px;
+            height: 145px;
             z-index: 9998;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+        }
+        #ny-ornament {
+            transform-origin: 108px 28px;
+            animation: nySway 4.2s ease-in-out infinite alternate;
+        }
+        @keyframes nySway {
+            0% { transform: rotate(-2.5deg); }
+            100% { transform: rotate(2.5deg); }
         }
         #ny-snow-layer {
             position: fixed;
             inset: 0;
-            pointer-events: none;
             z-index: 9997;
             overflow: hidden;
         }
@@ -92,27 +102,63 @@
         garland.appendChild(b);
     }
 
-    // Гілочка ялинки з червоною іграшкою у верхньому правому кутку
+    // Пишна об'ємна гілочка ялинки з червоною іграшкою
     const branch = document.createElement("div");
     branch.id = "ny-branch";
     branch.innerHTML = `
-        <svg viewBox="0 0 140 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M138 6C106 16 74 28 32 46" stroke="#3f2a1d" stroke-width="4" stroke-linecap="round"/>
-            <path d="M126 10C108 26 92 40 76 58" stroke="#3f2a1d" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M134 8L116 2M124 11L108 1M112 16L98 6M100 21L85 11M88 26L74 16M76 31L62 21M64 36L50 26M52 41L38 33M42 44L26 39" stroke="#166534" stroke-width="3" stroke-linecap="round"/>
-            <path d="M132 10L128 28M120 14L114 34M108 19L100 38M96 24L88 43M84 29L74 47M72 34L62 52M60 39L50 56M48 43L38 59M38 45L26 57" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
-            <path d="M120 16L106 20M112 24L96 28M104 32L86 38M96 40L78 46M88 48L72 56" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M92 26L92 44" stroke="#fbbf24" stroke-width="1.5"/>
-            <rect x="87" y="42" width="10" height="6" rx="2" fill="#f59e0b"/>
-            <circle cx="92" cy="64" r="18" fill="url(#nyBallGrad)"/>
-            <ellipse cx="86" cy="57" rx="5" ry="3.5" transform="rotate(-25 86 57)" fill="rgba(255,255,255,0.45)"/>
+        <svg viewBox="0 0 180 150" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <radialGradient id="nyBallGrad" cx="35%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#ff6b6b"/>
-                    <stop offset="55%" stop-color="#dc2626"/>
-                    <stop offset="100%" stop-color="#7f1d1d"/>
+                <radialGradient id="nyBallGrad" cx="34%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#ff9999"/>
+                    <stop offset="28%" stop-color="#ef4444"/>
+                    <stop offset="68%" stop-color="#b91c1c"/>
+                    <stop offset="100%" stop-color="#5c0a0a"/>
                 </radialGradient>
+                <linearGradient id="nyGoldCap" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#92400e"/>
+                    <stop offset="35%" stop-color="#fcd34d"/>
+                    <stop offset="65%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#78350f"/>
+                </linearGradient>
             </defs>
+
+            <!-- Основні темно-зелені пухнасті шари (задній план) -->
+            <path d="M178 4C142 14 96 28 38 50" stroke="#064e3b" stroke-width="18" stroke-linecap="round"/>
+            <path d="M168 12C142 30 116 48 86 72" stroke="#064e3b" stroke-width="14" stroke-linecap="round"/>
+            <path d="M150 6C124 10 96 14 68 20" stroke="#064e3b" stroke-width="12" stroke-linecap="round"/>
+
+            <!-- Задня темна хвоя (об'єм) -->
+            <path d="M172 6L154 -2M162 10L142 0M150 14L128 2M136 18L114 4M122 23L100 8M108 28L86 12M94 33L72 18M80 38L58 24M66 42L44 30M52 46L32 36" stroke="#14532d" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M170 10L166 36M156 14L148 44M142 19L132 50M128 24L116 56M114 29L100 62M100 34L84 66M86 39L68 69M72 43L52 70M58 46L38 69M46 49L26 66" stroke="#14532d" stroke-width="4.2" stroke-linecap="round"/>
+
+            <!-- Середній шар яскравішої хвої -->
+            <path d="M168 8L148 2M154 12L134 5M140 16L120 9M126 21L106 13M112 26L92 18M98 31L78 23M84 36L64 28M70 40L50 34M56 44L36 40" stroke="#15803d" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M164 12L158 32M150 17L140 38M136 22L124 44M122 27L108 50M108 32L92 55M94 37L76 59M80 41L62 62M66 45L48 63" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Додаткова бічна гілка вниз-вліво -->
+            <path d="M152 16L138 30M142 26L126 42M132 36L114 54M122 46L102 64M112 56L94 72" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M148 20L152 38M138 30L140 48M128 40L128 58M118 50L116 68" stroke="#166534" stroke-width="3.2" stroke-linecap="round"/>
+
+            <!-- Світлі верхні відблиски та легкий іній/сніг -->
+            <path d="M160 10L144 6M146 15L130 11M132 20L116 16M118 25L102 21M104 30L88 26M90 35L74 31M76 39L60 36" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/>
+            <path d="M156 11L142 9M138 17L124 15M120 23L106 21M96 31L84 29M74 39L62 38" stroke="rgba(255,255,255,0.55)" stroke-width="1.6" stroke-linecap="round"/>
+
+            <!-- Дерев'яна гілка по центру -->
+            <path d="M178 6C140 16 98 30 42 49" stroke="#3f2a1d" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M160 12C138 30 116 48 92 68" stroke="#3f2a1d" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Червона об'ємна кулька (з легким похитуванням) -->
+            <g id="ny-ornament">
+                <path d="M108 28L108 56" stroke="#fcd34d" stroke-width="1.8"/>
+                <rect x="100" y="53" width="16" height="9" rx="2.5" fill="url(#nyGoldCap)"/>
+                <circle cx="108" cy="52" r="3" stroke="#fcd34d" stroke-width="1.6"/>
+                <circle cx="108" cy="84" r="24" fill="url(#nyBallGrad)"/>
+                <!-- Світловий блік -->
+                <ellipse cx="99" cy="73" rx="7" ry="4.5" transform="rotate(-28 99 73)" fill="rgba(255,255,255,0.52)"/>
+                <circle cx="93" cy="81" r="2" fill="rgba(255,255,255,0.38)"/>
+                <!-- Нижній теплий рефлекс -->
+                <path d="M96 101C103 105 113 105 120 100" stroke="rgba(255,200,150,0.35)" stroke-width="2" stroke-linecap="round"/>
+            </g>
         </svg>
     `;
 
