@@ -18,22 +18,49 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 14px;
+            height: 44px;
             display: flex;
             justify-content: space-around;
+            align-items: flex-start;
             z-index: 2147483645;
-            overflow: hidden;
+            overflow: visible;
         }
-        #ny-garland span {
+        #ny-garland .ny-wire {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 28px;
+        }
+        #ny-garland .ny-bulb-wrap {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: top center;
+            animation: nySwayBulb 3.5s ease-in-out infinite alternate;
+        }
+        #ny-garland .ny-cap {
             width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin-top: 2px;
+            height: 6px;
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 2px 2px 1px 1px;
+            margin-top: -1px;
+        }
+        #ny-garland .ny-bulb {
+            width: 12px;
+            height: 16px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
             animation: nyBlink 1.8s infinite alternate ease-in-out;
         }
         @keyframes nyBlink {
-            0% { opacity: 0.35; transform: scale(0.9); }
-            100% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 8px currentColor; }
+            0% { opacity: 0.45; transform: scale(0.92); box-shadow: 0 0 4px currentColor; }
+            100% { opacity: 1; transform: scale(1.08); box-shadow: 0 0 12px currentColor, 0 0 22px currentColor; }
+        }
+        @keyframes nySwayBulb {
+            0% { transform: rotate(-2deg); }
+            100% { transform: rotate(2deg); }
         }
         #ny-branch {
             position: fixed;
@@ -93,14 +120,43 @@
     const colors = ["#22e5ff", "#fbbf24", "#fb7185", "#34d399"];
     const garland = document.createElement("div");
     garland.id = "ny-garland";
-    const bulbs = Math.max(12, Math.floor(window.innerWidth / 55));
+
+    const bulbs = Math.max(10, Math.floor(window.innerWidth / 65));
+    let pathD = "M0,4 ";
+    const step = 100 / bulbs;
     for (let i = 0; i < bulbs; i++) {
-        const b = document.createElement("span");
+        const x1 = (i * step + step * 0.5).toFixed(2);
+        const x2 = ((i + 1) * step).toFixed(2);
+        pathD += `Q${x1},18 ${x2},4 `;
+    }
+    const wireSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    wireSvg.setAttribute("class", "ny-wire");
+    wireSvg.setAttribute("viewBox", "0 0 100 24");
+    wireSvg.setAttribute("preserveAspectRatio", "none");
+    wireSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="#1e293b" stroke-width="0.35" />`;
+    garland.appendChild(wireSvg);
+
+    for (let i = 0; i < bulbs; i++) {
+        const wrap = document.createElement("div");
+        wrap.className = "ny-bulb-wrap";
+        // Опускаємо лампочки трохи нижче по хвилі
+        const drop = (i % 2 === 0) ? 10 : 16;
+        wrap.style.marginTop = `${drop}px`;
+        wrap.style.animationDelay = `${(i % 5) * 0.3}s`;
+
+        const cap = document.createElement("div");
+        cap.className = "ny-cap";
+
+        const b = document.createElement("div");
+        b.className = "ny-bulb";
         const c = colors[i % colors.length];
         b.style.color = c;
-        b.style.background = c;
+        b.style.background = `radial-gradient(circle at 35% 30%, #ffffff 0%, ${c} 45%, ${c} 100%)`;
         b.style.animationDelay = `${(i % 4) * 0.45}s`;
-        garland.appendChild(b);
+
+        wrap.appendChild(cap);
+        wrap.appendChild(b);
+        garland.appendChild(wrap);
     }
 
     // Пишна об'ємна гілочка ялинки з червоною іграшкою
