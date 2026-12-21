@@ -50,6 +50,7 @@ module.exports = function registerEfootballWeeklyRoutes(app, pool, authMiddlewar
         await pool.query(`ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS comments_count INT NOT NULL DEFAULT 0;`);
         await pool.query(`ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS screenshot_url TEXT;`);
         await pool.query(`ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS status VARCHAR(16) NOT NULL DEFAULT 'archived';`);
+        await pool.query(`ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS is_next BOOLEAN NOT NULL DEFAULT FALSE;`);
         await pool.query(`ALTER TABLE efootball_video_stats ADD COLUMN IF NOT EXISTS file_path TEXT;`);
         await pool.query(`
             CREATE TABLE IF NOT EXISTS efootball_video_comments (
@@ -88,7 +89,7 @@ module.exports = function registerEfootballWeeklyRoutes(app, pool, authMiddlewar
                             await pool.query(`UPDATE efootball_video_stats SET screenshot_url = $1 WHERE id = $2;`, [shotUrl, row.id]);
                         }
                     }
-                    await fs.promises.unlink(fp).catch(() => {});
+                    // автовидалення вимкнено — файли видаляє лише адмін вручну
                 }
             }
 
@@ -98,12 +99,13 @@ module.exports = function registerEfootballWeeklyRoutes(app, pool, authMiddlewar
                     WITH next_video AS (
                         SELECT id FROM efootball_video_stats
                         WHERE status = 'queued'
-                        ORDER BY id DESC
+                        ORDER BY is_next DESC, id DESC
                         LIMIT 1
                     )
                     UPDATE efootball_video_stats
                     SET is_active = TRUE,
                         status = 'active',
+                        is_next = FALSE,
                         started_at = NOW(),
                         expires_at = NOW() + INTERVAL '7 days'
                     WHERE id IN (SELECT id FROM next_video);
@@ -126,7 +128,7 @@ module.exports = function registerEfootballWeeklyRoutes(app, pool, authMiddlewar
             const active = act.rows[0] || null;
             const comments = active ? (await pool.query(`SELECT id, author_name, body, created_at FROM efootball_video_comments WHERE video_id = $1 ORDER BY id DESC LIMIT 50;`, [active.id])).rows : [];
             const archive = (await pool.query(`SELECT id, title, author, category, views_count, likes_count, comments_count, started_at, expires_at, archived_at, screenshot_url FROM efootball_video_stats WHERE is_active = FALSE AND status = 'archived' ORDER BY COALESCE(archived_at, expires_at) DESC LIMIT 100;`)).rows;
-            const queue = (await pool.query(`SELECT id, title, author, category, started_at, screenshot_url, status FROM efootball_video_stats WHERE status = 'queued' ORDER BY id DESC;`)).rows;
+            const queue = (await pool.query(`SELECT id, title, author, category, started_at, screenshot_url, status, is_next FROM efootball_video_stats WHERE status = 'queued' ORDER BY is_next DESC, id DESC;`)).rows;
             res.json({ active, comments, archive, queue });
         } catch (err) {
             console.error("GET /api/efootball/weekly-video error:", err);
@@ -164,6 +166,28 @@ module.exports = function registerEfootballWeeklyRoutes(app, pool, authMiddlewar
 
     app.get("/api/efootball/weekly-video/admin-check", authMiddleware, tournamentAdminOnly, (req, res) => {
         res.json({ isAdmin: true });
+    });
+
+    app.post("/api/efootball/weekly-video/queue/:id/select-next", authMiddleware, tournamentAdminOnly, async (req, res) => {
+        try {
+            const qid = Number(req.params.id);
+            if (!qid) return res.status(400).json({ error: "Невірний ID" });
+            const target = await pool.query(
+                `SELECT id FROM efootball_video_stats WHERE id = $1 AND status = 'queued' LIMIT 1;`,
+                [qid]
+            );
+            if (target.rowCount === 0) return res.status(404).json({ error: "Відео не знайдено в черзі" });
+
+            await pool.query(`UPDATE efootball_video_stats SET is_next = FALSE WHERE status = 'queued';`);
+            const upd = await pool.query(
+                `UPDATE efootball_video_stats SET is_next = TRUE WHERE id = $1 RETURNING id, title, is_next;`,
+                [qid]
+            );
+            res.json({ success: true, next: upd.rows[0] });
+        } catch (err) {
+            console.error("POST /api/efootball/weekly-video/queue/:id/select-next error:", err);
+            res.status(500).json({ error: "Помилка вибору відео на наступний тиждень" });
+        }
     });
 
     app.delete("/api/efootball/weekly-video/queue/:id", authMiddleware, tournamentAdminOnly, async (req, res) => {
@@ -229,7 +253,7 @@ module.exports = function registerEfootballWeeklyRoutes(app, pool, authMiddlewar
             if (forceReplace && activeRes.rowCount > 0) {
                 for (const row of activeRes.rows) {
                     const oldFp = row.file_path || legacyWeeklyFilePath;
-                    if (oldFp && fs.existsSync(oldFp)) await fs.promises.unlink(oldFp).catch(() => {});
+                    // автовидалення вимкнено — файли видаляє лише адмін вручну
                 }
                 await pool.query(`UPDATE efootball_video_stats SET is_active = FALSE, status = 'archived', archived_at = COALESCE(archived_at, NOW()) WHERE is_active = TRUE;`);
             }
