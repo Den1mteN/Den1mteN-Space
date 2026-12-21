@@ -37,12 +37,13 @@
         }
         #ny-branch {
             position: fixed;
-            top: -8px;
-            right: -10px;
-            width: 175px;
-            height: 145px;
+            top: -10px;
+            left: -12px;
+            width: 250px;
+            height: 205px;
+            transform: scaleX(-1);
             z-index: 9998;
-            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
         }
         #ny-ornament {
             transform-origin: 108px 28px;
