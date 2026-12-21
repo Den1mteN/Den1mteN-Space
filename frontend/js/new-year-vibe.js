@@ -21,7 +21,7 @@
             height: 14px;
             display: flex;
             justify-content: space-around;
-            z-index: 9998;
+            z-index: 2147483645;
             overflow: hidden;
         }
         #ny-garland span {
@@ -42,7 +42,7 @@
             width: 250px;
             height: 205px;
             transform: scaleX(-1);
-            z-index: 9998;
+            z-index: 2147483645;
             filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
         }
         #ny-ornament {
@@ -56,7 +56,7 @@
         #ny-snow-layer {
             position: fixed;
             inset: 0;
-            z-index: 9997;
+            z-index: 2147483644;
             overflow: hidden;
         }
         .ny-flake {
@@ -73,7 +73,7 @@
             position: fixed;
             right: 14px;
             bottom: 14px;
-            z-index: 9999;
+            z-index: 2147483646;
             padding: 6px 10px;
             font-size: 12px;
             border-radius: 999px;
