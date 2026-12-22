@@ -84,7 +84,7 @@
         const adminBlock = (isAdmin() && t.id)
             ? '<div class="winner-admin"><label class="winner-avatar-btn">📷 Змінити аватар' +
               '<input type="file" id="winnerAvatarInput" data-id="' + t.id + '"' +
-              ' accept="image/jpeg,image/png,image/webp,image/gif" hidden>' +
+              ' hidden>' +
               '</label><span class="winner-avatar-status" id="winnerAvatarStatus"></span></div>'
             : '';
 
