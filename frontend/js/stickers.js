@@ -11,7 +11,7 @@
   };
 
   function getStickerFilename(index) {
-    return index === CONFIG.mainIndex ? CONFIG.mainFile : `stick${index}.webp`;
+    return (index === CONFIG.mainIndex ? CONFIG.mainFile : `stick${index}.webp`) + "?v=2";
   }
 
   async function fetchStats(hintEl, statsEl) {
