@@ -1045,6 +1045,123 @@ body{
 }
 </style>
 
+
+<style id="createPostNeonCompact">
+@keyframes neonPurplePulseForm {
+    0%, 100% {
+        border-color: rgba(168, 85, 247, 0.55);
+        box-shadow: 0 0 12px rgba(168, 85, 247, 0.25), inset 0 0 8px rgba(168, 85, 247, 0.08);
+    }
+    50% {
+        border-color: rgba(217, 70, 239, 1);
+        box-shadow: 0 0 22px rgba(192, 132, 252, 0.65), 0 0 36px rgba(168, 85, 247, 0.3), inset 0 0 12px rgba(217, 70, 239, 0.14);
+    }
+}
+
+/* Розтягуємо форму створення поста на всю ширину й робимо її компактною */
+#createPostForm {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 14px 16px !important;
+    margin: 12px 0 !important;
+    background: rgba(15, 23, 42, 0.88) !important;
+    border: 1.5px solid rgba(168, 85, 247, 0.7) !important;
+    border-radius: 14px !important;
+    animation: neonPurplePulseForm 5.5s ease-in-out infinite !important;
+}
+
+/* Поля вводу компактно займають ширину в один ряд */
+#createPostForm input[type="text"],
+#createPostForm input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+#createPostForm select {
+    flex: 1 1 200px !important;
+    min-width: 160px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    background: rgba(11, 17, 32, 0.92) !important;
+    border: 1px solid rgba(192, 132, 252, 0.5) !important;
+    border-radius: 8px !important;
+    color: #f3e8ff !important;
+    transition: border-color .2s ease, box-shadow .2s ease !important;
+}
+
+#createPostForm textarea {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-height: 68px !important;
+    max-height: 160px !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    background: rgba(11, 17, 32, 0.92) !important;
+    border: 1px solid rgba(192, 132, 252, 0.5) !important;
+    border-radius: 8px !important;
+    color: #f3e8ff !important;
+    resize: vertical !important;
+    transition: border-color .2s ease, box-shadow .2s ease !important;
+}
+
+#createPostForm input:focus,
+#createPostForm textarea:focus,
+#createPostForm select:focus {
+    outline: none !important;
+    border-color: rgba(232, 121, 249, 0.95) !important;
+    box-shadow: 0 0 12px rgba(217, 70, 239, 0.55) !important;
+}
+
+/* Кнопки та інпут файлу в один ряд одна за одною, без розтягування вниз */
+#createPostForm button,
+#createPostForm .btn,
+#createPostForm label {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    background: rgba(168, 85, 247, 0.18) !important;
+    color: #f3e8ff !important;
+    border: 1px solid rgba(192, 132, 252, 0.65) !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    transition: transform .15s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease !important;
+}
+
+#createPostForm button:hover,
+#createPostForm .btn:hover,
+#createPostForm label:hover {
+    background: rgba(192, 132, 252, 0.34) !important;
+    border-color: rgba(232, 121, 249, 1) !important;
+    box-shadow: 0 0 14px rgba(192, 132, 252, 0.65) !important;
+    transform: translateY(-1px) !important;
+}
+
+#createPostForm button:active,
+#createPostForm .btn:active {
+    transform: translateY(0) scale(0.98) !important;
+}
+
+#createPostForm input[type="file"] {
+    flex: 0 1 auto !important;
+    max-width: 240px !important;
+    font-size: 12px !important;
+    color: #e9d5ff !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 720px) {
+    #createPostForm input[type="file"] {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+}
+</style>
+
 </head>
 
 
