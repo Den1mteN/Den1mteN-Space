@@ -683,3 +683,13 @@
         transform: scale(1.04) !important;
     }
 }
+
+/* Фінальний фікс клікабельності: і клякси .tab-splat, і #marketCard працюють на ПК та мобільному */
+.tab-splat-placeholders {
+    z-index: 45 !important;
+    pointer-events: none !important;
+}
+.tab-splat {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
