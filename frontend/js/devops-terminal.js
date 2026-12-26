@@ -49,6 +49,14 @@
             animation: neonPurplePulse 4.5s ease-in-out infinite !important;
         }
 
+        .devops-chips-under-quests {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 8px !important;
+            margin-top: 8px !important;
+            padding-top: 10px !important;
+            border-top: 1px dashed rgba(192, 132, 252, 0.35) !important;
+        }
         .devops-toolbar {
             display: flex;
             flex-wrap: wrap;
@@ -145,6 +153,16 @@
             parent.insertBefore(grid, hostContainer);
             grid.appendChild(hostContainer);
             grid.appendChild(questContainer);
+
+            // Переносимо блок швидкого запуску команд (.devops-chip) прямо під квести праворуч
+            const firstChip = document.querySelector(".devops-chip");
+            if (firstChip) {
+                const chipsWrap = firstChip.parentElement;
+                if (chipsWrap && chipsWrap !== questContainer && !questContainer.contains(chipsWrap)) {
+                    chipsWrap.classList.add("devops-chips-under-quests");
+                    questContainer.appendChild(chipsWrap);
+                }
+            }
         }
     }
     hostContainer.insertBefore(hintBox, hostContainer.firstChild);
@@ -530,6 +548,6 @@
     if (pane) pane.addEventListener("click", (e) => {
         if (!e.target.closest(".devops-tool-btn")) inp.focus();
     });
-    print("Den1mteN Space Interactive Shell v2.9 — введи 'help' або натисни '💡 Показати підказку'.", "devops-line-muted");
+    print("Den1mteN Space Interactive Shell v3.0 — введи 'help' або натисни '💡 Показати підказку'.", "devops-line-muted");
     renderQuest();
 })();
