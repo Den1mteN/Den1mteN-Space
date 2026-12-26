@@ -632,3 +632,18 @@
         transform: translateX(-50%) scale(1.44) !important;
     }
 }
+
+/* Фікс клікабельності та позиціонування Market (вище шару .tab-splat) */
+#marketCard.market-card {
+    position: relative !important;
+    z-index: 30 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+@media (max-width: 980px) {
+    #marketCard.market-card {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        transform-origin: center center !important;
+    }
+}
