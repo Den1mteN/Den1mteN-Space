@@ -26,11 +26,18 @@
             border-radius: 16px !important;
             animation: neonPurplePulse 5.5s ease-in-out infinite !important;
         }
+        .devops-neon-section {
+            display: block !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
         .devops-split-grid {
             display: grid !important;
-            grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr);
+            grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr) !important;
             gap: 16px !important;
-            margin-top: 8px;
+            width: 100% !important;
+            margin-top: 0 !important;
+            box-sizing: border-box !important;
         }
         @media (max-width: 900px) { .devops-split-grid { grid-template-columns: 1fr !important; } }
         .devops-block-card {
@@ -159,8 +166,12 @@
             if (firstChip) {
                 const chipsWrap = firstChip.parentElement;
                 if (chipsWrap && chipsWrap !== questContainer && !questContainer.contains(chipsWrap)) {
+                    const oldSidebar = chipsWrap.parentElement;
                     chipsWrap.classList.add("devops-chips-under-quests");
                     questContainer.appendChild(chipsWrap);
+                    if (oldSidebar && oldSidebar !== parent && oldSidebar !== grid && oldSidebar !== questContainer) {
+                        oldSidebar.style.display = "none";
+                    }
                 }
             }
         }
@@ -548,6 +559,6 @@
     if (pane) pane.addEventListener("click", (e) => {
         if (!e.target.closest(".devops-tool-btn")) inp.focus();
     });
-    print("Den1mteN Space Interactive Shell v3.0 — введи 'help' або натисни '💡 Показати підказку'.", "devops-line-muted");
+    print("Den1mteN Space Interactive Shell v3.1 — введи 'help' або натисни '💡 Показати підказку'.", "devops-line-muted");
     renderQuest();
 })();
