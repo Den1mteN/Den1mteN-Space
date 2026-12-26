@@ -1165,6 +1165,43 @@ body{
     color: #e9d5ff !important;
     margin: 0 !important;
 }
+
+/* Мобільна адаптація для #createPostForm: гарантовано видима, на 100% ширини без обрізання */
+@media (max-width: 768px) {
+    #createPostForm {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
+        z-index: 20 !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        height: auto !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+        overflow: visible !important;
+    }
+    #createPostForm input[type="text"],
+    #createPostForm input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+    #createPostForm select,
+    #createPostForm textarea,
+    #createPostForm input[type="file"],
+    #createPostForm button,
+    #createPostForm .btn,
+    #createPostForm label {
+        flex: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    #createPostForm textarea {
+        height: 44px !important;
+        min-height: 44px !important;
+    }
+}
 </style>
 
 </head>
