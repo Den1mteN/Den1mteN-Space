@@ -10,6 +10,45 @@
     // 1. Вбудовуємо мінімальні стилі для повноекранного режиму та кнопки підказок
     const styleEl = document.createElement("style");
     styleEl.textContent = `
+
+        @keyframes neonPurplePulse {
+            0%, 100% {
+                border-color: rgba(168, 85, 247, 0.55);
+                box-shadow: 0 0 12px rgba(168, 85, 247, 0.25), inset 0 0 8px rgba(168, 85, 247, 0.08);
+            }
+            50% {
+                border-color: rgba(217, 70, 239, 1);
+                box-shadow: 0 0 24px rgba(192, 132, 252, 0.72), 0 0 42px rgba(168, 85, 247, 0.35), inset 0 0 14px rgba(217, 70, 239, 0.16);
+            }
+        }
+        .devops-neon-section, main, .blog-container, .devops-lab-section {
+            border: 1.5px solid rgba(168, 85, 247, 0.65) !important;
+            border-radius: 16px !important;
+            animation: neonPurplePulse 5.5s ease-in-out infinite !important;
+        }
+        .devops-split-grid {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr);
+            gap: 16px !important;
+            margin-top: 8px;
+        }
+        @media (max-width: 900px) { .devops-split-grid { grid-template-columns: 1fr !important; } }
+        .devops-block-card {
+            background: rgba(15, 23, 42, 0.88) !important;
+            border: 1.5px solid rgba(168, 85, 247, 0.7) !important;
+            border-radius: 14px !important;
+            padding: 14px !important;
+            animation: neonPurplePulse 5.5s ease-in-out infinite !important;
+        }
+        .devops-block-card--quests { animation-delay: -2.75s !important; display: flex; flex-direction: column; gap: 10px; }
+        .devops-input-row {
+            border: 1.5px solid rgba(192, 132, 252, 0.75) !important;
+            border-radius: 10px !important;
+            padding: 6px 10px !important;
+            background: rgba(11, 17, 32, 0.9) !important;
+            animation: neonPurplePulse 4.5s ease-in-out infinite !important;
+        }
+
         .devops-toolbar {
             display: flex;
             flex-wrap: wrap;
@@ -94,6 +133,20 @@
     hintBox.className = "devops-hint-box";
     hintBox.id = "devopsHintBox";
 
+    hostContainer.classList.add("devops-block-card");
+    const questContainer = questTitle ? (questTitle.parentElement || null) : null;
+    if (questContainer && questContainer !== hostContainer && hostContainer.parentElement) {
+        const parent = hostContainer.parentElement;
+        parent.classList.add("devops-neon-section");
+        if (!parent.querySelector(".devops-split-grid")) {
+            const grid = document.createElement("div");
+            grid.className = "devops-split-grid";
+            questContainer.classList.add("devops-block-card", "devops-block-card--quests");
+            parent.insertBefore(grid, hostContainer);
+            grid.appendChild(hostContainer);
+            grid.appendChild(questContainer);
+        }
+    }
     hostContainer.insertBefore(hintBox, hostContainer.firstChild);
     hostContainer.insertBefore(toolbar, hostContainer.firstChild);
 
@@ -220,31 +273,31 @@
     // 4. Послідовні квести (1–6) з абсолютними підказками
     const QUESTS = [
         {
-            title: "Квест 1/6: Шлях до Netplan",
+            title: "Квест 1/7: Шлях до Netplan",
             desc: "Перейди по директоріях до папки /etc/netplan, де зберігаються налаштування мережі.",
             hint: "Введи команду:\ncd /etc/netplan\n(або покроково: cd /  →  cd etc  →  cd netplan)\nПеревірити поточний шлях можна через pwd.",
             check: (line) => cwd === "/etc/netplan" && line.startsWith("cd")
         },
         {
-            title: "Квест 2/6: Оновлення та встановлення tree",
+            title: "Квест 2/7: Оновлення та встановлення tree",
             desc: "Онови індекси пакетів Ubuntu та встанови утиліту tree.",
             hint: "Виконай дві команди по черзі:\n1) sudo apt update\n2) sudo apt install tree",
             check: (line) => state.aptUpdated && state.installed.tree && line.includes("apt install tree")
         },
         {
-            title: "Квест 3/6: Читання netplan.yaml",
+            title: "Квест 3/7: Читання netplan.yaml",
             desc: "Перебуваючи в /etc/netplan, відкрий файл netplan.yaml через cat і переглянь пояснення рядків.",
             hint: "Якщо ти вже в /etc/netplan, введи:\ncat netplan.yaml\nАбо з будь-якої папки:\ncat /etc/netplan/netplan.yaml",
             check: (line) => line.includes("cat") && line.includes("netplan.yaml")
         },
         {
-            title: "Квест 4/6: Дерево /var/www/html/index.html",
+            title: "Квест 4/7: Дерево /var/www/html/index.html",
             desc: "Застосуй встановлену команду tree до /var/www/html/index.html (або /var/www).",
             hint: "Введи:\ntree /var/www/html/index.html\n(або tree /var/www)",
             check: (line) => line.startsWith("tree") && line.includes("/var/www")
         },
         {
-            title: "Квест 5/6: Власна директорія в /home/den1mten",
+            title: "Квест 5/7: Власна директорія в /home/den1mten",
             desc: "Повернися до домашньої папки та створи свою власну директорію за допомогою mkdir.",
             hint: "Виконай:\n1) cd ~\n2) mkdir myfolder\nПотім перевір через ls.",
             check: (line) => {
@@ -253,7 +306,13 @@
             }
         },
         {
-            title: "Квест 6/6: Теорія команди sudo",
+            title: "Квест 6/7: Перевірка інтернету (ping 8.8.8.8)",
+            desc: "Перевір доступність інтернету, пропінгувавши Google DNS (8.8.8.8).",
+            hint: "Введи команду:\nping 8.8.8.8\n(або ping -c 4 8.8.8.8)",
+            check: (line) => line.startsWith("ping") && line.includes("8.8.8.8")
+        },
+        {
+            title: "Квест 7/7: Теорія команди sudo",
             desc: "Ознайомся з тим, як працює sudo (це теоретичний квест — просто введи sudo або man sudo).",
             hint: "Введи команду:\nsudo\n(або man sudo) — термінал виведе коротку теорію.",
             check: (line) => line.trim() === "sudo" || line.trim() === "man sudo" || line.trim() === "sudo --help"
@@ -324,7 +383,7 @@
             const arg1 = args[0] || "";
 
             if (cmd === "help") {
-                print("Доступні команди: ls, cd, pwd, mkdir <dir>, cat <file>, grep <word> <file>, apt update, apt install tree|nano, tree [path], nano <file>, sudo (теорія), ss -tulpn, docker ps, git status, whoami, uname -a, clear", "devops-line-muted");
+                print("Доступні команди: ls, cd, pwd, mkdir <dir>, cat <file>, grep <word> <file>, apt update, apt install tree|nano, tree [path], nano <file>, ping 8.8.8.8, sudo (теорія), ss -tulpn, docker ps, git status, whoami, uname -a, clear", "devops-line-muted");
             } else if (cmd === "clear") {
                 out.innerHTML = "";
             } else if (cmd === "pwd") {
@@ -333,6 +392,22 @@
                 print("den1mten (DevOps & Fullstack Admin)");
             } else if (cmd === "uname") {
                 print("Linux den1mten-space 6.8.0-ubuntu #42-SMP x86_64 GNU/Linux");
+            } else if (cmd === "ping") {
+                const target = args.find(a => !a.startsWith("-") && isNaN(Number(a))) || args[args.length - 1];
+                if (!target) {
+                    print("ping: usage error: Destination address required (наприклад: ping 8.8.8.8)", "devops-line-err");
+                } else {
+                    print([
+                        `PING ${target} (${target}) 56(84) bytes of data.`,
+                        `64 bytes from ${target}: icmp_seq=1 ttl=118 time=18.4 ms`,
+                        `64 bytes from ${target}: icmp_seq=2 ttl=118 time=17.9 ms`,
+                        `64 bytes from ${target}: icmp_seq=3 ttl=118 time=18.2 ms`,
+                        `64 bytes from ${target}: icmp_seq=4 ttl=118 time=18.0 ms`,
+                        `--- ${target} ping statistics ---`,
+                        `4 packets transmitted, 4 received, 0% packet loss, time 3004ms`,
+                        `rtt min/avg/max/mdev = 17.9/18.1/18.4/0.19 ms`
+                    ].join("\n"), "devops-line-ok");
+                }
             } else if (cmd === "mkdir") {
                 if (!arg1) {
                     print("mkdir: missing operand. Приклад: mkdir myfolder", "devops-line-err");
@@ -455,6 +530,6 @@
     if (pane) pane.addEventListener("click", (e) => {
         if (!e.target.closest(".devops-tool-btn")) inp.focus();
     });
-    print("Den1mteN Space Interactive Shell v2.8 — введи 'help' або натисни '💡 Показати підказку'.", "devops-line-muted");
+    print("Den1mteN Space Interactive Shell v2.9 — введи 'help' або натисни '💡 Показати підказку'.", "devops-line-muted");
     renderQuest();
 })();
