@@ -593,3 +593,30 @@
         transform: translateX(-50%) scale(1.44) !important;
     }
 }
+
+/* Заміна кнопки Market на логотип market-logo.jpeg */
+#marketCard.market-card {
+    background-image: url("/assets/images/market-logo.jpeg?v=1798269186") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    border-radius: 50% !important;
+    border: 2px solid rgba(34, 229, 255, 0.75) !important;
+    box-shadow: 0 0 18px rgba(34, 229, 255, 0.45) !important;
+    overflow: hidden !important;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease !important;
+}
+#marketCard.market-card::before,
+#marketCard.market-card::after {
+    display: none !important;
+    content: none !important;
+}
+#marketCard.market-card .splat-label {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+#marketCard.market-card:hover {
+    transform: scale(1.06) !important;
+    border-color: rgba(34, 229, 255, 1) !important;
+    box-shadow: 0 0 28px rgba(34, 229, 255, 0.8) !important;
+}
