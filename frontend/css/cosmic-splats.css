@@ -579,3 +579,17 @@
         margin-top: 38px !important;
     }
 }
+
+/* Збільшуємо центральну кляксу #3 між банерами в 1.5 рази */
+.tab-splat--3 {
+    transform: translateX(-50%) scale(1.5) !important;
+    transform-origin: center center;
+}
+.tab-splat--3:hover {
+    transform: translateX(-50%) scale(1.58) !important;
+}
+@media (max-width: 768px) {
+    .tab-splat--3:active {
+        transform: translateX(-50%) scale(1.44) !important;
+    }
+}
