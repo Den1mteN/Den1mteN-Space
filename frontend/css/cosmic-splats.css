@@ -620,3 +620,15 @@
     border-color: rgba(34, 229, 255, 1) !important;
     box-shadow: 0 0 28px rgba(34, 229, 255, 0.8) !important;
 }
+
+/* Мобільне збільшення центральної клякси #3 в 1.5 рази */
+@media (max-width: 768px) {
+    .tab-splat--3 {
+        transform: translateX(-50%) scale(1.5) !important;
+        transform-origin: center center !important;
+    }
+    .tab-splat--3:hover,
+    .tab-splat--3:active {
+        transform: translateX(-50%) scale(1.44) !important;
+    }
+}
