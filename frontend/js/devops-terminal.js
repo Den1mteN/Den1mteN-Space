@@ -7,6 +7,124 @@
     const pane = document.getElementById("devopsTermPane");
     if (!out || !inp) return;
 
+    // 1. Вбудовуємо мінімальні стилі для повноекранного режиму та кнопки підказок
+    const styleEl = document.createElement("style");
+    styleEl.textContent = `
+        .devops-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .devops-tool-btn {
+            background: rgba(34, 211, 238, 0.12);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, 0.45);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease;
+        }
+        .devops-tool-btn:hover {
+            background: rgba(34, 211, 238, 0.24);
+            border-color: rgba(34, 211, 238, 0.85);
+        }
+        .devops-hint-box {
+            display: none;
+            margin-top: 8px;
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px dashed rgba(251, 191, 36, 0.55);
+            border-radius: 10px;
+            color: #fde68a;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        .devops-hint-box.is-open {
+            display: block;
+        }
+        .devops-fullscreen-active {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 99999 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: none !important;
+            max-height: none !important;
+            margin: 0 !important;
+            padding: 16px !important;
+            background: #0b1120 !important;
+            border-radius: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            box-sizing: border-box !important;
+            overflow: auto !important;
+        }
+        .devops-fullscreen-active #devopsOutput {
+            flex: 1 1 auto !important;
+            max-height: none !important;
+            min-height: 220px !important;
+        }
+    `;
+    document.head.appendChild(styleEl);
+
+    // 2. Знаходимо контейнер терміналу для повноекранного режиму та вставляємо панель кнопок
+    const hostContainer = pane ? pane : (out.parentElement || document.body);
+    const toolbar = document.createElement("div");
+    toolbar.className = "devops-toolbar";
+
+    const fsBtn = document.createElement("button");
+    fsBtn.type = "button";
+    fsBtn.className = "devops-tool-btn";
+    fsBtn.textContent = "⛶ На весь екран";
+
+    const hintBtn = document.createElement("button");
+    hintBtn.type = "button";
+    hintBtn.className = "devops-tool-btn";
+    hintBtn.textContent = "💡 Показати підказку";
+
+    toolbar.appendChild(fsBtn);
+    toolbar.appendChild(hintBtn);
+
+    const hintBox = document.createElement("div");
+    hintBox.className = "devops-hint-box";
+    hintBox.id = "devopsHintBox";
+
+    hostContainer.insertBefore(hintBox, hostContainer.firstChild);
+    hostContainer.insertBefore(toolbar, hostContainer.firstChild);
+
+    function toggleFullscreen(forceState) {
+        const shouldOpen = typeof forceState === "boolean"
+            ? forceState
+            : !hostContainer.classList.contains("devops-fullscreen-active");
+        hostContainer.classList.toggle("devops-fullscreen-active", shouldOpen);
+        fsBtn.textContent = shouldOpen ? "✕ Згорнути" : "⛶ На весь екран";
+        document.body.style.overflow = shouldOpen ? "hidden" : "";
+        inp.focus();
+    }
+
+    fsBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleFullscreen();
+    });
+
+    hintBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = hintBox.classList.toggle("is-open");
+        hintBtn.textContent = isOpen ? "🙈 Сховати підказку" : "💡 Показати підказку";
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && hostContainer.classList.contains("devops-fullscreen-active")) {
+            toggleFullscreen(false);
+        }
+    });
+
+    // 3. Стан віртуальної Ubuntu
     let cwd = "/home/den1mten";
     const history = [];
     let histIdx = 0;
@@ -43,17 +161,103 @@
         "/var/log/auth.log": "Nov 26 18:01:12 space sshd: Accepted publickey for den1mten",
         "/var/log/deploy.log": "[OK] Build #42 deployed in 1.8s",
         "/var/www/html/index.html": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head><meta charset=\"UTF-8\"><title>Den1mteN Space</title></head>\n<body>\n  <h1>It works! /var/www/html/index.html</h1>\n</body>\n</html>",
-        "/etc/netplan/netplan.yaml": "network:\n  version: 2\n  renderer: networkd\n  ethernets:\n    eth0:\n      dhcp4: no\n      addresses:\n        - 192.168.1.50/24\n      routes:\n        - to: default\n          via: 192.168.1.1\n      nameservers:\n        addresses:\n          - 1.1.1.1\n          - 8.8.8.8",
+        "/etc/netplan/netplan.yaml": [
+            "network:",
+            "  version: 2",
+            "  renderer: networkd",
+            "  ethernets:",
+            "    eth0:",
+            "      dhcp4: no",
+            "      addresses:",
+            "        - 192.168.1.50/24",
+            "      routes:",
+            "        - to: default",
+            "          via: 192.168.1.1",
+            "      nameservers:",
+            "        addresses:",
+            "          - 1.1.1.1",
+            "          - 8.8.8.8"
+        ].join("\n"),
         "/etc/nginx/myproject.conf": "server {\n  listen 80;\n  location /api { proxy_pass http://127.0.0.1:3000; }\n}",
         "/opt/space/docker-compose.yml": "services:\n  api:\n    image: node:20-alpine\n    ports: ['3000:3000']\n  db:\n    image: postgres:16"
     };
 
+    const NETPLAN_EXPLANATION = [
+        "",
+        "── Пояснення кожного рядка netplan.yaml ──",
+        "network:                 -> кореневий блок усієї мережевої конфігурації",
+        "  version: 2             -> версія формату Netplan (в Ubuntu зазвичай 2)",
+        "  renderer: networkd     -> хто керує мережею (systemd-networkd для серверів)",
+        "  ethernets:             -> розділ дротових мережевих інтерфейсів",
+        "    eth0:                -> ім'я мережевої карти",
+        "      dhcp4: no          -> вимикаємо автоматичний IP (задаємо статичний вручну)",
+        "      addresses:         -> список IP-адрес цього сервера",
+        "        - 192.168.1.50/24 -> IPv4 адреса та маска підмережі (/24 = 255.255.255.0)",
+        "      routes:            -> таблиця маршрутизації",
+        "        - to: default    -> маршрут за замовчуванням (весь інтернет-трафік)",
+        "          via: 192.168.1.1 -> адреса роутера/шлюзу, через який ідуть пакети",
+        "      nameservers:       -> налаштування DNS-серверів",
+        "        addresses:       -> список IP-адрес DNS",
+        "          - 1.1.1.1      -> DNS від Cloudflare (перетворює домени в IP)",
+        "          - 8.8.8.8      -> резервний DNS від Google"
+    ].join("\n");
+
+    const SUDO_THEORY = [
+        "── Що таке команда sudo (теорія) ──",
+        "sudo розшифровується як 'SuperUser DO' (виконати від імені суперкористувача root).",
+        "• Навіщо потрібна: у Linux звичайний користувач не може змінювати системні файли",
+        "  (/etc, /var/www), ставити програми (apt) чи перезапускати сервіси (systemctl).",
+        "• Як працює: ти пишеш sudo перед командою, система перевіряє, чи є ти у файлі",
+        "  sudoers, і тимчасово дає права root лише на одну команду.",
+        "• Чому не сидять постійно під root: щоб випадкова помилка (наприклад, rm -rf)",
+        "  не знищила всю систему. sudo змушує думати перед небезпечною дією.",
+        "• Приклади:",
+        "  sudo apt update        -> оновити список пакетів",
+        "  sudo apt install nano  -> встановити програму",
+        "  sudo systemctl restart nginx -> перезапустити вебсервер"
+    ].join("\n");
+
+    // 4. Послідовні квести (1–6) з абсолютними підказками
     const QUESTS = [
-        { title: "Квест 1/5: Логи інциденту", desc: "Перейди в /var/log, подивись список файлів і знайди FLAG{...} у логах Nginx.", check: cmd => cmd.includes("nginx-error.log") },
-        { title: "Квест 2/5: Пакети Ubuntu", desc: "Онови списки пакетів (sudo apt update) і встанови tree або nano.", check: cmd => cmd.includes("apt install tree") || cmd.includes("apt install nano") },
-        { title: "Квест 3/5: Мережа Netplan", desc: "Дістанься до /etc/netplan і відкрий netplan.yaml (cat або nano).", check: cmd => cmd.includes("netplan.yaml") },
-        { title: "Квест 4/5: Перевірка портів", desc: "Перевір, які порти зараз слухає сервер (використай ss -tulpn).", check: cmd => cmd.startsWith("ss") },
-        { title: "Квест 5/5: Контейнери та Git", desc: "Переглянь docker ps або git status.", check: cmd => cmd.startsWith("docker ps") || cmd.startsWith("git status") }
+        {
+            title: "Квест 1/6: Шлях до Netplan",
+            desc: "Перейди по директоріях до папки /etc/netplan, де зберігаються налаштування мережі.",
+            hint: "Введи команду:\ncd /etc/netplan\n(або покроково: cd /  →  cd etc  →  cd netplan)\nПеревірити поточний шлях можна через pwd.",
+            check: (line) => cwd === "/etc/netplan" && line.startsWith("cd")
+        },
+        {
+            title: "Квест 2/6: Оновлення та встановлення tree",
+            desc: "Онови індекси пакетів Ubuntu та встанови утиліту tree.",
+            hint: "Виконай дві команди по черзі:\n1) sudo apt update\n2) sudo apt install tree",
+            check: (line) => state.aptUpdated && state.installed.tree && line.includes("apt install tree")
+        },
+        {
+            title: "Квест 3/6: Читання netplan.yaml",
+            desc: "Перебуваючи в /etc/netplan, відкрий файл netplan.yaml через cat і переглянь пояснення рядків.",
+            hint: "Якщо ти вже в /etc/netplan, введи:\ncat netplan.yaml\nАбо з будь-якої папки:\ncat /etc/netplan/netplan.yaml",
+            check: (line) => line.includes("cat") && line.includes("netplan.yaml")
+        },
+        {
+            title: "Квест 4/6: Дерево /var/www/html/index.html",
+            desc: "Застосуй встановлену команду tree до /var/www/html/index.html (або /var/www).",
+            hint: "Введи:\ntree /var/www/html/index.html\n(або tree /var/www)",
+            check: (line) => line.startsWith("tree") && line.includes("/var/www")
+        },
+        {
+            title: "Квест 5/6: Власна директорія в /home/den1mten",
+            desc: "Повернися до домашньої папки та створи свою власну директорію за допомогою mkdir.",
+            hint: "Виконай:\n1) cd ~\n2) mkdir myfolder\nПотім перевір через ls.",
+            check: (line) => {
+                const clean = line.replace(/^sudo\s+/, "");
+                return clean.startsWith("mkdir ") && cwd === "/home/den1mten";
+            }
+        },
+        {
+            title: "Квест 6/6: Теорія команди sudo",
+            desc: "Ознайомся з тим, як працює sudo (це теоретичний квест — просто введи sudo або man sudo).",
+            hint: "Введи команду:\nsudo\n(або man sudo) — термінал виведе коротку теорію.",
+            check: (line) => line.trim() === "sudo" || line.trim() === "man sudo" || line.trim() === "sudo --help"
+        }
     ];
 
     function print(text, cls = "") {
@@ -68,6 +272,10 @@
         const q = QUESTS[questIdx % QUESTS.length];
         if (questTitle) questTitle.textContent = q.title;
         if (questText) questText.textContent = q.desc;
+        hintBox.textContent = `💡 Абсолютна підказка для "${q.title}":\n${q.hint}`;
+        // При зміні квесту за замовчуванням ховаємо блок підказок
+        hintBox.classList.remove("is-open");
+        hintBtn.textContent = "💡 Показати підказку";
     }
 
     function resolvePath(arg) {
@@ -107,88 +315,124 @@
         history.push(line);
         histIdx = history.length;
 
-        const cleanLine = line.replace(/^sudo\s+/, "");
-        const [cmd, ...args] = cleanLine.split(/\s+/);
-        const arg1 = args[0] || "";
+        // Окрема обробка теоретичної команди sudo
+        if (line === "sudo" || line === "man sudo" || line === "sudo --help") {
+            print(SUDO_THEORY, "devops-line-ok");
+        } else {
+            const cleanLine = line.replace(/^sudo\s+/, "");
+            const [cmd, ...args] = cleanLine.split(/\s+/);
+            const arg1 = args[0] || "";
 
-        if (cmd === "help") {
-            print("Доступні команди: ls, cd, pwd, cat <file>, grep <word> <file>, apt update, apt install tree|nano, tree [dir], nano <file>, ss -tulpn, docker ps, git status, whoami, uname -a, clear", "devops-line-muted");
-        } else if (cmd === "clear") {
-            out.innerHTML = "";
-        } else if (cmd === "pwd") {
-            print(cwd);
-        } else if (cmd === "whoami") {
-            print("den1mten (DevOps & Fullstack Admin)");
-        } else if (cmd === "uname") {
-            print("Linux den1mten-space 6.8.0-ubuntu #42-SMP x86_64 GNU/Linux");
-        } else if (cmd === "apt" && arg1 === "update") {
-            state.aptUpdated = true;
-            print("Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease\nGet:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]\nReading package lists... Done\nBuilding dependency tree... Done\nAll packages are up to date.");
-        } else if (cmd === "apt" && arg1 === "install") {
-            const pkg = args[1] || "";
-            if (!state.aptUpdated) {
-                print("E: Unable to locate package. Спершу виконай: sudo apt update", "devops-line-err");
-            } else if (pkg === "tree" || pkg === "nano") {
-                if (state.installed[pkg]) {
-                    print(`${pkg} is already the newest version.`);
+            if (cmd === "help") {
+                print("Доступні команди: ls, cd, pwd, mkdir <dir>, cat <file>, grep <word> <file>, apt update, apt install tree|nano, tree [path], nano <file>, sudo (теорія), ss -tulpn, docker ps, git status, whoami, uname -a, clear", "devops-line-muted");
+            } else if (cmd === "clear") {
+                out.innerHTML = "";
+            } else if (cmd === "pwd") {
+                print(cwd);
+            } else if (cmd === "whoami") {
+                print("den1mten (DevOps & Fullstack Admin)");
+            } else if (cmd === "uname") {
+                print("Linux den1mten-space 6.8.0-ubuntu #42-SMP x86_64 GNU/Linux");
+            } else if (cmd === "mkdir") {
+                if (!arg1) {
+                    print("mkdir: missing operand. Приклад: mkdir myfolder", "devops-line-err");
                 } else {
-                    state.installed[pkg] = true;
-                    print(`Reading package lists... Done\nThe following NEW packages will be installed: ${pkg}\nSetting up ${pkg} ... Done ✅`, "devops-line-ok");
+                    const target = resolvePath(arg1);
+                    const parts = target.split("/").filter(Boolean);
+                    const name = parts.pop();
+                    const parent = "/" + parts.join("/");
+                    if (!FS[parent]) {
+                        print(`mkdir: cannot create directory '${arg1}': No such file or directory`, "devops-line-err");
+                    } else if (FS[target]) {
+                        print(`mkdir: cannot create directory '${arg1}': File exists`, "devops-line-err");
+                    } else {
+                        FS[target] = [];
+                        FS[parent].push(name + "/");
+                        FS[parent].sort();
+                        print(`Директорію '${target}' створено ✅`, "devops-line-ok");
+                    }
                 }
-            } else {
-                print(`E: Package '${pkg || "(empty)"}' не додано в тренажер. Доступні: tree, nano`, "devops-line-err");
-            }
-        } else if (cmd === "tree") {
-            if (!state.installed.tree) {
-                print("Command 'tree' not found, but can be installed with:\nsudo apt install tree", "devops-line-err");
-            } else {
-                const target = resolvePath(arg1.startsWith("-") ? "" : arg1 || cwd);
-                if (!FS[target]) print(`tree: '${arg1 || target}': No such directory`, "devops-line-err");
-                else print(`${target}\n${renderTree(target)}`);
-            }
-        } else if (cmd === "nano") {
-            if (!state.installed.nano) {
-                print("Command 'nano' not found, but can be installed with:\nsudo apt install nano", "devops-line-err");
-            } else if (!arg1) {
-                print("Usage: nano <filename>", "devops-line-err");
-            } else {
+            } else if (cmd === "apt" && arg1 === "update") {
+                state.aptUpdated = true;
+                print("Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease\nGet:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]\nReading package lists... Done\nBuilding dependency tree... Done\nAll packages are up to date.");
+            } else if (cmd === "apt" && arg1 === "install") {
+                const pkg = args[1] || "";
+                if (!state.aptUpdated) {
+                    print("E: Unable to locate package. Спершу виконай: sudo apt update", "devops-line-err");
+                } else if (pkg === "tree" || pkg === "nano") {
+                    if (state.installed[pkg]) {
+                        print(`${pkg} is already the newest version.`);
+                    } else {
+                        state.installed[pkg] = true;
+                        print(`Reading package lists... Done\nThe following NEW packages will be installed: ${pkg}\nSetting up ${pkg} ... Done ✅`, "devops-line-ok");
+                    }
+                } else {
+                    print(`E: Package '${pkg || "(empty)"}' не додано в тренажер. Доступні: tree, nano`, "devops-line-err");
+                }
+            } else if (cmd === "tree") {
+                if (!state.installed.tree) {
+                    print("Command 'tree' not found, but can be installed with:\nsudo apt install tree", "devops-line-err");
+                } else {
+                    const target = resolvePath(arg1.startsWith("-") ? "" : arg1 || cwd);
+                    if (FS[target]) {
+                        print(`${target}\n${renderTree(target)}`);
+                    } else if (FILES[target]) {
+                        print(`${target} [файл]\n└── ${target.split("/").pop()}\n\n(Вміст можна відкрити через: cat ${target})`);
+                    } else {
+                        print(`tree: '${arg1 || target}': No such file or directory`, "devops-line-err");
+                    }
+                }
+            } else if (cmd === "nano") {
+                if (!state.installed.nano) {
+                    print("Command 'nano' not found, but can be installed with:\nsudo apt install nano", "devops-line-err");
+                } else if (!arg1) {
+                    print("Usage: nano <filename>", "devops-line-err");
+                } else {
+                    const file = resolvePath(arg1);
+                    if (FILES[file]) {
+                        print(`--- GNU nano (${file}) ---\n${FILES[file]}\n---------------------------\n^X Exit (режим перегляду)`);
+                        if (file === "/etc/netplan/netplan.yaml") print(NETPLAN_EXPLANATION, "devops-line-muted");
+                    } else {
+                        print(`nano: ${arg1}: No such file`, "devops-line-err");
+                    }
+                }
+            } else if (cmd === "ls") {
+                const target = resolvePath(arg1.startsWith("-") ? cwd : arg1 || cwd);
+                const list = FS[target];
+                if (!list) print(`ls: cannot access '${arg1}': No such file or directory`, "devops-line-err");
+                else print(arg1.includes("l") ? list.map(f => `${f.endsWith("/") ? "drwxr-xr-x" : "-rw-r--r--"} 1 den1mten space 2.4K Nov 26 ${f}`).join("\n") : list.join("   "));
+            } else if (cmd === "cd") {
+                const target = resolvePath(arg1);
+                if (FS[target]) {
+                    cwd = target;
+                    promptEl.textContent = `den1mten@space:${cwd === "/home/den1mten" ? "~" : cwd}$`;
+                } else {
+                    print(`bash: cd: ${arg1}: No such file or directory`, "devops-line-err");
+                }
+            } else if (cmd === "cat") {
                 const file = resolvePath(arg1);
                 if (FILES[file]) {
-                    print(`--- GNU nano (${file}) ---\n${FILES[file]}\n---------------------------\n^X Exit (режим перегляду)`);
+                    print(FILES[file]);
+                    if (file === "/etc/netplan/netplan.yaml") {
+                        print(NETPLAN_EXPLANATION, "devops-line-muted");
+                    }
                 } else {
-                    print(`nano: ${arg1}: No such file`, "devops-line-err");
+                    print(`cat: ${arg1}: No such file`, "devops-line-err");
                 }
-            }
-        } else if (cmd === "ls") {
-            const target = resolvePath(arg1.startsWith("-") ? cwd : arg1 || cwd);
-            const list = FS[target];
-            if (!list) print(`ls: cannot access '${arg1}': No such file or directory`, "devops-line-err");
-            else print(arg1.includes("l") ? list.map(f => `${f.endsWith("/") ? "drwxr-xr-x" : "-rw-r--r--"} 1 den1mten space 2.4K Nov 26 ${f}`).join("\n") : list.join("   "));
-        } else if (cmd === "cd") {
-            const target = resolvePath(arg1);
-            if (FS[target]) {
-                cwd = target;
-                promptEl.textContent = `den1mten@space:${cwd === "/home/den1mten" ? "~" : cwd}$`;
+            } else if (cmd === "grep") {
+                const pattern = args[0] || "";
+                const file = resolvePath(args[1] || "");
+                if (!FILES[file]) print("Usage: grep <pattern> <file>", "devops-line-err");
+                else print(FILES[file].split("\n").filter(l => l.includes(pattern)).join("\n") || "(no matches)");
+            } else if (cmd === "ss") {
+                print("Netid  State   Local Address:Port   Process\ntcp    LISTEN  0.0.0.0:80           nginx\ntcp    LISTEN  127.0.0.1:3000       node (space-api)\ntcp    LISTEN  127.0.0.1:5432       postgres");
+            } else if (cmd === "docker") {
+                print("CONTAINER ID   IMAGE             STATUS         PORTS\na91f3c82b104   node:20-alpine    Up 4 days      127.0.0.1:3000->3000/tcp\n77c2d01e94ab   postgres:16       Up 4 days      5432/tcp");
+            } else if (cmd === "git") {
+                print("On branch main\nYour branch is up to date with 'origin/main'.\nnothing to commit, working tree clean");
             } else {
-                print(`bash: cd: ${arg1}: No such file or directory`, "devops-line-err");
+                print(`bash: ${cmd}: command not found (введи 'help')`, "devops-line-err");
             }
-        } else if (cmd === "cat") {
-            const file = resolvePath(arg1);
-            if (FILES[file]) print(FILES[file]);
-            else print(`cat: ${arg1}: No such file`, "devops-line-err");
-        } else if (cmd === "grep") {
-            const pattern = args[0] || "";
-            const file = resolvePath(args[1] || "");
-            if (!FILES[file]) print("Usage: grep <pattern> <file>", "devops-line-err");
-            else print(FILES[file].split("\n").filter(l => l.includes(pattern)).join("\n") || "(no matches)");
-        } else if (cmd === "ss") {
-            print("Netid  State   Local Address:Port   Process\ntcp    LISTEN  0.0.0.0:80           nginx\ntcp    LISTEN  127.0.0.1:3000       node (space-api)\ntcp    LISTEN  127.0.0.1:5432       postgres");
-        } else if (cmd === "docker") {
-            print("CONTAINER ID   IMAGE             STATUS         PORTS\na91f3c82b104   node:20-alpine    Up 4 days      127.0.0.1:3000->3000/tcp\n77c2d01e94ab   postgres:16       Up 4 days      5432/tcp");
-        } else if (cmd === "git") {
-            print("On branch main\nYour branch is up to date with 'origin/main'.\nnothing to commit, working tree clean");
-        } else {
-            print(`bash: ${cmd}: command not found (введи 'help')`, "devops-line-err");
         }
 
         if (QUESTS[questIdx % QUESTS.length].check(line)) {
@@ -208,7 +452,9 @@
         btn.addEventListener("click", () => { inp.value = btn.dataset.devcmd; inp.focus(); runCmd(inp.value); inp.value = ""; });
     });
 
-    if (pane) pane.addEventListener("click", () => inp.focus());
-    print("Den1mteN Space Interactive Shell v2.7 — введи 'help' або натисни команду праворуч.", "devops-line-muted");
+    if (pane) pane.addEventListener("click", (e) => {
+        if (!e.target.closest(".devops-tool-btn")) inp.focus();
+    });
+    print("Den1mteN Space Interactive Shell v2.8 — введи 'help' або натисни '💡 Показати підказку'.", "devops-line-muted");
     renderQuest();
 })();
