@@ -307,3 +307,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (loginModal) loginModal.style.display = "flex";
     }
 });
+
+// Авто-відкриття модального вікна входу за ?login=1 або #login
+window.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("login") === "1" || window.location.hash === "#login") {
+        const modal = document.getElementById("loginModal");
+        if (modal) modal.style.display = "flex";
+    }
+});
