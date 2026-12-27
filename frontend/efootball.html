@@ -11,6 +11,36 @@
 <script src="/js/member-link.js?v=12"></script>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22">
     <link rel="stylesheet" href="/css/efootball.css?v=3">
+
+<style id="etigersCtaStyle">
+@keyframes etigersPulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(34, 211, 238, 0.35); }
+    50% { box-shadow: 0 0 16px rgba(34, 211, 238, 0.8); }
+}
+.etigers-cta {
+    display: inline-block;
+    font-family: "JetBrains Mono", "Fira Code", "Ubuntu Mono", Consolas, monospace;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #67e8f9;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(34, 211, 238, 0.75);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin: 0 4px;
+    animation: etigersPulse 2.4s ease-in-out infinite;
+}
+.etigers-cta::before {
+    content: "» ";
+    color: #f97316;
+}
+.etigers-cta--gold {
+    color: #fde047;
+    border-color: rgba(249, 115, 22, 0.8);
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
+}
+</style>
+
 </head>
 
 
