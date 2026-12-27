@@ -18,58 +18,6 @@
     <link rel="stylesheet" href="/css/cosmic-splats.css?v=1798276780">
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22">
 
-<style id="popularForumMobileFix">
-#popularForumSection,
-#popularForumPost {
-    max-width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    overflow: hidden;
-}
-#popularForumPost h3,
-#popularForumPost p,
-#popularForumPost .views {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-}
-#popularForumPost p {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-@media (max-width: 768px) {
-    #popularForumSection {
-        padding: 12px 14px !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-    }
-    #popularForumPost .featured-title {
-        font-size: 0.78rem !important;
-        margin-bottom: 6px !important;
-    }
-    #popularForumPost h3 {
-        font-size: 1rem !important;
-        line-height: 1.3 !important;
-        margin: 0 0 6px !important;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-    #popularForumPost p {
-        font-size: 0.88rem !important;
-        line-height: 1.4 !important;
-        margin: 0 0 8px !important;
-        -webkit-line-clamp: 3;
-    }
-    #popularForumPost .views {
-        font-size: 0.78rem !important;
-        line-height: 1.35 !important;
-    }
-}
-</style>
-
 </head>
 <body>
 
@@ -199,7 +147,7 @@
     <div class="tab-splat tab-splat--4"><span>тут може бути ваша вкладка</span></div>
     <div class="tab-splat tab-splat--5"><span>тут може бути ваша вкладка</span></div>
     <div class="tab-splat tab-splat--6"><span>тут може бути ваша вкладка</span></div>
-    <div class="tab-splat tab-splat--7"><span>тут може бути ваша вкладка</span></div>
+    <a class="tab-splat tab-splat--7" href="/smak.html" title="Smak — Вітрина магазину" style="text-decoration:none;"><span>Smak</span></a>
 </div>
 
 <!-- TOP CARDS -->
@@ -310,5 +258,60 @@
 <script src="/js/admin-roles-menu.js?v=1"></script>
 <script src="/js/password-toggle.js?v=1"></script>
     <script src="/js/new-year-vibe.js?v=1797890737"></script>
+
+<style id="popularForumMobileFix">
+#popularForumSection,
+#popularForumPost {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+#popularForumPost h3,
+#popularForumPost p,
+#popularForumPost .views {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+#popularForumPost p {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+@media (max-width: 768px) {
+    #popularForumSection {
+        padding: 12px 14px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+    #popularForumPost .featured-title {
+        font-size: 0.78rem !important;
+        margin-bottom: 6px !important;
+    }
+    #popularForumPost h3 {
+        font-size: 1rem !important;
+        line-height: 1.3 !important;
+        margin: 0 0 6px !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+    }
+    #popularForumPost p {
+        font-size: 0.88rem !important;
+        line-height: 1.4 !important;
+        margin: 0 0 8px !important;
+        -webkit-line-clamp: 3 !important;
+    }
+    #popularForumPost .views {
+        font-size: 0.78rem !important;
+        line-height: 1.35 !important;
+    }
+}
+</style>
+
 </body>
 </html>

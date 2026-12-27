@@ -693,3 +693,25 @@
     pointer-events: auto !important;
     cursor: pointer !important;
 }
+
+/* === SMAK SHOP SPLAT (.tab-splat--7) === */
+.tab-splat--7::before {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Ccircle cx='130' cy='130' r='122' fill='none' stroke='%23fde047' stroke-width='1.5' stroke-opacity='0.52' stroke-dasharray='18 8 4 8'/%3E%3Ccircle cx='130' cy='130' r='112' fill='none' stroke='%23a3e635' stroke-width='3.5' stroke-opacity='0.92' stroke-dasharray='58 22 14 22'/%3E%3Cpath d='M130 4 L130 16 M130 244 L130 256 M4 130 L16 130 M244 130 L256 130' stroke='%23fef08a' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='130' cy='18' r='4.5' fill='%23fef08a'/%3E%3Ccircle cx='242' cy='130' r='4' fill='%23a3e635'/%3E%3Ccircle cx='130' cy='242' r='4.5' fill='%2384cc16'/%3E%3Ccircle cx='18' cy='130' r='4' fill='%23fde047'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 0 18px rgba(163, 230, 53, 0.72)) !important;
+}
+.tab-splat--7::after {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cdefs%3E%3CradialGradient id='smakPortalCore' cx='45%25' cy='30%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23fef9c3' stop-opacity='0.58'/%3E%3Cstop offset='38%25' stop-color='%23a3e635' stop-opacity='0.82'/%3E%3Cstop offset='76%25' stop-color='%234d7c0f' stop-opacity='0.9'/%3E%3Cstop offset='100%25' stop-color='%230f172a' stop-opacity='0.96'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='110' cy='110' r='96' fill='url(%23smakPortalCore)' stroke='%23fde047' stroke-width='2.2' stroke-opacity='0.92'/%3E%3Ccircle cx='110' cy='110' r='83' fill='none' stroke='%23bef264' stroke-width='2' stroke-dasharray='32 16 6 16' stroke-opacity='0.85'/%3E%3Ccircle cx='110' cy='110' r='70' fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.28'/%3E%3Cellipse cx='100' cy='64' rx='28' ry='13' transform='rotate(-16 100 64)' fill='%23ffffff' fill-opacity='0.28'/%3E%3C/svg%3E") !important;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 22px rgba(163, 230, 53, 0.52)) !important;
+}
+.tab-splat--7 span {
+    font-weight: 800 !important;
+    letter-spacing: 0.6px !important;
+    color: #fef9c3 !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85) !important;
+}
+@media (min-width: 981px) {
+    .tab-splat--7 { top: 1210px !important; right: 94px !important; left: auto !important; }
+}
+@media (max-width: 980px) {
+    .tab-splat--7 { top: 1620px !important; right: 16px !important; left: auto !important; }
+}
