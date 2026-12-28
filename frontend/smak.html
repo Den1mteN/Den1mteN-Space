@@ -3,309 +3,512 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smak — Вітрина магазину | Den1mteN Space</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-lil-ahil.svg?v=22" />
+  <title>Smak — Продуктовий магазин | Fresh Market</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: rgba(15, 23, 42, 0.78);
-      --border: rgba(103, 232, 249, 0.22);
-      --cyan: #22e5ff;
-      --cyan-soft: #67e8f9;
-      --lime: #a3e635;
-      --lime-glow: rgba(163, 230, 53, 0.35);
-      --text: #e2e8f0;
-      --muted: #94a3b8;
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F4F6;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --green: #16A34A;
+      --green-dark: #15803D;
+      --green-soft: #DCFCE7;
+      --orange: #F97316;
+      --orange-dark: #EA580C;
+      --orange-soft: #FFEDD5;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+      --radius: 16px;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, rgba(163,230,53,0.12), transparent 40%),
-                  radial-gradient(circle at bottom left, rgba(34,229,255,0.12), transparent 45%),
-                  var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding: 16px;
+      line-height: 1.45;
+      padding-bottom: 96px;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; }
-    header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 16px 20px; border-radius: 18px;
-      background: var(--card); border: 1px solid var(--border);
-      backdrop-filter: blur(12px); margin-bottom: 18px;
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
+    .hero {
+      background: linear-gradient(135deg, #14532D 0%, #16A34A 60%, #22C55E 100%);
+      color: #fff; position: relative; overflow: hidden;
+      padding: 20px 0 22px; box-shadow: var(--shadow-md);
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .dot {
-      width: 16px; height: 16px; border-radius: 50%;
-      background: linear-gradient(135deg, #fde047, var(--lime));
-      box-shadow: 0 0 18px var(--lime-glow);
+    .hero::after {
+      content: "🥑  🧀  🐟  🥖  🍊"; position: absolute; right: -10px; top: 10px;
+      font-size: 2.2rem; opacity: 0.14; pointer-events: none; letter-spacing: 6px;
     }
-    h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.3px; }
-    .subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      border: 1px solid var(--border); background: rgba(30,41,59,0.85); color: var(--text);
-      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 0.88rem;
-      text-decoration: none; transition: 0.15s;
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .logo-badge {
+      width: 52px; height: 52px; border-radius: 14px; background: #FFFFFF; color: var(--green-dark);
+      display: grid; place-items: center; font-size: 1.7rem; font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16); flex-shrink: 0;
     }
-    .btn:hover { border-color: var(--cyan); color: #fff; }
-    .btn-lime {
-      background: linear-gradient(135deg, #bef264, #84cc16);
-      color: #0f172a; border: none; font-weight: 700;
+    .hero h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 4px;
+      padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.2);
+      font-size: 0.78rem; font-weight: 600;
     }
-    .btn-lime:hover { filter: brightness(1.06); color: #0f172a; }
-    .cats {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px;
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #86EFAC; box-shadow: 0 0 0 3px rgba(134, 239, 172, 0.35); }
+    .admin-btn {
+      background: rgba(255, 255, 255, 0.18); color: #fff; border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 0.86rem; cursor: pointer;
     }
-    .cat-btn {
-      white-space: nowrap; border: 1px solid var(--border);
-      background: rgba(15,23,42,0.7); color: var(--text);
-      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 0.86rem;
+    .admin-btn:hover { background: rgba(255, 255, 255, 0.3); }
+    .hero-meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.88rem; opacity: 0.96; }
+    .hero-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      background: #fff; color: var(--text); text-decoration: none; font-size: 0.84rem; font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
-    .cat-btn.active {
-      background: linear-gradient(135deg, rgba(163,230,53,0.25), rgba(34,229,255,0.22));
-      border-color: var(--lime); color: #fff; font-weight: 600;
+    .section { margin-top: 24px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .section-head h2 { margin: 0; font-size: 1.18rem; display: flex; align-items: center; gap: 8px; }
+    .section-head small { color: var(--muted); font-size: 0.8rem; }
+    .hot-section {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+      border: 1px solid #FED7AA; border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow-sm);
     }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px; margin-bottom: 22px;
-    }
+    .hot-section h2 { color: #C2410C; }
+    .carousel { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; backdrop-filter: blur(10px);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      flex: 0 0 185px; scroll-snap-align: start; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
     }
-    .card.out { opacity: 0.52; }
-    .badge {
-      display: inline-block; font-size: 0.72rem; padding: 3px 8px; border-radius: 999px;
-      background: rgba(163,230,53,0.16); color: #d9f99d; border: 1px solid rgba(163,230,53,0.35);
-      margin-bottom: 6px;
+    .card.out-of-stock { opacity: 0.58; }
+    .card-img { height: 112px; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; position: relative; }
+    .card-badge { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; }
+    .badge-hot { background: var(--orange); color: #fff; }
+    .badge-18 { background: #1F2937; color: #fff; right: 8px; left: auto; }
+    .badge-out { background: var(--red); color: #fff; }
+    .card-body { padding: 10px 11px 12px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-size: 0.9rem; font-weight: 700; margin: 0 0 4px; line-height: 1.25; min-height: 2.25em; }
+    .card-unit { font-size: 0.76rem; color: var(--muted); margin-bottom: 8px; }
+    .card-footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .price { font-size: 1.12rem; font-weight: 800; color: var(--orange-dark); white-space: nowrap; }
+    .btn-add { background: var(--green); color: #fff; border: none; border-radius: 9px; padding: 7px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-add:disabled { background: #9CA3AF; cursor: not-allowed; }
+    .dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .dual-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; }
+    .dual-card.pickup-card { border-top: 4px solid var(--green); }
+    .dual-card.delivery-card { border-top: 4px solid var(--orange); }
+    .dual-card h3 { margin: 0; font-size: 1.05rem; }
+    .dual-card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .dual-card select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.88rem; }
+    .btn-dual { margin-top: auto; padding: 9px 12px; border-radius: 10px; border: none; font-weight: 700; font-size: 0.86rem; cursor: pointer; color: #fff; }
+    .btn-dual.green { background: var(--green); }
+    .btn-dual.orange { background: var(--orange); }
+    .cart-fab {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: var(--green-dark); color: #fff; border: none; border-radius: 999px;
+      padding: 13px 22px; font-size: 0.96rem; font-weight: 700;
+      box-shadow: 0 10px 28px rgba(21, 128, 61, 0.4); cursor: pointer;
+      display: flex; align-items: center; gap: 10px; z-index: 40; white-space: nowrap;
     }
-    .badge.off {
-      background: rgba(248,113,113,0.16); color: #fecaca; border-color: rgba(248,113,113,0.35);
-    }
-    .title { font-weight: 700; font-size: 1rem; margin: 0 0 4px; }
-    .price { font-size: 1.08rem; color: var(--cyan-soft); font-weight: 700; }
-    .price-note { font-size: 0.74rem; color: var(--muted); }
-    .admin-row {
-      display: flex; gap: 6px; align-items: center; padding-top: 8px;
-      border-top: 1px dashed rgba(148,163,184,0.25); font-size: 0.8rem;
-    }
-    .admin-row input[type="number"] {
-      width: 78px; background: #0b1220; color: #fff;
-      border: 1px solid var(--border); border-radius: 8px; padding: 4px 6px;
-    }
-    .pickup {
-      background: var(--card); border: 1px solid rgba(163,230,53,0.35);
-      border-radius: 18px; padding: 18px; backdrop-filter: blur(12px);
-    }
-    .pickup h2 { margin: 0 0 10px; font-size: 1.15rem; }
-    .pickup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .pickup input, .pickup textarea {
-      width: 100%; background: #0b1220; color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.9rem;
-    }
-    .order-list {
-      font-size: 0.88rem; color: var(--cyan-soft); margin-bottom: 10px;
-      min-height: 22px;
-    }
-    .send-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    .msg-ok { color: #bef264; font-size: 0.88rem; margin-top: 8px; display: none; }
-    @media (max-width: 640px) {
-      .pickup-grid { grid-template-columns: 1fr; }
-      header { padding: 12px 14px; }
+    .cart-count { background: var(--orange); color: #fff; padding: 2px 9px; border-radius: 999px; font-size: 0.82rem; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.55); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); width: 100%; max-width: 560px; max-height: 90vh; border-radius: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; overflow: hidden; }
+    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h3 { margin: 0; font-size: 1.12rem; }
+    .close-btn { background: var(--surface-alt); border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .cart-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; }
+    .qty-ctrl { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 28px; height: 28px; border: 1px solid var(--border); background: var(--surface-alt); border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .warn-18 { background: var(--red-soft); color: var(--red); border: 1px solid #FECACA; padding: 9px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 600; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    input[type="text"], input[type="tel"], input[type="number"], input[type="password"], select, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.92rem; color: var(--text); font-family: inherit; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mode-btn { padding: 9px; border: 1px solid var(--border); background: var(--surface-alt); border-radius: 10px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .mode-btn.active { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+    .mode-btn:disabled { opacity: 0.45; cursor: not-allowed; text-decoration: line-through; }
+    .order-preview { background: #F9FAFB; border: 1px dashed #D1D5DB; border-radius: 10px; padding: 10px; font-size: 0.82rem; white-space: pre-wrap; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-primary { flex: 1; background: var(--green); color: #fff; border: none; border-radius: 10px; padding: 11px 14px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; font-size: 0.9rem; }
+    .btn-orange { background: var(--orange); color: #fff; border: none; border-radius: 10px; padding: 11px 14px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+    .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn { padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-alt); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .admin-item-row { border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+    .admin-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.82rem; }
+    .admin-controls input[type="number"] { width: 82px; padding: 5px 8px; }
+    .toast { position: fixed; top: 16px; right: 16px; background: #1F2937; color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 600; box-shadow: var(--shadow-md); z-index: 200; opacity: 0; transform: translateY(-10px); transition: all 0.2s; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.35rem; }
+      .dual-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .dual-card { padding: 12px; }
+      .dual-card h3 { font-size: 0.92rem; }
+      .dual-card p { font-size: 0.78rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .card { flex: 0 0 162px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="dot"></div>
-        <div>
-          <h1>Smak — Вітрина магазину</h1>
-          <p class="subtitle">Свіжі продукти · Бронювання на самовивіз · Ціни в діапазоні ±5 грн</p>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand-row">
+          <div class="logo-badge">S</div>
+          <div>
+            <h1 id="storeNameDisplay">Smak</h1>
+            <div class="status-pill"><span class="status-dot"></span> Відчинено · Свіжа вітрина</div>
+          </div>
+        </div>
+        <button class="admin-btn" id="openAdminBtn">🔑 Адмінка</button>
+      </div>
+      <div class="hero-meta">
+        <span id="storeAddressDisplay">📍 вул. Центральна, 15</span>
+        <span id="storeHoursDisplay">🕒 Щодня 08:00 – 22:00</span>
+      </div>
+      <div class="hero-actions">
+        <a class="chip-link" id="storePhoneLink" href="tel:+380991234567">📞 +380 99 123 45 67</a>
+        <a class="chip-link" id="storeTgLink" href="https://t.me/smak_shop" target="_blank" rel="noopener">✈️ Telegram</a>
+        <a class="chip-link" id="storeMapsLink" href="https://maps.google.com/?q=вул.+Центральна+15" target="_blank" rel="noopener">🗺️ Маршрут на карті</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section hot-section" id="hotSection">
+      <div class="section-head">
+        <h2>🔥 ГАРЯЧІ ПРОПОЗИЦІЇ</h2>
+        <small>Без категорії 18+</small>
+      </div>
+      <div class="carousel" id="hotCarousel"></div>
+    </section>
+
+    <section class="section">
+      <div class="dual-grid">
+        <div class="dual-card pickup-card">
+          <h3>🛍️ Бронювання на самовивіз</h3>
+          <p>Заберіть готовий пакунок без черги у зручний час.</p>
+          <select id="quickPickupTime">
+            <option value="Найближчі 20 хв">Найближчі 20 хв</option>
+            <option value="Через 1 годину">Через 1 годину</option>
+            <option value="Сьогодні ввечері (18:00–20:00)">Сьогодні 18:00–20:00</option>
+            <option value="Завтра вранці (09:00–11:00)">Завтра 09:00–11:00</option>
+          </select>
+          <button class="btn-dual green" id="choosePickupBtn">Обрати самовивіз</button>
+        </div>
+        <div class="dual-card delivery-card">
+          <h3>🚚 Доставка по району</h3>
+          <p>Привеземо за ~30–45 хв. Безкоштовно від 600 грн (крім 18+).</p>
+          <p style="color:#C2410C;font-weight:600;">⚡ Від 50 грн по району</p>
+          <button class="btn-dual orange" id="chooseDeliveryBtn">Замовити доставку</button>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="btn" id="toggleAdminBtn">🔧 Панель власника</button>
-        <a class="btn" href="/">← На головну</a>
-      </div>
-    </header>
-
-    <div class="cats" id="cats"></div>
-    <div class="grid" id="grid"></div>
-
-    <section class="pickup" id="pickup">
-      <h2>🛍 Бронювання на самовивіз</h2>
-      <div class="order-list" id="orderList">Оберіть товари вище кнопкою «+ У бронь»</div>
-      <div class="pickup-grid">
-        <input id="custName" type="text" placeholder="Ваше ім'я" />
-        <input id="custPhone" type="tel" placeholder="Телефон / Telegram" />
-      </div>
-      <textarea id="custNote" rows="2" placeholder="Бажаний час самовивозу або коментар"></textarea>
-      <div class="send-btns" style="margin-top: 10px;">
-        <button class="btn btn-lime" id="sendFormBtn">✅ Оформити заявку</button>
-        <a class="btn" id="tgLink" target="_blank" rel="noopener">✈️ Надіслати в Telegram</a>
-        <a class="btn" id="viberLink" target="_blank" rel="noopener">💜 Надіслати у Viber</a>
-      </div>
-      <div class="msg-ok" id="msgOk">Заявку сформовано! Продавець підтвердить наявність і час самовивозу.</div>
     </section>
+
+    <div id="categoriesContainer"></div>
+  </main>
+
+  <button class="cart-fab" id="openCartBtn">
+    🛒 Кошик <span class="cart-count" id="cartCount">0</span> · <span id="cartTotalFab">0 грн</span>
+  </button>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-head"><h3>🛒 Ваше замовлення</h3><button class="close-btn" data-close="cartModal">×</button></div>
+      <div class="modal-body">
+        <div id="cartItemsList"></div>
+        <div class="warn-18" id="warn18Box" style="display:none;">
+          🔞 У кошику є товар «Алко та Тютюн (18+)» — доставка заблокована. Доступне лише «Бронювання на самовивіз».
+        </div>
+        <div class="mode-switch">
+          <button class="mode-btn active" id="modePickupBtn">🛍️ Самовивіз</button>
+          <button class="mode-btn" id="modeDeliveryBtn">🚚 Доставка</button>
+        </div>
+        <label class="field" id="pickupTimeField">Час самовивозу
+          <select id="cartPickupTime">
+            <option value="Найближчі 20 хв">Найближчі 20 хв</option>
+            <option value="Через 1 годину">Через 1 годину</option>
+            <option value="Сьогодні ввечері (18:00–20:00)">Сьогодні 18:00–20:00</option>
+            <option value="Завтра вранці (09:00–11:00)">Завтра 09:00–11:00</option>
+          </select>
+        </label>
+        <div class="form-grid">
+          <label class="field">Ваше ім’я<input type="text" id="custName" placeholder="Олександр" /></label>
+          <label class="field">Телефон<input type="tel" id="custPhone" placeholder="+380..." /></label>
+        </div>
+        <label class="field" id="addressField" style="display:none;">Адреса доставки
+          <input type="text" id="custAddress" placeholder="Вулиця, будинок, кв." />
+        </label>
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;">
+          <span>Разом до сплати:</span><span style="color:var(--orange-dark);" id="cartTotalModal">0 грн</span>
+        </div>
+        <button class="btn-orange" id="generateOrderBtn">✅ Оформити замовлення</button>
+        <div id="orderResultBox" style="display:none;flex-direction:column;gap:8px;">
+          <div class="order-preview" id="orderPreviewText"></div>
+          <div class="btn-row">
+            <a class="btn-primary" id="sendTelegramBtn" target="_blank" rel="noopener">✈️ Відправити в Telegram</a>
+            <button class="btn-secondary" id="copyOrderBtn">📋 Копіювати текст</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal" style="max-width:360px;">
+      <div class="modal-head"><h3>🔑 Вхід у режим власника</h3><button class="close-btn" data-close="pinModal">×</button></div>
+      <div class="modal-body">
+        <label class="field">PIN-код (за замовчуванням: 1234)<input type="password" id="pinInput" placeholder="••••" inputmode="numeric" /></label>
+        <div class="btn-row">
+          <button class="btn-primary" id="pinSubmitBtn">Увійти</button>
+          <button class="btn-secondary" id="demoLoginBtn">⚡ Швидкий демо-вхід</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal" style="max-width:660px;">
+      <div class="modal-head"><h3>⚙️ Панель власника — Smak</h3><button class="close-btn" data-close="adminModal">×</button></div>
+      <div class="modal-body">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tabProducts">Товари</button>
+          <button class="tab-btn" data-tab="tabAdd">Додати товар</button>
+          <button class="tab-btn" data-tab="tabSettings">Налаштування закладу</button>
+        </div>
+        <div id="tabProducts" class="admin-tab"></div>
+        <div id="tabAdd" class="admin-tab" style="display:none;">
+          <form id="addProductForm" style="display:flex;flex-direction:column;gap:10px;">
+            <label class="field">Розділ<select id="newCat" required></select></label>
+            <label class="field">Назва товару<input type="text" id="newName" placeholder="Наприклад: Сир Сулугуні" required /></label>
+            <div class="form-grid">
+              <label class="field">Ціна (грн)<input type="number" id="newPrice" min="1" value="100" required /></label>
+              <label class="field">Вага / од.<input type="text" id="newUnit" placeholder="250 г" value="1 шт" /></label>
+            </div>
+            <label class="field">Емодзі / заглушка фото<input type="text" id="newEmoji" placeholder="🧀" value="🛒" maxlength="4" /></label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;">
+              <input type="checkbox" id="newHot" /> 🔥 Показати в «Гарячих пропозиціях» (крім 18+)
+            </label>
+            <button type="submit" class="btn-primary">➕ Додати на вітрину</button>
+          </form>
+        </div>
+        <div id="tabSettings" class="admin-tab" style="display:none;">
+          <form id="settingsForm" style="display:flex;flex-direction:column;gap:10px;">
+            <label class="field">Назва магазину<input type="text" id="setName" required /></label>
+            <label class="field">Телефон<input type="tel" id="setPhone" required /></label>
+            <label class="field">Адреса<input type="text" id="setAddress" required /></label>
+            <label class="field">Графік роботи<input type="text" id="setHours" required /></label>
+            <label class="field">Посилання на Telegram<input type="text" id="setTelegram" required /></label>
+            <button type="submit" class="btn-primary">💾 Зберегти налаштування</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
     const CATEGORIES = [
-      "Усі",
-      "М'ясо, сир, молочка",
-      "Риба",
-      "Напої",
-      "Снеки",
-      "Фрукти",
-      "Овощі"
+      { id: "frozen", title: "🧊 Холодильник та Заморозка", bg: "linear-gradient(135deg,#E0F2FE,#BAE6FD)" },
+      { id: "fish",   title: "🐟 Риба та Морепродукти",    bg: "linear-gradient(135deg,#CCFBF1,#99F6E4)" },
+      { id: "snacks", title: "🧀 Продукти та Закуски",     bg: "linear-gradient(135deg,#FEF3C7,#FDE68A)" },
+      { id: "combo",  title: "🎁 Готові Комбо-набори",     bg: "linear-gradient(135deg,#DCFCE7,#BBF7D0)" },
+      { id: "adult",  title: "🔞 Алко та Тютюн (18+)",     bg: "linear-gradient(135deg,#F3F4F6,#D1D5DB)", is18: true }
     ];
-
-    const DEFAULT_ITEMS = [
-      { id: "m1", cat: "М'ясо, сир, молочка", name: "Сир твердий (250 г)", basePrice: 120, inStock: true },
-      { id: "m2", cat: "М'ясо, сир, молочка", name: "Ковбаса крафтова (300 г)", basePrice: 165, inStock: true },
-      { id: "m3", cat: "М'ясо, сир, молочка", name: "Молоко фермерське (1 л)", basePrice: 52, inStock: true },
-      { id: "f1", cat: "Риба", name: "Скумбрія х/к (1 шт)", basePrice: 145, inStock: true },
-      { id: "f2", cat: "Риба", name: "Оселедець слабосолений", basePrice: 95, inStock: true },
-      { id: "d1", cat: "Напої", name: "Сік яблучний натуральний (1 л)", basePrice: 68, inStock: true },
-      { id: "d2", cat: "Напої", name: "Лимонад крафтовий (0.5 л)", basePrice: 45, inStock: true },
-      { id: "s1", cat: "Снеки", name: "Горішки смажені мікс (150 г)", basePrice: 75, inStock: true },
-      { id: "s2", cat: "Снеки", name: "Чіпси крафтові", basePrice: 58, inStock: true },
-      { id: "fr1", cat: "Фрукти", name: "Яблука свіжі (1 кг)", basePrice: 42, inStock: true },
-      { id: "fr2", cat: "Фрукти", name: "Банани (1 кг)", basePrice: 68, inStock: true },
-      { id: "v1", cat: "Овощі", name: "Помідори (1 кг)", basePrice: 85, inStock: true },
-      { id: "v2", cat: "Овощі", name: "Огірки (1 кг)", basePrice: 72, inStock: true }
+    const DEFAULT_SETTINGS = { name: "Smak", phone: "+380 99 123 45 67", address: "вул. Центральна, 15", hours: "Щодня 08:00 – 22:00", telegram: "https://t.me/smak_shop" };
+    const DEFAULT_PRODUCTS = [
+      { id: "p1", cat: "frozen", name: "Пельмені домашні", unit: "800 г", price: 145, emoji: "🥟", inStock: true, hot: true },
+      { id: "p2", cat: "frozen", name: "Морозиво Пломбір", unit: "500 г", price: 118, emoji: "🍨", inStock: true, hot: false },
+      { id: "p3", cat: "frozen", name: "Філе куряче охолоджене", unit: "1 кг", price: 189, emoji: "🍗", inStock: true, hot: true },
+      { id: "p4", cat: "frozen", name: "Вареники з вишнею", unit: "500 г", price: 95, emoji: "🍒", inStock: true, hot: false },
+      { id: "p5", cat: "fish", name: "Скумбрія х/к", unit: "1 шт", price: 165, emoji: "🐟", inStock: true, hot: true },
+      { id: "p6", cat: "fish", name: "Креветки королівські", unit: "500 г", price: 295, emoji: "🦐", inStock: true, hot: false },
+      { id: "p7", cat: "fish", name: "Оселедець слабосолений", unit: "400 г", price: 92, emoji: "🐠", inStock: true, hot: false },
+      { id: "p8", cat: "fish", name: "Кальмар сушений стружка", unit: "100 г", price: 85, emoji: "🦑", inStock: true, hot: false },
+      { id: "p9",  cat: "snacks", name: "Сир Гауда нарізка", unit: "200 г", price: 115, emoji: "🧀", inStock: true, hot: true },
+      { id: "p10", cat: "snacks", name: "Ковбаса салямі крафтова", unit: "300 г", price: 179, emoji: "🥓", inStock: true, hot: false },
+      { id: "p11", cat: "snacks", name: "Горішки смажені мікс", unit: "150 г", price: 78, emoji: "🥜", inStock: true, hot: false },
+      { id: "p12", cat: "snacks", name: "Чіпси картопляні", unit: "130 г", price: 59, emoji: "🥔", inStock: true, hot: false },
+      { id: "p13", cat: "combo", name: "Комбо «Сімейна вечеря»", unit: "набір", price: 399, emoji: "🛍️", inStock: true, hot: true },
+      { id: "p14", cat: "combo", name: "Комбо «До матчу»", unit: "набір", price: 289, emoji: "⚽", inStock: true, hot: false },
+      { id: "p15", cat: "combo", name: "Комбо «Швидкий сніданок»", unit: "набір", price: 215, emoji: "🥐", inStock: true, hot: false },
+      { id: "p16", cat: "adult", name: "Пиво світле крафтове", unit: "0.5 л", price: 68, emoji: "🍺", inStock: true, hot: false },
+      { id: "p17", cat: "adult", name: "Вино червоне сухе", unit: "0.75 л", price: 245, emoji: "🍷", inStock: true, hot: false },
+      { id: "p18", cat: "adult", name: "Стіки для нагрівання", unit: "пачка", price: 110, emoji: "🚬", inStock: true, hot: false }
     ];
-
-    const STORAGE_KEY = "smak_items_v1";
-    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_ITEMS;
-    let activeCat = "Усі";
-    let adminMode = false;
-    let cart = {};
-
-    function saveItems() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    const KEYS = { products: "smak_products_v2", settings: "smak_settings_v2", cart: "smak_cart_v2" };
+    let products = JSON.parse(localStorage.getItem(KEYS.products) || "null") || DEFAULT_PRODUCTS;
+    let settings = JSON.parse(localStorage.getItem(KEYS.settings) || "null") || DEFAULT_SETTINGS;
+    let cart = JSON.parse(localStorage.getItem(KEYS.cart) || "{}");
+    let orderMode = "pickup";
+    const saveAll = () => {
+      localStorage.setItem(KEYS.products, JSON.stringify(products));
+      localStorage.setItem(KEYS.settings, JSON.stringify(settings));
+      localStorage.setItem(KEYS.cart, JSON.stringify(cart));
+    };
+    const toast = (msg) => {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    };
+    const is18Product = (p) => p && p.cat === "adult";
+    function renderSettings() {
+      document.getElementById("storeNameDisplay").textContent = settings.name;
+      document.title = `${settings.name} — Продуктовий магазин | Fresh Market`;
+      document.getElementById("storeAddressDisplay").textContent = `📍 ${settings.address}`;
+      document.getElementById("storeHoursDisplay").textContent = `🕒 ${settings.hours}`;
+      const telClean = settings.phone.replace(/[^\d+]/g, "");
+      const phoneLink = document.getElementById("storePhoneLink");
+      phoneLink.textContent = `📞 ${settings.phone}`; phoneLink.href = `tel:${telClean}`;
+      document.getElementById("storeTgLink").href = settings.telegram || "#";
+      document.getElementById("storeMapsLink").href = `https://maps.google.com/?q=${encodeURIComponent(settings.address)}`;
     }
-
-    function priceRange(base) {
-      const p = Number(base) || 0;
-      const min = Math.max(1, p - 5);
-      const max = p + 5;
-      return `${min}–${max} грн`;
+    function createCardHTML(p) {
+      const cat = CATEGORIES.find(c => c.id === p.cat) || CATEGORIES[0];
+      const badge = !p.inStock ? `<span class="card-badge badge-out">Немає</span>` : (p.hot && !is18Product(p) ? `<span class="card-badge badge-hot">🔥 Хіт</span>` : "");
+      const badge18 = is18Product(p) ? `<span class="card-badge badge-18">18+</span>` : "";
+      const qty = cart[p.id] || 0;
+      return `<article class="card ${p.inStock ? "" : "out-of-stock"}">
+        <div class="card-img" style="background:${cat.bg};">${badge}${badge18}<span>${p.emoji || "🛒"}</span></div>
+        <div class="card-body">
+          <h3 class="card-title">${p.name}</h3><div class="card-unit">${p.unit || "1 шт"}</div>
+          <div class="card-footer"><div class="price">${p.price} грн</div>
+          <button class="btn-add" data-add="${p.id}" ${p.inStock ? "" : "disabled"}>${qty ? `✓ ${qty} шт` : "+ В кошик"}</button></div>
+        </div></article>`;
     }
-
-    function renderCats() {
-      const el = document.getElementById("cats");
-      el.innerHTML = CATEGORIES.map(c =>
-        `<button class="cat-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
-      ).join("");
-      el.querySelectorAll(".cat-btn").forEach(btn => {
-        btn.onclick = () => { activeCat = btn.dataset.cat; renderCats(); renderGrid(); };
-      });
+    function renderShop() {
+      const hotItems = products.filter(p => p.hot && p.inStock && !is18Product(p));
+      const hotSection = document.getElementById("hotSection");
+      if (hotItems.length) { hotSection.style.display = "block"; document.getElementById("hotCarousel").innerHTML = hotItems.map(createCardHTML).join(""); }
+      else { hotSection.style.display = "none"; }
+      document.getElementById("categoriesContainer").innerHTML = CATEGORIES.map(cat => {
+        const list = products.filter(p => p.cat === cat.id);
+        return `<section class="section"><div class="section-head"><h2>${cat.title}</h2><small>${list.length} поз.</small></div>
+          <div class="carousel">${list.length ? list.map(createCardHTML).join("") : `<p style="color:var(--muted);font-size:0.86rem;">Поки що порожньо</p>`}</div></section>`;
+      }).join("");
+      document.querySelectorAll("[data-add]").forEach(btn => btn.onclick = () => addToCart(btn.dataset.add));
     }
-
-    function renderGrid() {
-      const el = document.getElementById("grid");
-      const list = activeCat === "Усі" ? items : items.filter(i => i.cat === activeCat);
-      el.innerHTML = list.map(i => `
-        <div class="card ${i.inStock ? "" : "out"}">
-          <div>
-            <span class="badge ${i.inStock ? "" : "off"}">${i.inStock ? "В наявності" : "Немає в наявності"}</span>
-            <h3 class="title">${i.name}</h3>
-            <div class="price">${priceRange(i.basePrice)}</div>
-            <div class="price-note">${i.cat} · орієнтир ±5 грн</div>
-          </div>
-          <div>
-            <button class="btn ${cart[i.id] ? "btn-lime" : ""}" style="width:100%;" ${!i.inStock ? "disabled" : ""} data-add="${i.id}">
-              ${cart[i.id] ? `У броні: ${cart[i.id]} шт (+1)` : "+ У бронь"}
-            </button>
-            ${adminMode ? `
-              <div class="admin-row">
-                <label>Ціна: <input type="number" min="1" value="${i.basePrice}" data-price="${i.id}" /></label>
-                <label style="margin-left:auto;cursor:pointer;">
-                  <input type="checkbox" ${i.inStock ? "checked" : ""} data-stock="${i.id}" /> Є
-                </label>
-              </div>
-            ` : ""}
-          </div>
-        </div>
-      `).join("");
-
-      el.querySelectorAll("[data-add]").forEach(btn => {
-        btn.onclick = () => {
-          const id = btn.dataset.add;
-          cart[id] = (cart[id] || 0) + 1;
-          renderGrid();
-          updateOrderSummary();
-        };
-      });
-      el.querySelectorAll("[data-price]").forEach(inp => {
-        inp.onchange = () => {
-          const item = items.find(x => x.id === inp.dataset.price);
-          if (item) { item.basePrice = Math.max(1, Number(inp.value) || 1); saveItems(); renderGrid(); updateOrderSummary(); }
-        };
-      });
-      el.querySelectorAll("[data-stock]").forEach(chk => {
-        chk.onchange = () => {
-          const item = items.find(x => x.id === chk.dataset.stock);
-          if (item) { item.inStock = chk.checked; saveItems(); renderGrid(); }
-        };
-      });
-    }
-
-    function buildOrderText() {
-      const lines = ["Бронювання Smak (самовивіз):"];
-      const entries = Object.entries(cart);
-      if (!entries.length) return "Бронювання Smak: (товари ще не обрано)";
-      entries.forEach(([id, qty]) => {
-        const it = items.find(x => x.id === id);
-        if (it) lines.push(`• ${it.name} × ${qty} (${priceRange(it.basePrice)})`);
-      });
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const note = document.getElementById("custNote").value.trim();
-      if (name) lines.push(`Ім'я: ${name}`);
-      if (phone) lines.push(`Контакт: ${phone}`);
-      if (note) lines.push(`Коментар: ${note}`);
-      return lines.join("\n");
-    }
-
-    function updateOrderSummary() {
-      const entries = Object.entries(cart);
-      const listEl = document.getElementById("orderList");
-      if (!entries.length) {
-        listEl.textContent = "Оберіть товари вище кнопкою «+ У бронь»";
-      } else {
-        listEl.textContent = entries.map(([id, qty]) => {
-          const it = items.find(x => x.id === id);
-          return it ? `${it.name} × ${qty}` : "";
-        }).filter(Boolean).join(" · ");
+    function getCartStats() {
+      let count = 0, total = 0, has18 = false; const lines = [];
+      for (const [id, qty] of Object.entries(cart)) {
+        const p = products.find(x => x.id === id);
+        if (!p || qty <= 0) continue;
+        count += qty; total += p.price * qty; if (is18Product(p)) has18 = true; lines.push({ p, qty });
       }
-      const enc = encodeURIComponent(buildOrderText());
-      document.getElementById("tgLink").href = `https://t.me/share/url?url=&text=${enc}`;
-      document.getElementById("viberLink").href = `viber://forward?text=${enc}`;
+      return { count, total, has18, lines };
     }
-
-    document.getElementById("toggleAdminBtn").onclick = () => {
-      adminMode = !adminMode;
-      renderGrid();
+    function addToCart(id) {
+      const p = products.find(x => x.id === id); if (!p || !p.inStock) return;
+      cart[id] = (cart[id] || 0) + 1; saveAll(); renderShop(); updateCartFab(); toast(`Додано: ${p.name}`);
+    }
+    function updateCartFab() {
+      const { count, total } = getCartStats();
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotalFab").textContent = `${total} грн`;
+    }
+    function renderCartModal() {
+      const { total, has18, lines } = getCartStats();
+      const listEl = document.getElementById("cartItemsList");
+      listEl.innerHTML = lines.length ? lines.map(({ p, qty }) => `<div class="cart-item">
+        <div><strong>${p.emoji} ${p.name}</strong> ${is18Product(p) ? '<small style="color:var(--red);font-weight:700;">(18+)</small>' : ''}
+        <div style="font-size:0.8rem;color:var(--muted);">${p.price} грн × ${qty} = ${p.price * qty} грн</div></div>
+        <div class="qty-ctrl"><button class="qty-btn" data-dec="${p.id}">−</button>
+        <span style="min-width:20px;text-align:center;font-weight:700;">${qty}</span>
+        <button class="qty-btn" data-inc="${p.id}">+</button></div></div>`).join("") : `<p style="color:var(--muted);text-align:center;margin:10px 0;">Кошик порожній. Додайте товари з вітрини!</p>`;
+      listEl.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { cart[b.dataset.inc] = (cart[b.dataset.inc] || 0) + 1; saveAll(); renderShop(); updateCartFab(); renderCartModal(); });
+      listEl.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const id = b.dataset.dec; cart[id] = (cart[id] || 0) - 1; if (cart[id] <= 0) delete cart[id]; saveAll(); renderShop(); updateCartFab(); renderCartModal(); });
+      const warnBox = document.getElementById("warn18Box"), delBtn = document.getElementById("modeDeliveryBtn"), pickBtn = document.getElementById("modePickupBtn");
+      if (has18) { warnBox.style.display = "block"; delBtn.disabled = true; orderMode = "pickup"; } else { warnBox.style.display = "none"; delBtn.disabled = false; }
+      pickBtn.classList.toggle("active", orderMode === "pickup"); delBtn.classList.toggle("active", orderMode === "delivery");
+      document.getElementById("pickupTimeField").style.display = orderMode === "pickup" ? "flex" : "none";
+      document.getElementById("addressField").style.display = orderMode === "delivery" ? "flex" : "none";
+      document.getElementById("cartTotalModal").textContent = `${total} грн`;
+      document.getElementById("orderResultBox").style.display = "none";
+    }
+    const openModal = (id) => document.getElementById(id).classList.add("open");
+    const closeModal = (id) => document.getElementById(id).classList.remove("open");
+    document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => closeModal(b.dataset.close));
+    document.querySelectorAll(".modal-backdrop").forEach(m => m.onclick = (e) => { if (e.target === m) m.classList.remove("open"); });
+    document.getElementById("openCartBtn").onclick = () => { renderCartModal(); openModal("cartModal"); };
+    document.getElementById("choosePickupBtn").onclick = () => { orderMode = "pickup"; document.getElementById("cartPickupTime").value = document.getElementById("quickPickupTime").value; renderCartModal(); openModal("cartModal"); };
+    document.getElementById("chooseDeliveryBtn").onclick = () => { orderMode = getCartStats().has18 ? "pickup" : "delivery"; renderCartModal(); openModal("cartModal"); };
+    document.getElementById("modePickupBtn").onclick = () => { orderMode = "pickup"; renderCartModal(); };
+    document.getElementById("modeDeliveryBtn").onclick = () => { if (!getCartStats().has18) { orderMode = "delivery"; renderCartModal(); } };
+    document.getElementById("generateOrderBtn").onclick = () => {
+      const { total, has18, lines } = getCartStats(); if (!lines.length) { toast("Кошик порожній!"); return; }
+      const name = document.getElementById("custName").value.trim() || "Не вказано";
+      const phone = document.getElementById("custPhone").value.trim() || "Не вказано";
+      const addr = document.getElementById("custAddress").value.trim();
+      const time = document.getElementById("cartPickupTime").value;
+      const finalMsg = [
+        `🛒 Замовлення в ${settings.name}`,
+        `Спосіб: ${orderMode === "pickup" ? `Самовивіз (${time})` : `Доставка (${addr || "адреса не вказана"})`}`,
+        has18 ? "⚠️ Містить товари 18+" : null,
+        `Клієнт: ${name}`, `Телефон: ${phone}`, "", "Товари:",
+        ...lines.map(({ p, qty }) => `• ${p.name} × ${qty} — ${p.price * qty} грн`), "", `Разом: ${total} грн`
+      ].filter(x => x !== null).join("\n");
+      document.getElementById("orderPreviewText").textContent = finalMsg;
+      const tgBase = settings.telegram.startsWith("http") ? settings.telegram : "https://t.me/smak_shop";
+      document.getElementById("sendTelegramBtn").href = `https://t.me/share/url?url=${encodeURIComponent(tgBase)}&text=${encodeURIComponent(finalMsg)}`;
+      document.getElementById("orderResultBox").style.display = "flex";
     };
-    ["custName", "custPhone", "custNote"].forEach(id => {
-      document.getElementById(id).addEventListener("input", updateOrderSummary);
+    document.getElementById("copyOrderBtn").onclick = async () => {
+      try { await navigator.clipboard.writeText(document.getElementById("orderPreviewText").textContent); toast("Текст замовлення скопійовано!"); }
+      catch { toast("Скопіюйте текст вручну"); }
+    };
+    document.getElementById("openAdminBtn").onclick = () => { document.getElementById("pinInput").value = ""; openModal("pinModal"); };
+    const enterAdmin = () => { closeModal("pinModal"); renderAdminProducts(); fillAdminSettings(); openModal("adminModal"); };
+    document.getElementById("pinSubmitBtn").onclick = () => { if (document.getElementById("pinInput").value.trim() === "1234") enterAdmin(); else toast("Невірний PIN (спробуйте 1234)"); };
+    document.getElementById("demoLoginBtn").onclick = enterAdmin;
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.onclick = () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".admin-tab").forEach(t => t.style.display = "none");
+      btn.classList.add("active"); document.getElementById(btn.dataset.tab).style.display = "block";
     });
-    document.getElementById("sendFormBtn").onclick = () => {
-      const ok = document.getElementById("msgOk");
-      ok.style.display = "block";
-      console.log(buildOrderText());
+    function renderAdminProducts() {
+      const box = document.getElementById("tabProducts");
+      box.innerHTML = products.map(p => {
+        const disabledHot = is18Product(p);
+        return `<div class="admin-item-row"><div><strong>${p.emoji} ${p.name}</strong>
+          <div style="font-size:0.76rem;color:var(--muted);">${p.unit} ${disabledHot ? "· 18+ (без гарячих)" : ""}</div></div>
+          <div class="admin-controls"><input type="number" min="1" value="${p.price}" data-aprice="${p.id}" />
+          <label style="display:flex;align-items:center;gap:4px;"><input type="checkbox" ${p.inStock ? "checked" : ""} data-astock="${p.id}" /> Є</label>
+          <label style="display:flex;align-items:center;gap:4px;opacity:${disabledHot ? 0.45 : 1};">
+          <input type="checkbox" ${p.hot && !disabledHot ? "checked" : ""} ${disabledHot ? "disabled" : ""} data-ahot="${p.id}" /> 🔥</label></div></div>`;
+      }).join("");
+      box.querySelectorAll("[data-aprice]").forEach(inp => inp.onchange = () => { const p = products.find(x => x.id === inp.dataset.aprice); if (p) { p.price = Math.max(1, Number(inp.value) || 1); saveAll(); renderShop(); updateCartFab(); } });
+      box.querySelectorAll("[data-astock]").forEach(chk => chk.onchange = () => { const p = products.find(x => x.id === chk.dataset.astock); if (p) { p.inStock = chk.checked; saveAll(); renderShop(); } });
+      box.querySelectorAll("[data-ahot]").forEach(chk => chk.onchange = () => { const p = products.find(x => x.id === chk.dataset.ahot); if (p && !is18Product(p)) { p.hot = chk.checked; saveAll(); renderShop(); } });
+    }
+    document.getElementById("newCat").innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.title}</option>`).join("");
+    document.getElementById("addProductForm").onsubmit = (e) => {
+      e.preventDefault(); const cat = document.getElementById("newCat").value;
+      const newItem = { id: "p_" + Date.now(), cat, name: document.getElementById("newName").value.trim(), unit: document.getElementById("newUnit").value.trim() || "1 шт", price: Math.max(1, Number(document.getElementById("newPrice").value) || 1), emoji: document.getElementById("newEmoji").value.trim() || "🛒", inStock: true, hot: cat === "adult" ? false : document.getElementById("newHot").checked };
+      products.unshift(newItem); saveAll(); renderShop(); renderAdminProducts(); e.target.reset(); toast(`Додано товар «${newItem.name}»!`);
     };
-
-    renderCats();
-    renderGrid();
-    updateOrderSummary();
+    function fillAdminSettings() {
+      document.getElementById("setName").value = settings.name;
+      document.getElementById("setPhone").value = settings.phone;
+      document.getElementById("setAddress").value = settings.address;
+      document.getElementById("setHours").value = settings.hours;
+      document.getElementById("setTelegram").value = settings.telegram;
+    }
+    document.getElementById("settingsForm").onsubmit = (e) => {
+      e.preventDefault();
+      settings = { name: document.getElementById("setName").value.trim(), phone: document.getElementById("setPhone").value.trim(), address: document.getElementById("setAddress").value.trim(), hours: document.getElementById("setHours").value.trim(), telegram: document.getElementById("setTelegram").value.trim() };
+      saveAll(); renderSettings(); toast("Налаштування закладу збережено!");
+    };
+    renderSettings(); renderShop(); updateCartFab();
   </script>
 </body>
 </html>
