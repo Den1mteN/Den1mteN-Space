@@ -77,6 +77,12 @@ router.get("/members/:username", authMiddleware, async (req, res) => {
         if (member.is_pioneer) badges.push({ id: "pioneer", title: "Pioneer", description: "Перші учасники Den1mteN Space", icon: "🚀" });
         const topActive = badgeRows.rows.find((b) => b.badge_key === "top-active" && b.period_key === "launch-2026");
         if (topActive) badges.push({ id: "top-active", title: "Top Active in Launch Week", description: `Топ-5 найактивніших Launch Week · ${topActive.place} місце, ${topActive.points} балів`, icon: "🏆" });
+        const etigersGold = badgeRows.rows.find((b) => b.badge_key === "etigers-gold");
+        if (etigersGold) badges.push({ id: "etigers-gold", title: "eTigers Champion · 1 місце", description: `Переможець турніру eTigers (${etigersGold.period_key}) · ${etigersGold.points} очок`, icon: "🥇" });
+        const etigersSilver = badgeRows.rows.find((b) => b.badge_key === "etigers-silver");
+        if (etigersSilver) badges.push({ id: "etigers-silver", title: "eTigers Finalist · 2 місце", description: `Срібний призер турніру eTigers (${etigersSilver.period_key}) · ${etigersSilver.points} очок`, icon: "🥈" });
+        const etigersBronze = badgeRows.rows.find((b) => b.badge_key === "etigers-bronze");
+        if (etigersBronze) badges.push({ id: "etigers-bronze", title: "eTigers Podium · 3 місце", description: `Бронзовий призер турніру eTigers (${etigersBronze.period_key}) · ${etigersBronze.points} очок`, icon: "🥉" });
         if (badgeRows.rows.some((b) => b.badge_key === "sticker-creator")) {
             badges.push({ id: "sticker-creator", title: "Sticker Muse · Авторка наліпок", description: "Авторка ідеї та дизайну фірмового стікерпаку Den1mteN Space", icon: "🎨" });
         }
