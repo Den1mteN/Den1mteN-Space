@@ -57,6 +57,30 @@ function renderProfileMenu(username) {
 
             <div class="profile-divider"></div>
 
+            <section id="profileEtigersSection"
+                     class="profile-achievements"
+                     aria-label="eFootball профіль">
+                <div class="profile-achievements__heading" style="display:flex;justify-content:space-between;align-items:center;">
+                    <span><span aria-hidden="true">⚽</span> <strong>eFootball профіль</strong></span>
+                    <span id="pmEtbStatus" style="font-size:11px;color:#94a3b8;">...</span>
+                </div>
+                <form id="pmEtbForm" style="display:flex;flex-direction:column;gap:7px;margin-top:6px;">
+                    <input id="pmEtbNick" type="text" maxlength="64" placeholder="Мій ігровий нік eFootball"
+                           style="width:100%;box-sizing:border-box;background:rgba(2,6,23,0.75);border:1px solid rgba(103,232,249,0.3);border-radius:8px;color:#f8fafc;padding:6px 8px;font-size:12.5px;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#e2e8f0;cursor:pointer;">
+                        <input id="pmEtbAccepts" type="checkbox">
+                        <span>Показувати в пошуку та приймати виклики</span>
+                    </label>
+                    <button id="pmEtbSave" type="submit"
+                            style="background:rgba(34,211,238,0.18);color:#67e8f9;border:1px solid rgba(34,211,238,0.45);border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;">
+                        Зберегти нік
+                    </button>
+                </form>
+                <div id="pmEtbInvites" style="margin-top:8px;font-size:11.5px;color:#cbd5e1;max-height:110px;overflow-y:auto;"></div>
+            </section>
+
+            <div class="profile-divider"></div>
+
             <div class="profile-nav">
 
                 <button class="menu-item">Dashboard</button>
@@ -79,6 +103,86 @@ function renderProfileMenu(username) {
 
     `;
     setupDashboardMenu();
+
+    // eFootball профіль & історія запрошень у меню логіну
+    (async () => {
+        const token = localStorage.getItem("token");
+        const nickIn = document.getElementById("pmEtbNick");
+        const accIn = document.getElementById("pmEtbAccepts");
+        const statusEl = document.getElementById("pmEtbStatus");
+        const formEl = document.getElementById("pmEtbForm");
+        const invitesEl = document.getElementById("pmEtbInvites");
+        if (!token || !formEl) return;
+
+        let myId = 0;
+        try {
+            const pl = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+            myId = Number(pl.id || pl.userId || 0);
+        } catch {}
+
+        const headers = { "Content-Type": "application/json", Authorization: "Bearer " + token };
+        const esc = (s) => String(s || "").replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
+
+        async function loadEtbMenu() {
+            try {
+                const [meRes, bRes] = await Promise.all([
+                    fetch("/api/etigers/me", { headers }),
+                    fetch("/api/etigers/battles")
+                ]);
+                const meData = await meRes.json().catch(() => ({}));
+                const bData = await bRes.json().catch(() => ({}));
+
+                if (meData.profile) {
+                    nickIn.value = meData.profile.efootball_nick || "";
+                    accIn.checked = Boolean(meData.profile.accepts_battles);
+                    statusEl.textContent = accIn.checked ? "🟢 У пошуку" : "⚪ Приховано";
+                }
+
+                const list = Array.isArray(bData.battles) ? bData.battles : [];
+                const mine = list.filter((b) => [b.team_a_p1, b.team_a_p2, b.team_b_p1, b.team_b_p2].includes(myId)).slice(0, 5);
+                if (!mine.length) {
+                    invitesEl.innerHTML = '<div style="opacity:0.65;">Поки немає викликів.</div>';
+                } else {
+                    const labels = { pending: "⏳", accepted: "⚔️", reported: "📝", confirmed: "✅", declined: "✖", cancelled: "✖" };
+                    invitesEl.innerHTML =
+                        '<div style="font-weight:700;color:#67e8f9;margin-bottom:4px;">⚔️ Історія запрошень:</div>' +
+                        mine.map((b) => {
+                            const sideA = esc(b.team_a_p1_name) + (b.team_a_p2_name ? " + " + esc(b.team_a_p2_name) : "");
+                            const sideB = esc(b.team_b_p1_name) + (b.team_b_p2_name ? " + " + esc(b.team_b_p2_name) : "");
+                            const score = (b.score_a !== null && b.score_b !== null) ? `${b.score_a}:${b.score_b}` : "vs";
+                            return `<div style="padding:2px 0;border-bottom:1px solid rgba(148,163,184,0.12);">${labels[b.status] || "•"} ${sideA} <strong>${score}</strong> ${sideB}</div>`;
+                        }).join("");
+                }
+            } catch {
+                if (statusEl) statusEl.textContent = "Помилка";
+            }
+        }
+
+        formEl.addEventListener("click", (e) => e.stopPropagation());
+        formEl.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            statusEl.textContent = "Зберігаю...";
+            const r = await fetch("/api/etigers/me", {
+                method: "POST",
+                headers,
+                body: JSON.stringify({
+                    efootball_nick: nickIn.value.trim(),
+                    accepts_battles: accIn.checked
+                })
+            });
+            const d = await r.json().catch(() => ({}));
+            if (!r.ok) {
+                statusEl.textContent = "⚠️ Помилка";
+                alert(d.error || "Не вдалося зберегти");
+                return;
+            }
+            statusEl.textContent = accIn.checked ? "🟢 У пошуку" : "⚪ Приховано";
+            loadEtbMenu();
+        });
+
+        loadEtbMenu();
+    })();
 
     const profileButton = document.getElementById("profileButton");
     const profilePanel = document.getElementById("profilePanel");
