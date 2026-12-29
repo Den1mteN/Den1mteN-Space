@@ -97,32 +97,123 @@
 
         </div>
 
-        <div class="hero-info">
+        <section class="ef-hub-card">
+  <div class="ef-hub-header">
+    <div>
+      <h2 class="ef-hub-title">⚽ eFootball — вирішимо ЯК — РАЗОМ</h2>
+      <p class="ef-hub-sub">
+        Спільнота <strong>eTigers</strong>: розбираємо тактики, ділимося відео й прокачуємо гру.
+        Тут немає «дурних» питань — питай і спілкуйся на будь-які теми!
+      </p>
+    </div>
+    <a href="#forum" class="ef-hub-cta">+ Створити тему</a>
+  </div>
 
-<h2>
-    ⚽ eFootball — вирішимо ЯК — РАЗОМ
-</h2>
+  <div class="ef-hub-grid">
+    <a href="#hall-of-fame" class="ef-hub-tile">
+      <span class="ef-hub-icon">🏆</span>
+      <div>
+        <strong>Зал слави</strong>
+        <span>Архів кожного «Відео тижня»</span>
+      </div>
+    </a>
 
-            <p>
+    <a href="#tournaments" class="ef-hub-tile">
+      <span class="ef-hub-icon">🥇</span>
+      <div>
+        <strong>Турніри eTigers</strong>
+        <span>Переможці та архіви турнірів</span>
+      </div>
+    </a>
 
-                Тут ти знайдеш
-                корисні поради
-                щодо гри eFootball, а наше товариство "eTigers" підкаже що і як.
+    <a href="#forum" class="ef-hub-tile">
+      <span class="ef-hub-icon">💬</span>
+      <div>
+        <strong>Форум</strong>
+        <span>Поради, тактики, вільні теми</span>
+      </div>
+    </a>
+  </div>
+</section>
 
-                <br><br>
-
-                Тут можеш
-                ділитися своїми
-                здобутками,
-                тактиками,
-                відео
-                та думками
-                щодо вдосконалення
-                майстерності.
-
-            </p>
-
-        </div>
+<style>
+  .ef-hub-card {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.85));
+    border: 1px solid rgba(103, 232, 249, 0.25);
+    border-radius: 16px;
+    padding: 16px 18px;
+    color: #e2e8f0;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    margin: 14px auto;
+    max-width: 980px;
+  }
+  .ef-hub-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .ef-hub-title {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    color: #f8fafc;
+  }
+  .ef-hub-sub {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #94a3b8;
+    line-height: 1.4;
+    max-width: 640px;
+  }
+  .ef-hub-sub strong { color: #f97316; }
+  .ef-hub-cta {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 9px 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .ef-hub-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .ef-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .ef-hub-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    text-decoration: none;
+    color: #e2e8f0;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  }
+  .ef-hub-tile:hover {
+    border-color: rgba(103, 232, 249, 0.65);
+    background: rgba(30, 41, 59, 0.9);
+    transform: translateY(-2px);
+  }
+  .ef-hub-icon { font-size: 1.45rem; line-height: 1; flex-shrink: 0; }
+  .ef-hub-tile strong { display: block; font-size: 0.9rem; color: #f8fafc; }
+  .ef-hub-tile span { display: block; font-size: 0.76rem; color: #94a3b8; margin-top: 2px; }
+  @media (max-width: 720px) {
+    .ef-hub-card { padding: 14px; }
+    .ef-hub-grid { grid-template-columns: 1fr; gap: 8px; }
+    .ef-hub-cta { width: 100%; text-align: center; }
+  }
+</style>
 
     </div>
 
