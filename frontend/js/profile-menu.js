@@ -94,26 +94,15 @@ function renderProfileMenu(username) {
 
             <section id="profileEtigersSection"
                      class="profile-achievements"
-                     aria-label="eFootball профіль">
+                     aria-label="Запрошення та виклики">
                 <div class="profile-achievements__heading" style="display:flex;justify-content:space-between;align-items:center;">
-                    <span><span aria-hidden="true">⚽</span> <strong>eFootball профіль</strong></span>
+                    <span><span aria-hidden="true">⚔️</span> <strong>Запрошення та виклики</strong></span>
                     <span id="pmEtbStatus" style="font-size:11px;color:#94a3b8;">...</span>
                 </div>
-                <form id="pmEtbForm" style="display:flex;flex-direction:column;gap:5px;margin-top:5px;">
-                    <div style="display:flex;gap:6px;align-items:center;">
-                        <input id="pmEtbNick" type="text" maxlength="64" placeholder="Мій ігровий нік eFootball"
-                               style="flex:1;min-width:0;box-sizing:border-box;background:rgba(2,6,23,0.75);border:1px solid rgba(103,232,249,0.3);border-radius:7px;color:#f8fafc;padding:5px 8px;font-size:12px;">
-                        <button id="pmEtbSave" type="submit"
-                                style="flex-shrink:0;background:rgba(34,211,238,0.18);color:#67e8f9;border:1px solid rgba(34,211,238,0.45);border-radius:7px;padding:5px 9px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
-                            Зберегти
-                        </button>
-                    </div>
-                    <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#e2e8f0;cursor:pointer;">
-                        <input id="pmEtbAccepts" type="checkbox">
-                        <span>Показувати в пошуку та приймати виклики</span>
-                    </label>
-                </form>
-                <div id="pmEtbInvites" style="margin-top:8px;font-size:11.5px;color:#cbd5e1;max-height:78px;overflow-y:auto;padding-right:4px;"></div>
+                <div id="pmEtbInvites" style="margin-top:6px;font-size:11.5px;color:#cbd5e1;max-height:92px;overflow-y:auto;padding-right:4px;"></div>
+                <a href="/stats.html" style="display:block;margin-top:7px;text-align:center;background:rgba(34,211,238,0.14);color:#67e8f9;border:1px solid rgba(34,211,238,0.38);border-radius:7px;padding:5px 8px;font-size:11.5px;font-weight:700;text-decoration:none;">
+                    📊 Мій ігровий дашборд →
+                </a>
             </section>
 
             <div class="profile-divider"></div>
@@ -149,7 +138,7 @@ function renderProfileMenu(username) {
         const statusEl = document.getElementById("pmEtbStatus");
         const formEl = document.getElementById("pmEtbForm");
         const invitesEl = document.getElementById("pmEtbInvites");
-        if (!token || !formEl) return;
+        if (!token || !invitesEl) return;
 
         let myId = 0;
         try {
@@ -170,9 +159,9 @@ function renderProfileMenu(username) {
                 const bData = await bRes.json().catch(() => ({}));
 
                 if (meData.profile) {
-                    nickIn.value = meData.profile.efootball_nick || "";
-                    accIn.checked = Boolean(meData.profile.accepts_battles);
-                    statusEl.textContent = accIn.checked ? "🟢 У пошуку" : "⚪ Приховано";
+                    if (nickIn) nickIn.value = meData.profile.efootball_nick || "";
+                    if (accIn) accIn.checked = Boolean(meData.profile.accepts_battles);
+                    statusEl.textContent = meData.profile.accepts_battles ? "🟢 У пошуку" : "⚪ Приховано";
                 }
 
                 const list = Array.isArray(bData.battles) ? bData.battles : [];
@@ -195,8 +184,8 @@ function renderProfileMenu(username) {
             }
         }
 
-        formEl.addEventListener("click", (e) => e.stopPropagation());
-        formEl.addEventListener("submit", async (e) => {
+        if (formEl) formEl.addEventListener("click", (e) => e.stopPropagation());
+        if (formEl) formEl.addEventListener("submit", async (e) => {
             e.preventDefault();
             e.stopPropagation();
             statusEl.textContent = "Зберігаю...";
@@ -214,7 +203,7 @@ function renderProfileMenu(username) {
                 alert(d.error || "Не вдалося зберегти");
                 return;
             }
-            statusEl.textContent = accIn.checked ? "🟢 У пошуку" : "⚪ Приховано";
+            statusEl.textContent = meData.profile.accepts_battles ? "🟢 У пошуку" : "⚪ Приховано";
             loadEtbMenu();
         });
 
