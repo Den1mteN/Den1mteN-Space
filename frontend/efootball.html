@@ -337,6 +337,27 @@
                         <div class="tm-list" id="tmList">Завантаження...</div>
 
                         <button id="tmFinishBtn" class="tm-finish-btn" type="button" style="display:none;">🏁 Завершити турнір і перенести в рейтинг</button>
+                        <div style="margin-top:16px;">
+                            <h3 class="achv-title">🏅 Рейтинг співтовариства "eTigers" (початий 01.11.2026 р.)</h3>
+                            <div class="achv-table-block" data-api="/api/player-stats" data-fields="games,wins,draws,losses,goals_scored,goals_conceded" data-points-label="Очки" data-rating-percent="true">
+                    <div class="achv-table-wrap">
+                        <table class="achv-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th><th>Нік</th><th>І</th><th>В</th><th>Н</th><th>П</th><th>ЗГ</th><th>ПГ</th><th>Очки</th><th title="Відсоток набраних очок від максимально можливих: очки / (матчі × 3)">Рейтинг/%</th><th></th>
+                                </tr>
+                            </thead>
+                            <tbody class="achv-body">
+                                <tr><td colspan="10" style="opacity:0.6">Завантаження...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="achv-add-row" style="display:none;">
+                        <input type="text" class="achv-new-nickname" placeholder="Нік нового гравця">
+                        <button class="achv-add-btn">➕ Додати</button>
+                    </div>
+                </div>
+                        </div>
 
                     </div>
                 </div>
@@ -387,7 +408,7 @@
 
             <div class="tournament-card">
 
-                <h3 class="achv-title">🏅 Рейтинг співтовариства "eTigers" (початий 01.11.2026 р.)</h3>
+                
 <style>
   .etb-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
   .etb-card { background: rgba(15,23,42,0.72); border: 1px solid rgba(103,232,249,0.22); border-radius: 12px; padding: 12px 14px; color: #e2e8f0; }
@@ -414,24 +435,7 @@
 <div id="etigersBattlesRoot"></div>
 <script src="/js/etigers-battles.js?v=5"></script>
 
-                <div class="achv-table-block" data-api="/api/player-stats" data-fields="games,wins,draws,losses,goals_scored,goals_conceded" data-points-label="Очки" data-rating-percent="true">
-                    <div class="achv-table-wrap">
-                        <table class="achv-table">
-                            <thead>
-                                <tr>
-                                    <th>#</th><th>Нік</th><th>І</th><th>В</th><th>Н</th><th>П</th><th>ЗГ</th><th>ПГ</th><th>Очки</th><th title="Відсоток набраних очок від максимально можливих: очки / (матчі × 3)">Рейтинг/%</th><th></th>
-                                </tr>
-                            </thead>
-                            <tbody class="achv-body">
-                                <tr><td colspan="10" style="opacity:0.6">Завантаження...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="achv-add-row" style="display:none;">
-                        <input type="text" class="achv-new-nickname" placeholder="Нік нового гравця">
-                        <button class="achv-add-btn">➕ Додати</button>
-                    </div>
-                </div>
+                
 
             </div>
 
