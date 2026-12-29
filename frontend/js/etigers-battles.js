@@ -26,7 +26,7 @@
     };
 
     const state = { me: parseMe(), myProfile: null, players: [], rating: [], battles: [], mode: "1v1", search: "" };
-    const esc = (s) => String(s || "").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
     async function loadAll() {
         const reqs = [
