@@ -235,11 +235,17 @@
                 ${profileHtml}
                 ${formHtml}
                 <div class="etb-card">
+                    <strong style="display:block;color:#f8fafc;font-size:0.95rem;margin-bottom:6px;">🔥 Активні та останні батли</strong>
+                    <div class="etb-scroll-battles">
+                        ${battlesHtml}
+                    </div>
+                </div>
+                <div class="etb-card">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
                         <strong style="color:#f8fafc;font-size:0.95rem;">📊 Єдина таблиця рейтингу (1v1 + CO-OP)</strong>
                         <span style="font-size:11px;color:#94a3b8;">+3 перемога • +1 нічия • 0 поразка</span>
                     </div>
-                    <div style="overflow-x:auto;">
+                    <div class="etb-scroll-rating">
                         <table class="etb-table">
                             <thead>
                                 <tr><th>#</th><th style="text-align:left;">Гравець</th><th>Очки</th><th>Ігри (с/к)</th><th>В-Н-П</th><th>Голи</th></tr>
@@ -247,10 +253,6 @@
                             <tbody>${ratingRows}</tbody>
                         </table>
                     </div>
-                </div>
-                <div class="etb-card">
-                    <strong style="display:block;color:#f8fafc;font-size:0.95rem;margin-bottom:6px;">🔥 Активні та останні батли</strong>
-                    ${battlesHtml}
                 </div>
             </div>
         `;
