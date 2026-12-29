@@ -38,6 +38,41 @@ function renderProfileMenu(username) {
 
             </div>
 
+<style id="pmCompactStyles">
+  #profilePanel {
+    max-height: calc(100vh - 76px) !important;
+    overflow-y: auto !important;
+    padding: 12px 14px !important;
+    box-sizing: border-box !important;
+  }
+  #profilePanel::-webkit-scrollbar,
+  #pmEtbInvites::-webkit-scrollbar { width: 4px; }
+  #profilePanel::-webkit-scrollbar-track,
+  #pmEtbInvites::-webkit-scrollbar-track { background: transparent; }
+  #profilePanel::-webkit-scrollbar-thumb,
+  #pmEtbInvites::-webkit-scrollbar-thumb {
+    background: rgba(103, 232, 249, 0.35);
+    border-radius: 99px;
+  }
+  #profilePanel .profile-achievements { padding: 8px 10px !important; margin: 0 !important; }
+  #profilePanel .profile-divider { margin: 8px 0 !important; }
+  #profilePanel .profile-nav {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+  }
+  #profilePanel .profile-nav .menu-item {
+    padding: 7px 10px !important;
+    font-size: 12.5px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  #profilePanel .logout-btn {
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    margin-top: 2px !important;
+  }
+</style>
             <section id="profileAchievements"
                      class="profile-achievements"
                      aria-label="Мої відзнаки">
@@ -64,19 +99,21 @@ function renderProfileMenu(username) {
                     <span><span aria-hidden="true">⚽</span> <strong>eFootball профіль</strong></span>
                     <span id="pmEtbStatus" style="font-size:11px;color:#94a3b8;">...</span>
                 </div>
-                <form id="pmEtbForm" style="display:flex;flex-direction:column;gap:7px;margin-top:6px;">
-                    <input id="pmEtbNick" type="text" maxlength="64" placeholder="Мій ігровий нік eFootball"
-                           style="width:100%;box-sizing:border-box;background:rgba(2,6,23,0.75);border:1px solid rgba(103,232,249,0.3);border-radius:8px;color:#f8fafc;padding:6px 8px;font-size:12.5px;">
-                    <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#e2e8f0;cursor:pointer;">
+                <form id="pmEtbForm" style="display:flex;flex-direction:column;gap:5px;margin-top:5px;">
+                    <div style="display:flex;gap:6px;align-items:center;">
+                        <input id="pmEtbNick" type="text" maxlength="64" placeholder="Мій ігровий нік eFootball"
+                               style="flex:1;min-width:0;box-sizing:border-box;background:rgba(2,6,23,0.75);border:1px solid rgba(103,232,249,0.3);border-radius:7px;color:#f8fafc;padding:5px 8px;font-size:12px;">
+                        <button id="pmEtbSave" type="submit"
+                                style="flex-shrink:0;background:rgba(34,211,238,0.18);color:#67e8f9;border:1px solid rgba(34,211,238,0.45);border-radius:7px;padding:5px 9px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
+                            Зберегти
+                        </button>
+                    </div>
+                    <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#e2e8f0;cursor:pointer;">
                         <input id="pmEtbAccepts" type="checkbox">
                         <span>Показувати в пошуку та приймати виклики</span>
                     </label>
-                    <button id="pmEtbSave" type="submit"
-                            style="background:rgba(34,211,238,0.18);color:#67e8f9;border:1px solid rgba(34,211,238,0.45);border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;">
-                        Зберегти нік
-                    </button>
                 </form>
-                <div id="pmEtbInvites" style="margin-top:8px;font-size:11.5px;color:#cbd5e1;max-height:110px;overflow-y:auto;"></div>
+                <div id="pmEtbInvites" style="margin-top:8px;font-size:11.5px;color:#cbd5e1;max-height:78px;overflow-y:auto;padding-right:4px;"></div>
             </section>
 
             <div class="profile-divider"></div>
