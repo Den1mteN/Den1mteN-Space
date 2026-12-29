@@ -47,6 +47,7 @@
         state.rating = Array.isArray(rData.rating) ? rData.rating : [];
         state.battles = Array.isArray(bData.battles) ? bData.battles : [];
         if (mData && mData.profile) state.myProfile = mData.profile;
+        syncHeaderNick();
         render();
     }
 
@@ -76,6 +77,32 @@
         };
         const [txt, color, bg] = map[s] || [s, "#e2e8f0", "rgba(148,163,184,0.12)"];
         return `<span style="font-size:11px;font-weight:700;color:${color};background:${bg};padding:2px 7px;border-radius:6px;white-space:nowrap;">${txt}</span>`;
+    }
+
+
+    function syncHeaderNick() {
+        const me = state.me;
+        const prof = state.myProfile;
+        if (!me || !me.username || !prof) return;
+        const show = prof.accepts_battles && prof.efootball_nick;
+        document.querySelectorAll(".etb-header-nick-badge").forEach((el) => el.remove());
+        if (!show) return;
+        if (String(prof.efootball_nick).trim().toLowerCase() === String(me.username).trim().toLowerCase()) return;
+
+        const header = document.querySelector("header, nav, .navbar, .topbar, .auth-bar");
+        if (!header) return;
+        const walker = document.createTreeWalker(header, NodeFilter.SHOW_ELEMENT);
+        let node;
+        while ((node = walker.nextNode())) {
+            if (node.children.length === 0 && node.textContent && node.textContent.trim().includes(me.username)) {
+                const badge = document.createElement("span");
+                badge.className = "etb-header-nick-badge";
+                badge.textContent = ` (⚽ ${prof.efootball_nick})`;
+                badge.style.cssText = "color:#67e8f9;font-size:0.85em;font-weight:700;";
+                node.appendChild(badge);
+                break;
+            }
+        }
     }
 
     function render() {
