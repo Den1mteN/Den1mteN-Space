@@ -388,3 +388,29 @@ document.addEventListener("click", async (e) => {
     });
     if (r.ok) window.location.reload();
 });
+
+
+document.addEventListener("click", async (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest(".efw-q-next") : null;
+    if (!btn) return;
+    const qid = btn.getAttribute("data-qid");
+    if (!qid) return;
+    btn.disabled = true;
+    const tok = localStorage.getItem("token") || "";
+    try {
+        const r = await fetch(`/api/efootball/weekly-video/queue/${qid}/select-next`, {
+            method: "POST",
+            headers: tok ? { Authorization: "Bearer " + tok } : {}
+        });
+        if (r.ok) {
+            window.location.reload();
+        } else {
+            const err = await r.json().catch(() => ({}));
+            alert(err.error || "Не вдалося обрати відео на наступний тиждень");
+            btn.disabled = false;
+        }
+    } catch (err) {
+        alert("Помилка мережі");
+        btn.disabled = false;
+    }
+});
