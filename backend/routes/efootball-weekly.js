@@ -89,7 +89,13 @@ module.exports = function registerEfootballWeeklyRoutes(app, pool, authMiddlewar
                             await pool.query(`UPDATE efootball_video_stats SET screenshot_url = $1 WHERE id = $2;`, [shotUrl, row.id]);
                         }
                     }
-                    // автовидалення вимкнено — файли видаляє лише адмін вручну
+                    try {
+                        fs.unlinkSync(fp);
+                        await pool.query(`UPDATE efootball_video_stats SET file_path = NULL WHERE id = $1;`, [row.id]);
+                        console.log(`🗑️ Видалено файл відпрацьованого відео тижня #${row.id}: ${fp}`);
+                    } catch (unlinkErr) {
+                        console.error("rotateExpired unlink error:", unlinkErr.message);
+                    }
                 }
             }
 
