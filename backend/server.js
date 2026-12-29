@@ -8099,6 +8099,7 @@ app.post("/api/snake/score", express.json(), optionalUserId, async (req, res) =>
 // EFOOTBALL_WEEKLY_VIDEO (Modular Route)
 // =====================================
 require("./routes/efootball-weekly")(app, pool, authMiddleware, tournamentAdminOnly);
+require("./routes/etigers-battles")(app, pool, authMiddleware, tournamentAdminOnly);
 
 
 // =====================================
@@ -8186,7 +8187,26 @@ app.post("/api/admin/users/role", authMiddleware, async (req, res) => {
     }
 });
 
-app.listen(3000, "0.0.0.0", () => {
+
+// === PENALTY 1v1 + FRIENDS (SOCKET.IO) ===
+const __http = require("http");
+const { attachPenaltyAndFriends } = require("./penalty_socket");
+function penaltyAuth(req, res, next) {
+    const h = String(req.headers.authorization || "");
+    const token = h.startsWith("Bearer ") ? h.slice(7).trim() : "";
+    if (!token) return res.status(401).json({ error: "Немає токена" });
+    try {
+        const d = jwt.verify(token, process.env.JWT_SECRET);
+        req.user = { id: d.id || d.userId, username: d.username || "" };
+        if (!req.user.id) return res.status(401).json({ error: "Невірний токен" });
+        next();
+    } catch (e) {
+        return res.status(401).json({ error: "Недійсний токен" });
+    }
+}
+const __server = __http.createServer(app);
+attachPenaltyAndFriends(app, __server, pool, penaltyAuth);
+__server.listen(3000, "0.0.0.0", () => {
   console.log("Server running on port 3000");
 });
 
