@@ -1,13 +1,65 @@
 module.exports = function registerEtigersBattlesRoutes(app, pool, authMiddleware, tournamentAdminOnly) {
-    // Список зареєстрованих гравців для селекторів (суперник / напарник)
+    // Мій ігровий профіль eFootball (нік + тумблер видимості/викликів)
+    app.get("/api/etigers/me", authMiddleware, async (req, res) => {
+        try {
+            const r = await pool.query(
+                `SELECT id, username, COALESCE(NULLIF(efootball_nick, ''), username) AS efootball_nick, accepts_battles
+                 FROM users WHERE id = $1 LIMIT 1;`,
+                [req.user.id]
+            );
+            res.json({ profile: r.rows[0] || null });
+        } catch (err) {
+            console.error("GET /api/etigers/me error:", err);
+            res.status(500).json({ error: "DB error" });
+        }
+    });
+
+    app.post("/api/etigers/me", authMiddleware, async (req, res) => {
+        try {
+            const nick = String(req.body.efootball_nick || "").trim().slice(0, 64);
+            const accepts = Boolean(req.body.accepts_battles);
+            if (!nick) {
+                return res.status(400).json({ error: "Ігровий нік не може бути порожнім" });
+            }
+            const dup = await pool.query(
+                `SELECT id FROM users WHERE LOWER(efootball_nick) = LOWER($1) AND id <> $2 LIMIT 1;`,
+                [nick, req.user.id]
+            );
+            if (dup.rowCount > 0) {
+                return res.status(409).json({ error: "Такий ігровий нік уже зайнятий іншим гравцем" });
+            }
+            const upd = await pool.query(
+                `UPDATE users
+                 SET efootball_nick = $1, accepts_battles = $2
+                 WHERE id = $3
+                 RETURNING id, username, efootball_nick, accepts_battles;`,
+                [nick, accepts, req.user.id]
+            );
+            res.json({ success: true, profile: upd.rows[0] });
+        } catch (err) {
+            console.error("POST /api/etigers/me error:", err);
+            res.status(500).json({ error: "Не вдалося зберегти налаштування" });
+        }
+    });
+
+    // Пошук гравців (тільки ті, хто не вимкнув видимість / accepts_battles = TRUE)
     app.get("/api/etigers/players", async (req, res) => {
         try {
-            const r = await pool.query(`
-                SELECT id, username
-                FROM users
-                ORDER BY username ASC
-                LIMIT 300;
-            `);
+            const q = String(req.query.q || "").trim();
+            const params = [];
+            let where = `WHERE accepts_battles = TRUE`;
+            if (q) {
+                params.push(`%${q}%`);
+                where += ` AND (LOWER(COALESCE(NULLIF(efootball_nick, ''), username)) LIKE LOWER($1) OR LOWER(username) LIKE LOWER($1))`;
+            }
+            const r = await pool.query(
+                `SELECT id, COALESCE(NULLIF(efootball_nick, ''), username) AS username, efootball_nick, accepts_battles
+                 FROM users
+                 ${where}
+                 ORDER BY COALESCE(NULLIF(efootball_nick, ''), username) ASC
+                 LIMIT 300;`,
+                params
+            );
             res.json({ players: r.rows });
         } catch (err) {
             console.error("GET /api/etigers/players error:", err);
@@ -21,7 +73,7 @@ module.exports = function registerEtigersBattlesRoutes(app, pool, authMiddleware
             const r = await pool.query(`
                 SELECT
                     r.user_id,
-                    u.username,
+                    COALESCE(NULLIF(u.efootball_nick, ''), u.username) AS username,
                     r.points,
                     r.played,
                     r.wins,
@@ -35,7 +87,7 @@ module.exports = function registerEtigersBattlesRoutes(app, pool, authMiddleware
                     r.updated_at
                 FROM etigers_rating r
                 JOIN users u ON u.id = r.user_id
-                ORDER BY r.points DESC, (r.goals_for - r.goals_against) DESC, r.wins DESC, u.username ASC;
+                ORDER BY r.points DESC, (r.goals_for - r.goals_against) DESC, r.wins DESC, username ASC;
             `);
             res.json({ rating: r.rows });
         } catch (err) {
@@ -50,10 +102,10 @@ module.exports = function registerEtigersBattlesRoutes(app, pool, authMiddleware
             const r = await pool.query(`
                 SELECT
                     b.*,
-                    ua1.username AS team_a_p1_name,
-                    ua2.username AS team_a_p2_name,
-                    ub1.username AS team_b_p1_name,
-                    ub2.username AS team_b_p2_name
+                    COALESCE(NULLIF(ua1.efootball_nick, ''), ua1.username) AS team_a_p1_name,
+                    COALESCE(NULLIF(ua2.efootball_nick, ''), ua2.username) AS team_a_p2_name,
+                    COALESCE(NULLIF(ub1.efootball_nick, ''), ub1.username) AS team_b_p1_name,
+                    COALESCE(NULLIF(ub2.efootball_nick, ''), ub2.username) AS team_b_p2_name
                 FROM etigers_battles b
                 JOIN users ua1 ON ua1.id = b.team_a_p1
                 LEFT JOIN users ua2 ON ua2.id = b.team_a_p2
@@ -89,6 +141,12 @@ module.exports = function registerEtigersBattlesRoutes(app, pool, authMiddleware
             if (!opponentId || opponentId === me) {
                 return res.status(400).json({ error: "Обери іншого зареєстрованого гравця як суперника" });
             }
+            const oppCheck = await pool.query(`SELECT accepts_battles FROM users WHERE id = $1 LIMIT 1;`, [opponentId]);
+            if (oppCheck.rowCount === 0) return res.status(404).json({ error: "Суперника не знайдено" });
+            if (oppCheck.rows[0].accepts_battles === false) {
+                return res.status(400).json({ error: "Цей гравець тимчасово вимкнув прийом викликів" });
+            }
+
             const participants = [me, opponentId, mateA, mateB].filter(Boolean);
             if (new Set(participants).size !== participants.length) {
                 return res.status(400).json({ error: "Гравці у виклику не можуть повторюватися" });

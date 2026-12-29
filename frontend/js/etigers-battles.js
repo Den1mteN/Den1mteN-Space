@@ -25,27 +25,42 @@
         }
     };
 
-    const state = { me: parseMe(), players: [], rating: [], battles: [], mode: "1v1" };
-    const esc = (s) => String(s || "").replace(/</g, "<").replace(/>/g, ">");
+    const state = { me: parseMe(), myProfile: null, players: [], rating: [], battles: [], mode: "1v1", search: "" };
+    const esc = (s) => String(s || "").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
 
     async function loadAll() {
-        const [pRes, rRes, bRes] = await Promise.all([
+        const reqs = [
             fetch("/api/etigers/players"),
             fetch("/api/etigers/rating"),
             fetch("/api/etigers/battles")
-        ]);
-        const pData = await pRes.json().catch(() => ({}));
-        const rData = await rRes.json().catch(() => ({}));
-        const bData = await bRes.json().catch(() => ({}));
+        ];
+        if (state.me && state.me.id) {
+            reqs.push(fetch("/api/etigers/me", { headers: authHeaders() }));
+        }
+        const results = await Promise.all(reqs);
+        const pData = await results[0].json().catch(() => ({}));
+        const rData = await results[1].json().catch(() => ({}));
+        const bData = await results[2].json().catch(() => ({}));
+        const mData = results[3] ? await results[3].json().catch(() => ({})) : null;
+
         state.players = Array.isArray(pData.players) ? pData.players : [];
         state.rating = Array.isArray(rData.rating) ? rData.rating : [];
         state.battles = Array.isArray(bData.battles) ? bData.battles : [];
+        if (mData && mData.profile) state.myProfile = mData.profile;
         render();
     }
 
+    function filteredPlayers(excludeId) {
+        const q = state.search.trim().toLowerCase();
+        return state.players.filter((p) => {
+            if (Number(p.id) === Number(excludeId)) return false;
+            if (!q) return true;
+            return String(p.username || "").toLowerCase().includes(q);
+        });
+    }
+
     function playerOptions(excludeId) {
-        return state.players
-            .filter((p) => Number(p.id) !== Number(excludeId))
+        return filteredPlayers(excludeId)
             .map((p) => `<option value="${p.id}">${esc(p.username)}</option>`)
             .join("");
     }
@@ -67,6 +82,23 @@
         const me = state.me;
         const isAuth = !!(me && me.id);
         const isAdmin = isAuth && (me.role === "admin" || me.role === "moderator");
+        const myNick = state.myProfile ? state.myProfile.efootball_nick : (me ? me.username : "");
+        const myAccepts = state.myProfile ? state.myProfile.accepts_battles !== false : true;
+
+        const profileHtml = isAuth
+            ? `
+            <form id="etbProfileForm" class="etb-card" style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;">
+                <label style="flex:1;min-width:180px;">
+                    <span style="display:block;font-size:11px;color:#94a3b8;margin-bottom:3px;">🎮 Мій ігровий нік eFootball (для рейтингу й пошуку)</span>
+                    <input type="text" name="efootball_nick" maxlength="64" required class="etb-input" value="${esc(myNick)}">
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#e2e8f0;padding-bottom:6px;cursor:pointer;">
+                    <input type="checkbox" name="accepts_battles" ${myAccepts ? "checked" : ""}>
+                    <span>Показувати мене в пошуку та приймати виклики</span>
+                </label>
+                <button type="submit" class="etb-btn-ok">Зберегти</button>
+            </form>`
+            : "";
 
         const formHtml = isAuth
             ? `
@@ -78,9 +110,12 @@
                         <button type="button" class="etb-mode-btn ${state.mode === "coop" ? "is-active" : ""}" data-mode="coop">CO-OP 2v2</button>
                     </div>
                 </div>
+                <div style="margin-bottom:8px;">
+                    <input type="text" id="etbSearchNick" class="etb-input" placeholder="🔍 Пошук гравця за ігровим ніком eFootball..." value="${esc(state.search)}">
+                </div>
                 <div class="etb-form-grid">
                     <label>
-                        <span>Суперник</span>
+                        <span>Суперник (${filteredPlayers(me.id).length})</span>
                         <select name="team_b_p1" required class="etb-input">
                             <option value="">— Обери гравця —</option>
                             ${playerOptions(me.id)}
@@ -170,6 +205,7 @@
 
         root.innerHTML = `
             <div class="etb-wrap">
+                ${profileHtml}
                 ${formHtml}
                 <div class="etb-card">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
@@ -191,6 +227,33 @@
                 </div>
             </div>
         `;
+
+        document.getElementById("etbProfileForm")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const r = await fetch("/api/etigers/me", {
+                method: "POST",
+                headers: authHeaders(),
+                body: JSON.stringify({
+                    efootball_nick: String(fd.get("efootball_nick") || "").trim(),
+                    accepts_battles: e.target.querySelector('[name="accepts_battles"]').checked
+                })
+            });
+            const d = await r.json().catch(() => ({}));
+            if (!r.ok) return alert(d.error || "Помилка збереження");
+            loadAll();
+        });
+
+        const searchEl = document.getElementById("etbSearchNick");
+        searchEl?.addEventListener("input", (e) => {
+            state.search = e.target.value;
+            render();
+            const next = document.getElementById("etbSearchNick");
+            if (next) {
+                next.focus();
+                next.setSelectionRange(state.search.length, state.search.length);
+            }
+        });
 
         root.querySelectorAll(".etb-mode-btn").forEach((btn) => {
             btn.addEventListener("click", () => { state.mode = btn.dataset.mode; render(); });
